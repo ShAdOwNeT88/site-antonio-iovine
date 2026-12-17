@@ -9,7 +9,7 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 - Angular 22: componenti standalone, signals, zoneless, nuova control flow (`@if`, `@for`)
 - Build statica con prerendering (`outputMode: "static"` in `angular.json`), nessun server Node in produzione
 - SCSS globale in `src/styles.scss`, test con Vitest
-- Hosting: Cloudflare Pages (`wrangler.toml`, `public/_headers`)
+- Hosting: Cloudflare Workers con static assets (`wrangler.toml`, `public/_headers`)
 
 ## Architettura
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre a titoli di sezione.

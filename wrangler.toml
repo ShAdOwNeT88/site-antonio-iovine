@@ -1,4 +1,10 @@
-# Configurazione Cloudflare Pages. Build command (dashboard): npm run build
+# Configurazione Cloudflare Workers (static assets).
+# Build command: npm run build · Deploy command: npx wrangler deploy
+# `name` deve coincidere con il nome del Worker nella dashboard.
 name = "antonio-iovine"
-pages_build_output_dir = "./dist/sito/browser"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist/sito/browser"
+# Per gli indirizzi inesistenti serve 404.html con status 404 (invece della home)
+not_found_handling = "404-page"
