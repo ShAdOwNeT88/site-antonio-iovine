@@ -17,7 +17,7 @@ import { profile, whatsappUrl } from '../content';
     </section>
     <footer class="footer">
       <div class="container">
-        <span>© {{ year }} {{ profile.name }} · {{ profile.role }}@if (profile.vatNumber) { · P.IVA {{ profile.vatNumber }} }</span>
+        <span>© {{ year }} {{ profile.name }} · {{ profile.role }} · {{ profile.location }}@if (profile.vatNumber) { · P.IVA {{ profile.vatNumber }} }</span>
         <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
       </div>
     </footer>

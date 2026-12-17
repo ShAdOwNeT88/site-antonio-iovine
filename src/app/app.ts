@@ -7,6 +7,7 @@ import { Method } from './sections/method';
 import { Services } from './sections/services';
 import { Projects } from './sections/projects';
 import { Contact } from './sections/contact';
+import { addStructuredData } from './structured-data';
 
 @Component({
   selector: 'app-root',
@@ -26,4 +27,8 @@ import { Contact } from './sections/contact';
     <app-contact />
   `,
 })
-export class App {}
+export class App {
+  constructor() {
+    addStructuredData();
+  }
+}
