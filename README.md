@@ -39,22 +39,26 @@ src/
 scripts/
   postbuild.ts          dopo la build: genera llms.txt, rimuove index.csr.html
 public/
-  _headers              header HTTP per Cloudflare Pages
+  _headers              header HTTP per Cloudflare
   clients/              loghi dei clienti
-wrangler.toml           configurazione Cloudflare Pages
+wrangler.toml           configurazione Cloudflare Workers
 ```
 
-## Pubblicazione su Cloudflare Pages
+## Pubblicazione su Cloudflare Workers
 
-**Da Git (consigliato):** Workers & Pages → Create → Pages → Connect to Git, poi:
+Il sito è pubblicato come Worker con soli file statici (static assets), configurato in `wrangler.toml`. Gli header di `public/_headers` valgono anche qui, e per gli indirizzi inesistenti viene servita `404.html` con status 404.
+
+**Da Git (consigliato):** Workers & Pages → Create → Worker → Import a repository, poi:
 
 | Impostazione | Valore |
 |---|---|
 | Build command | `npm run build` |
-| Build output directory | `dist/sito/browser` |
-| Variabile d'ambiente | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
+| Variabile d'ambiente (build) | `NODE_VERSION` = `24` |
 
-**Da terminale:** `npm run build` e poi `npx wrangler pages deploy`.
+Il nome del Worker nella dashboard deve coincidere con `name` in `wrangler.toml`.
+
+**Da terminale:** `npm run build` e poi `npx wrangler deploy`.
 
 ## Note
 
