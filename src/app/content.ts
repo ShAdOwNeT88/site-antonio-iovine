@@ -131,6 +131,7 @@ export const clients: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'Develhope', logo: 'clients/develhope.svg' },
   { name: 'Safehire.ai', logo: 'clients/safehire.png' },
   { name: 'Stadeo', logo: 'clients/stadeo.png', showName: true },
+  { name: 'Uniwhere', logo: 'clients/uniwhere.svg', showName: true },
   { name: 'Urbnx', logo: 'clients/urbnx.svg' },
 ];
 
@@ -172,12 +173,18 @@ export const projects = [
     text: 'Marketplace per prenotare spazi di lavoro alternativi vicino a casa, a ore, giorni o settimane, con integrazione calendario.',
     tags: ['Android', 'RxJava', 'Booking'],
   },
+  {
+    title: 'Uniwhere',
+    context: 'Università ed istruzione · 2022 – 2023',
+    text: 'Tieni traccia del tuo percorso universitario, facendo review degli esami sostenuti.',
+    tags: ['Android', 'RxJava', 'University'],
+  },
 ];
 
 export const stack = [
-  { area: 'Backend', items: ['Java', 'Kotlin', 'Spring', 'Spring Boot', 'Ktor', 'PostgreSQL'] },
-  { area: 'Mobile', items: ['Android', 'Kotlin', 'Java', 'Jetpack Compose', 'MVVM', 'Kotlin Multiplatform', 'Flutter'] },
+  { area: 'Backend', items: ['Java', 'Kotlin', 'Spring', 'Spring Boot', 'PostgreSQL'] },
+  { area: 'Mobile', items: ['Android', 'Kotlin', 'Java', 'MVVM', 'Kotlin Multiplatform', 'Flutter'] },
   { area: 'Testing', items: ['JUnit', 'Mockito', 'Espresso', 'TDD'] },
-  { area: 'AI', items: ['Spring AI', 'LangChain4j', 'Koog', 'Claude Code', 'Cursor'] },
+  { area: 'AI', items: ['Spring AI', 'LangChain4j', 'Koog', 'Claude Code', 'Orca'] },
   { area: 'DevOps', items: ['Docker', 'CI/CD'] },
 ];
