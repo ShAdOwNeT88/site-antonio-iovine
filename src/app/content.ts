@@ -2,12 +2,15 @@
 
 export const profile = {
   name: 'Antonio Iovine',
+  fullName: 'Antonio Francesco Iovine', // nome completo, come su LinkedIn
   role: 'Software Engineer · Backend & Mobile',
   linkedin: 'https://www.linkedin.com/in/antonio-francesco-iovine-823aa839',
   whatsappNumber: '393293640567', // formato internazionale, senza + né spazi
   whatsappMessage: 'Buongiorno Antonio, ho visitato il suo sito e vorrei parlarle di un progetto.',
   email: 'iovine.antonio.1988@gmail.com',
   vatNumber: '01767280629', // se vuota non viene mostrata
+  location: 'Arpaia (Benevento) e da remoto', // mostrata nel footer
+  address: { locality: 'Arpaia', region: 'BN', country: 'IT' }, // per i dati strutturati
 };
 
 export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`;
@@ -188,3 +191,24 @@ export const stack = [
   { area: 'AI', items: ['Spring AI', 'LangChain4j', 'Koog', 'Claude Code', 'Orca'] },
   { area: 'DevOps', items: ['Docker', 'CI/CD'] },
 ];
+
+// Dati strutturati schema.org (JSON-LD) inseriti nell'<head> della pagina prerenderizzata.
+// Quando il dominio è definitivo aggiungere `url` con l'indirizzo del sito.
+export const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.fullName,
+  jobTitle: 'Software Engineer Backend & Mobile',
+  description: hero.text,
+  email: `mailto:${profile.email}`,
+  ...(profile.vatNumber && { vatID: `IT${profile.vatNumber}` }),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.address.locality,
+    addressRegion: profile.address.region,
+    addressCountry: profile.address.country,
+  },
+  sameAs: [profile.linkedin],
+  knowsAbout: [...new Set(stack.flatMap((s) => s.items))],
+};

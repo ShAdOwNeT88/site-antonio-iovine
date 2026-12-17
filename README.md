@@ -6,7 +6,7 @@ Realizzato in **Angular 22** (componenti standalone, signals, zoneless) con **pr
 
 ## Requisiti
 
-- Node.js 22 o superiore
+- Node.js 22.18 o superiore (lo script `scripts/postbuild.ts` viene eseguito da Node senza compilazione)
 - npm
 
 ## Comandi
@@ -24,7 +24,7 @@ Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e con
 
 - **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`. Senza logo viene mostrato il nome; `showName: true` affianca il nome a un'icona.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
-- **SEO e anteprima social:** `<title>` e meta tag in `src/index.html`.
+- **SEO e anteprima social:** `<title>` e meta tag in `src/index.html`; dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
 
 ## Struttura
 
@@ -36,6 +36,8 @@ src/
     app.ts              composizione della pagina
     content.ts          tutti i contenuti
     sections/           un componente per sezione
+scripts/
+  postbuild.ts          dopo la build: genera llms.txt, rimuove index.csr.html
 public/
   _headers              header HTTP per Cloudflare Pages
   clients/              loghi dei clienti

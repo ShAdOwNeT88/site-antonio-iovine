@@ -5,10 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node scripts/postbuild.ts",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.21.3",
   "dependencies": {
     "@angular/common": "^22.3.0",
