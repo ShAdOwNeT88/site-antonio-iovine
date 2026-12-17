@@ -1,0 +1,4 @@
+# Configurazione Cloudflare Pages. Build command (dashboard): npm run build
+name = "antonio-iovine"
+pages_build_output_dir = "./dist/sito/browser"
+compatibility_date = "2026-12-01"
