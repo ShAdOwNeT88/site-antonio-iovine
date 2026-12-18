@@ -105,7 +105,10 @@ rounded:
   hairline: "2px"
   sm: "3px"
   md: "4px"
+  tab: "10px"
+  lg: "12px"
   app-icon: "22%"
+  pill: "999px"
   round: "50%"
 spacing:
   actions-gap: "0.625rem"
@@ -216,7 +219,7 @@ Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnic
 
 Il nastro originale usa blu notte, piega scura e barra blu puro. Verde e rosso distinguono gli esiti della verifica.
 
-**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio "sezioni monotone, muri di testo, tutte con lo stesso stile"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia blu notte (Metodo), bento con illustrazioni animate (Servizi), riquadri (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.
+**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio "sezioni monotone, muri di testo, tutte con lo stesso stile"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia blu notte (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.
 
 Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito "troppo tecnico" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.
 
@@ -283,7 +286,7 @@ Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) co
 - **Display compatto** (800, clamp(2rem, 6vw, 3rem), 1.1, -0.03em): solo l'`h1` della pagina 404.
 - **Headline** (800, clamp(2.25rem, 4.4vw, 3.75rem), 1.02, -0.035em): `h2` di sezione.
 - **Closing** (800, clamp(2.75rem, 7vw, 5.5rem), 0.98, -0.04em, al massimo 14ch): solo l'`h2` dei Contatti, la chiusura.
-- **Card title** (800, clamp(1.375rem, 2.2vw, 1.75rem), -0.025em): i progetti a 1.5rem (il primo a clamp(1.875rem, 3.4vw, 2.75rem)), le aziende del percorso a clamp(1.5rem, 2.6vw, 2rem) e le aree a 1.375rem.
+- **Card title** (800, clamp(1.375rem, 2.2vw, 1.75rem), -0.025em): il progetto scelto a clamp(2.25rem, 3.4vw, 2.75rem), le aziende del percorso a clamp(1.5rem, 2.6vw, 2rem) e le aree a 1.375rem.
 - **Name** (800, 1.5rem, 1.2, -0.02em; 1.25rem sotto i 600px): il nome accanto alla foto nell'hero; il ruolo sotto è **Subtitle** (600, 1rem) in `ink-2`.
 - **Title** (700, 1.25rem, 1.15, -0.02em): `h3` di progetti, percorso e aree; nelle schede dei servizi 800 con 1.2 di interlinea.
 - **Lead** (400, 1.125rem, 1.6): sottotitolo delle testate di sezione.
@@ -306,12 +309,12 @@ Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) co
 - Hero: titolo a tutta larghezza (al massimo 20ch); 3.5rem sotto, filetto `rule` e piede a due colonne (foto e nome, poi testo di 36rem a sinistra; azioni, larghe al massimo 30rem e con i tre pulsanti di pari larghezza, a destra); fascia clienti 3rem più in basso.
 - Metodo (fascia `ink`): titolo e frase a sinistra, scheda della revisione a destra (41rem, gap 5rem); una colonna sotto i 960px.
 - Servizi (fondo `tint`): titolo centrato, poi il bento su sei colonne (gap 1rem): tre schede da due colonne in alto, due da tre sotto. Sotto i 960px due colonne con l'ultima scheda larga quanto la riga, sotto i 600px una colonna e titolo a sinistra. A 6rem dal bento la fascia dell'invito a tutta larghezza chiude la sezione (che perde il padding inferiore), con la frase e il testo a sinistra e il pulsante a destra. Sotto i 960px una colonna, e nella fascia il pulsante va sotto il testo; sotto i 600px il pulsante è largo quanto la pagina.
-- Progetti: griglia da tre; il primo progetto occupa tutta la riga, con la copertina a lato (17rem) e il corpo in due colonne `1.15fr / 1fr` (descrizione, dati); gli altri tre affiancati, con la copertina in alto. Sotto i 960px un progetto per riga, tutti con la copertina in alto e descrizione e dati affiancati; una colonna sotto i 600px. I precedenti in una griglia da tre, 4rem sotto, una colonna sotto i 600px.
+- Progetti: una scheda con l'illustrazione (2fr) a sinistra e i dettagli (3fr) a destra, sotto le quattro schede dei progetti a tutta larghezza (due per riga sotto i 1080px). Sotto i 960px illustrazione (alta 18rem), schede e dettagli in colonna; sotto i 600px le schede mostrano solo l'icona, quattro in una riga.
 - Percorso: linea del tempo larga al massimo 54rem, contenuto rientrato di 3rem (2.25rem sotto i 600px), 3rem tra un'azienda e l'altra.
 - Competenze: due colonne (gap 2.5rem 4rem).
 - Contatti (fascia `ink`, padding 7.5rem / 8rem): titolo grande su tutta la riga, sotto testo a sinistra e azioni a destra allineate in basso; una colonna sotto i 960px.
 - **960px:** le griglie a due colonne passano a una (piede dell'hero, contatti, aree); il Metodo va su una colonna, titolo sopra la scheda; il piede dell'hero diventa nome, testo, azioni (prima la presentazione, poi il contatto; "Contatti" resta sempre visibile nell'header); l'etichetta della fascia clienti va sopra i loghi, in griglia da tre; il footer va una voce per riga; accanto al brand compare la sezione corrente; compare il menu a scomparsa.
-- **600px:** progetti e precedenti a una colonna; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; foto a 56px; la fascia clienti sale subito dopo il titolo, prima di nome, testo e azioni (la prova più rapida per chi arriva dal telefono); azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; loghi dei clienti in griglia da due; anche le parti del ruolo nel footer vanno una per riga.
+- **600px:** schede dei progetti ridotte all'icona; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; foto a 56px; la fascia clienti sale subito dopo il titolo, prima di nome, testo e azioni (la prova più rapida per chi arriva dal telefono); azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; loghi dei clienti in griglia da due; anche le parti del ruolo nel footer vanno una per riga.
 
 ## Elevation & Depth
 
@@ -322,7 +325,7 @@ Il sistema è **piatto**: nessuna `box-shadow`, nessun `backdrop-filter`, nessun
 
 ## Shapes
 
-Angoli quasi vivi e coerenti: 6px sulla scheda della revisione del Metodo; 4px su pulsanti, pulsante Contatti dell'header, file e commenti della revisione e riquadri dei progetti; 3px sui piccoli cartellini (esiti, tag dello stack); 2px sull'anello di focus. Le icone delle app dei progetti hanno il raggio delle icone degli store (22%). Il cerchio (50%) è riservato alla foto, agli avatar della revisione, ai segni di revisione, ai punti elenco dei risultati e ai nodi della linea del tempo del Percorso.
+Angoli quasi vivi e coerenti: 12px sulle schede del bento dei Servizi e sulla scheda dei Progetti, più morbide come nel riferimento; 10px sulle schede per scegliere il progetto; 6px sulla scheda della revisione del Metodo; 4px su pulsanti, pulsante Contatti dell'header, file e commenti della revisione; 3px sui piccoli cartellini (esiti, tag dello stack); 2px sull'anello di focus. Le icone delle app dei progetti hanno il raggio delle icone degli store (22%). Le pillole dei Servizi sono a 999px. Il cerchio (50%) è riservato alla foto, ai gettoni delle tecnologie in orbita nei Progetti, agli avatar della revisione, ai segni di revisione, ai punti elenco dei risultati e ai nodi della linea del tempo del Percorso.
 
 ### Named Rules
 **La Regola del Bordo Pieno.** Gli elementi tinti hanno il bordo su tutti e quattro i lati; mai una barra laterale colorata su un solo lato.
@@ -362,13 +365,13 @@ Dal 2026-12-19 un **bento** come quello di riferimento indicato da Matteo (21st.
 **Fascia dell'invito** (`.cta-band`): a tutta larghezza su `accent`, padding 4.5rem (3.5rem sotto i 600px). Una frase in 800 `on-ink` (clamp(1.875rem, 3.6vw, 3rem), al massimo 22ch, è un paragrafo e non un titolo), sotto un testo a 1.125rem `on-accent-2` (52ch), a destra l'unico invito al contatto della sezione: pulsante bianco pieno con testo `accent`, hover `ink` con testo bianco. Anello di focus bianco. Testi in `servicesBand` di `content.ts`.
 
 ### Progetti
-I primi `featuredProjects` (4) in schede (`.project`): fondo `paper` sulla sezione `tint`, bordo 1px `rule`, raggio 4px. In alto la **copertina** (`.project-cover`, alta 8.5rem) nel colore del progetto (`color` in `content.ts`, preso dal fondo della sua icona; senza colore, `ink`), con l'**icona dell'app** (`.project-icon`, 72px, raggio `app-icon` 22% come le icone degli store, bordo 3px `paper`) a cavallo del bordo inferiore; `alt` vuoto perché il nome è scritto sotto. Le icone sono file quadrati da 256px in `public/projects/`, presi dallo store o dal sito ufficiale. Sotto, nel corpo (padding 3.25rem 1.75rem 1.75rem): nome (`h3`, 1.5rem 800, link esterno se il progetto ha una pagina pubblica), anni (700 `ink`, cifre tabulari) e ambito in `ink-2`, descrizione, poi i dati (`.facts`: Ruolo, Stack come tag con le icone, Temi) in fondo, sotto un filetto `rule`.
+Dal 2026-12-19 sulla linea dei Servizi (giudizio di Matteo: la sezione non era più in linea, i Servizi sì; riferimenti visivi indicati da lui: "interactive image accordion" e "testimonial switcher" di 21st.dev). Provate tre composizioni (fisarmonica, switcher, bento) e tre illustrazioni (orbita, specifica, mosaico): scelti lo **switcher** e l'**orbita**. I progetti precedenti (prima elencati in breve sotto) sono tolti, anche da `content.ts`.
 
-Il primo (`.project-lead`) occupa tutta la riga, con bordo 2px `ink`: la copertina sta a lato (17rem) e l'icona, a 144px senza bordo, ci sta al centro, fusa con il fondo quando il colore coincide; nel corpo descrizione a 1.125rem a sinistra e dati a destra sotto un filetto di 2px `ink`. Sotto i 960px torna con la copertina in alto (10rem, icona 112px).
-
-Le copertine sono **l'unico punto in cui entrano i colori dei clienti**: stanno dentro la scheda e non diventano mai fondi di sezione, testi o filetti.
-
-I precedenti, sotto "Progetti precedenti" (`h3`, 1rem, `ink-2`), in una griglia (`.older`): filetto `ink` sopra, anni (Small 700 `ink-2`), nome (800, 1.1875rem) e ambito `ink-2`.
+Una scheda (`.sw`): fondo `paper` sulla sezione `tint`, bordo 1px `rule`, raggio 12px.
+- **Illustrazione** (`.pj-art`, `aria-hidden`, a sinistra): fondo tinto del colore del progetto (`color` in `content.ts`, preso dal fondo della sua icona; senza colore, `ink`): `--pj-bg` al 9% su carta, `--pj-halo` al 18% per l'alone, `--pj-line` al 30% per anelli e bordi, `--pj-text` (78% del colore con `ink`) per i simboli. Al centro l'**icona dell'app** (`.pj-app`, clamp(72px, 26cqmin, 120px), raggio 22% come le icone degli store, alone di 12px); attorno **due anelli** (raggio 27cqmin pieno, 42cqmin tratteggiato) con le **tecnologie dello stack** che hanno un'icona, metà per anello, in gettoni tondi `paper` con bordo `--pj-line` e il simbolo in `--pj-text`. Le misure seguono il riquadro (`container-type: size`, unità `cqmin`). È **l'unico punto in cui entrano i colori dei clienti**: dentro la scheda, mai come fondi di sezione, testi o filetti.
+- **Dettagli** (`.sw-panel`, a destra, padding 2.75rem): nome (`h3`, 800, clamp(2.25rem, 3.4vw, 2.75rem)), anni (700 `ink`, cifre tabulari) · ambito in `ink-2`, descrizione `ink-2` (60ch), eventuali risultati, poi i dati (`.facts`: Ruolo, Stack come tag con le icone, Temi, Sito) in fondo sotto un filetto `rule`.
+- **Schede** (`.sw-tabs`, sotto, dopo un filetto `rule`): schede ARIA (`tablist`, frecce, Inizio e Fine con attivazione automatica), una per progetto con icona (44px), nome 800 e anni; bordo 1px `rule`, raggio 10px, hover bordo `--pj-line`; la scelta su `--pj-bg` con l'alone dell'icona. Sotto i 600px solo l'icona (48px), come miniature, e il nome resta ai lettori di schermo. Le icone sono file quadrati da 256px in `public/projects/`; senza icona, l'iniziale su fondo del colore.
+- **Stampa:** illustrazione e schede spariscono e i progetti vanno uno sotto l'altro.
 
 ### Percorso
 Una linea del tempo (`.career`): linea verticale di 2px `rule` e un nodo di 16px per azienda (`.career-item`), **pieno `ink` se il lavoro è in corso** (gli anni arrivano a "oggi") e **vuoto con bordo `ink-2` se è concluso**: lo stesso segno dello stack nel tempo. Per ogni azienda: nome (`h3`, 800) e anni (700, cifre tabulari) sulla stessa riga; ruolo in 700 (o, per più ruoli nella stessa azienda, un elenco con il ruolo in 700 e gli anni in `ink-2`), luogo in 0.9375rem `ink-2`, poi una riga su cosa facevo (`ink-2`, 62ch). Dati da LinkedIn, solo ruoli reali; con l'elenco vuoto la sezione e la sua voce di menu non compaiono.
@@ -411,7 +414,7 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 - **Percorso:** la linea del tempo si disegna dall'alto (`scaleY`, 1.4s) e ogni azienda entra con 14px di salita mentre il suo nodo compare con una scala.
 - **Lo stack nel tempo:** le barre crescono da sinistra (`scaleX`, 0.8s, 70ms tra le righe).
 - **Servizi:** quando il bento entra nello schermo le schede salgono di 14px una dopo l'altra (0.6s, 90ms tra l'una e l'altra) e le illustrazioni partono e girano in ciclo: il nastro delle tecnologie in 18s, le parti java→kt in 9s, il clic e i due store in 6s, domanda e risposta in 9s, i fili del team in 2.4s. Con movimento ridotto, o prima dell'arrivo nello schermo, mostrano il risultato finale fermo.
-- **Progetti:** ogni progetto entra con 14px di salita (0.6s), 80ms l'uno dopo l'altro.
+- **Progetti:** la scheda entra con 14px di salita (0.6s). Nel progetto scelto l'icona compare con una scala da 0.82 (0.7s), gli anelli in dissolvenza e i gettoni uno dopo l'altro (70ms); poi gli anelli girano piano in versi opposti (48s e 72s per giro) con i gettoni sempre dritti, e ogni 3.2s un'onda parte dall'icona. Al cambio di progetto illustrazione e dettagli passano in dissolvenza. Si muove solo l'illustrazione del progetto scelto.
 - **Meccanica:** `reveal.ts` mette `motion` su `<html>` e `in` sugli elementi quando entrano nello schermo (IntersectionObserver, una volta sola). Il contenuto è visibile di default: senza JavaScript, in stampa o con movimento ridotto la pagina è ferma e completa. Scroll morbido sulle ancore. Con `prefers-reduced-motion: reduce` animazioni e transizioni sono disattivate.
 
 ## Do's and Don'ts

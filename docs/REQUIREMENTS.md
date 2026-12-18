@@ -31,30 +31,36 @@ Fonti [Posizionamento](../PRODUCT.md#positioning), [Hero](../DESIGN.md#hero) e
   un clic esterno o lo scorrimento chiudono il menu.
 
 Fonti [Vincoli del sito](../PRODUCT.md#capabilities-and-constraints),
-[Navigazione](../DESIGN.md#navigation) e [Percorso](../DESIGN.md#registro-progetti-servizi-percorso).
+[Navigazione](../DESIGN.md#navigation) e [Percorso](../DESIGN.md#percorso).
 
 ### REQ-03 · Metodo e servizi
 
-- Per ogni passo del metodo si capisce chi se ne occupa e cosa consegna. L'AI propone il
-  codice e i test. Antonio definisce gli obiettivi e la specifica, poi verifica il lavoro
-  e decide cosa approvare o scartare. La sezione spiega anche i principi di lavoro.
-- Per ciascun servizio sono riconoscibili il destinatario e il lavoro offerto. L'invito a
-  proseguire porta alla sezione Contatti.
+- Il Metodo mostra con un esempio di revisione di una modifica chi fa cosa: Antonio scrive la
+  specifica, l'AI propone le modifiche, Antonio approva o scarta le singole righe con un commento,
+  l'AI toglie la riga scartata e Antonio approva la modifica. Gli esiti "Approvato" e "Scartato"
+  sono scritti e marcati da un segno, quindi si leggono anche senza distinguere i colori.
+- Per ciascun servizio sono riconoscibili il destinatario, il titolo e il lavoro offerto.
+  L'illustrazione animata di ogni servizio è decorativa e non porta informazioni necessarie.
+- La sezione Servizi si chiude con un unico invito al contatto, che porta alla sezione Contatti.
 
 Fonti [Principi di prodotto](../PRODUCT.md#product-principles), [Metodo](../DESIGN.md#metodo)
-e [Servizi](../DESIGN.md#registro-progetti-servizi-percorso).
+e [Servizi](../DESIGN.md#servizi).
 
 ### REQ-04 · Progetti, percorso e competenze
 
-- I progetti in evidenza presentano descrizione e dettagli disponibili. Se mancano ruolo,
-  risultati o URL, la riga omette il relativo campo o collegamento. Per i progetti precedenti
-  bastano anni, nome e ambito.
+- I quattro progetti di `content.ts` si consultano uno alla volta. Le schede sotto il progetto
+  scelto permettono di passare agli altri con il clic o da tastiera (frecce, Inizio e Fine), e
+  una sola scheda risulta selezionata. Per il progetto scelto sono visibili nome, anni, ambito,
+  descrizione, ruolo, stack e temi. Se mancano ruolo, risultati o URL, il relativo campo o
+  collegamento viene omesso.
+- L'illustrazione del progetto (l'icona dell'app con le tecnologie dello stack attorno) è
+  decorativa: i lettori di schermo trovano le stesse informazioni nei dettagli.
 - Il percorso distingue esperienze in corso e concluse e consente più ruoli presso una stessa
   azienda. Le competenze sono raggruppate per area. Il grafico distingue tecnologie ancora
   utilizzate ed esperienze passate.
 
 Fonti [Gestione dei contenuti](../README.md#modificare-i-contenuti),
-[Progetti e percorso](../DESIGN.md#registro-progetti-servizi-percorso) e
+[Progetti](../DESIGN.md#progetti), [Percorso](../DESIGN.md#percorso) e
 [Competenze](../DESIGN.md#competenze).
 
 ### REQ-05 · Contatti
@@ -77,13 +83,24 @@ Fonti [Contesto d'uso](../PRODUCT.md#operating-context) e
 [Pubblicazione](../README.md#pubblicazione-su-cloudflare-workers). Per i limiti riscontrati
 si veda la [documentazione tecnica](TECHNICAL.md#limiti-verificati).
 
+### REQ-09 · Prova delle palette (temporanea)
+
+- Una barra in basso permette di provare cinque palette sul sito. Compare solo in locale o con
+  `?colori` nell'indirizzo, non fa parte dell'HTML prerenderizzato e non compare in stampa.
+- La palette scelta resta salvata nel browser e viene applicata prima che la pagina compaia.
+- Scelta la palette definitiva, i suoi valori diventano quelli di base e la barra si toglie.
+
+Fonti [Logo e prova delle palette](../DESIGN.md#logo).
+
 ## Qualità e vincoli
 
 ### REQ-07 · Accessibilità
 
 Verificare su desktop e mobile la struttura semantica, un solo `h1`, sezioni associate al titolo
-con `aria-labelledby`, alternative testuali appropriate e focus visibile da tastiera. Con
-`prefers-reduced-motion: reduce` i contenuti devono restare leggibili senza animazioni.
+con `aria-labelledby`, alternative testuali appropriate e focus visibile da tastiera. Le schede dei
+Progetti seguono il modello ARIA delle schede (`tablist`, `tab`, `tabpanel`). Con
+`prefers-reduced-motion: reduce` i contenuti devono restare leggibili senza animazioni e le
+illustrazioni mostrano una scena ferma.
 
 Fonti [Accessibilità](../PRODUCT.md#accessibility--inclusion) e [Movimento](../DESIGN.md#motion).
 
@@ -100,3 +117,7 @@ Fonti [Impegni editoriali](../PRODUCT.md#brand-commitments) e [Regole](../CLAUDE
 - Qual è il dominio definitivo da usare per gli indirizzi pubblici e i metadati?
 - L'[immagine social esistente](../public/og-image.png) è quella definitiva?
   [PRODUCT.md](../PRODUCT.md#capabilities-and-constraints) indica ancora la scelta come aperta.
+- Quale palette diventa definitiva? Pagina 404, favicon e immagine social restano blu
+  finché la scelta non è fatta.
+- I testi scritti per l'esempio di revisione del Metodo, per la fascia dei Servizi e per le
+  scritte delle illustrazioni sono da confermare con Antonio.

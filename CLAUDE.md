@@ -14,7 +14,7 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 ## Architettura
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre a titoli di sezione.
 - `src/app/sections/*.ts`: un componente per sezione, template inline, nessuna logica di business.
-- `src/app/app.ts` compone la pagina nell'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), method (con i principi), services, projects, career (solo se `career.items` non è vuoto), competences (con stack), contact; footer fuori da `<main>`.
+- `src/app/app.ts` compone la pagina nell'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), method (la revisione di una modifica), services, projects, career (solo se `career.items` non è vuoto), competences (con stack), contact; footer fuori da `<main>`.
 - Nessun router: la navigazione è ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`).
 
 ## Design

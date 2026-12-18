@@ -39,7 +39,7 @@ Il codice del sito segue lo stesso metodo (piccolo, leggibile, testato, governat
 
 ## Capabilities and Constraints
 
-- Una sola pagina con navigazione ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), metodo (con i principi), servizi, progetti, percorso, competenze (con stack), contatti; footer fuori da `<main>`.
+- Una sola pagina con navigazione ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), metodo (la revisione di una modifica), servizi, progetti, percorso, competenze (con stack), contatti; footer fuori da `<main>`.
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre ai titoli di sezione.
 - Angular 22 (standalone, signals, zoneless), build statica con prerendering, hosting su Cloudflare Workers con static assets. Nessun server Node in produzione.
 - Nessuna nuova dipendenza npm senza motivazione esplicita; niente librerie UI o framework CSS.
