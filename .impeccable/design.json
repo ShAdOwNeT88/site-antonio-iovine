@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T13:21:32.047Z",
+  "generatedAt": "2026-12-18T16:34:07.000Z",
   "title": "Design System: Antonio Iovine",
   "extensions": {
     "colorMeta": {
@@ -354,27 +354,27 @@
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Curva unica del sistema (--ease) per la revisione dei token e le note."
+        "purpose": "Curva unica del sistema (--ease)."
       },
       {
-        "name": "token-in",
-        "value": "token-in .5s var(--ease) backwards; delay calc(var(--i) * 35ms + 60ms)",
-        "purpose": "Ogni gettone entra una volta al caricamento: opacità, 0.3em di salita, sfocatura da 6px; cascata di 35ms per token."
+        "name": "hero-in",
+        "value": "token-in .6s/.7s a 50ms/350ms; poi rise .6s a .7s, .8s, .9s, 1s",
+        "purpose": "Al caricamento: le due righe del titolo (opacità, salita, sfocatura), poi persona, testo, contatti e clienti."
       },
       {
-        "name": "approved-delay",
-        "value": "calc(var(--i) * 35ms + 300ms)",
-        "purpose": "I gettoni della riga approvata entrano dopo la barratura avviata."
+        "name": "rise",
+        "value": "rise .6s var(--ease) backwards; delay calc(var(--i) * .14s)",
+        "purpose": "Card del Metodo in ordine quando entrano nello schermo; 14px di salita. Righe del registro .55s senza cascata."
       },
       {
-        "name": "strike",
-        "value": "strike .4s var(--ease) backwards; delay calc(var(--i) * 35ms + 380ms)",
-        "purpose": "La barratura della riga scartata si traccia da sinistra (scaleX)."
+        "name": "outputs-chain",
+        "value": "rise .45s a calc(.3s + var(--i) * .22s); draw-x .3s (draw-y su telefono); approve .5s a 1.25s",
+        "purpose": "La catena delle consegne si costruisce anello per anello; l'ultimo passa da paper a ink, come un'approvazione."
       },
       {
-        "name": "note-in",
-        "value": "token-in .6s var(--ease) backwards; delay .55s (scartata), .85s (approvata)",
-        "purpose": "Le note di revisione appaiono dopo le righe che commentano."
+        "name": "grow",
+        "value": "grow .8s var(--ease) backwards; delay calc(.1s + var(--i) * .07s)",
+        "purpose": "Barre dello stack nel tempo che crescono da sinistra (scaleX)."
       },
       {
         "name": "control",
@@ -394,7 +394,7 @@
       {
         "name": "scroll",
         "value": "scroll-behavior: smooth",
-        "purpose": "Ancore. Con prefers-reduced-motion: reduce animazioni e transizioni sono disattivate e si vede lo stato finale."
+        "purpose": "Ancore. Rivelazioni solo su schermo e con movimento consentito (classe motion da reveal.ts); con prefers-reduced-motion: reduce, senza JavaScript o in stampa tutto è fermo e visibile."
       }
     ],
     "breakpoints": [
@@ -456,44 +456,28 @@
       "css": ".ds-actions { display: flex; flex-wrap: wrap; gap: .625rem; } .ds-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #181335; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #ffffff; color: #181335; } .ds-btn:hover { background: #181335; color: #ffffff; } .ds-btn:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-btn:active { transform: translateY(1px); }"
     },
     {
-      "name": "Token Review",
+      "name": "Hero Identity",
       "kind": "custom",
-      "refersTo": "token-chip",
-      "description": "Titolo come revisione: riga proposta, riga scartata barrata, riga approvata.",
-      "html": "<p class=\"ds-tokens\"><span class=\"ds-line\"><span class=\"ds-t\">L'AI</span><span class=\"ds-t\">genera</span><span class=\"ds-t\">codice.</span></span><span class=\"ds-line ds-no\"><span class=\"ds-t\">E</span><span class=\"ds-t\">lo</span><span class=\"ds-t\">manda</span><span class=\"ds-t\">subito</span></span><span class=\"ds-line ds-ok\"><span class=\"ds-t\">L'esperienza</span><span class=\"ds-t\">decide.</span></span></p>",
-      "css": ".ds-tokens { margin: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 2.6rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; color: #181335; } .ds-line { display: flex; flex-wrap: wrap; gap: .12em .2em; margin-bottom: .2em; } .ds-t { position: relative; display: inline-block; padding: 0 .14em; border-radius: .1em; background: #efeef7; } .ds-no { color: #c62828; font-size: max(.62em, 1.5rem); font-weight: 700; letter-spacing: -.02em; } .ds-no .ds-t { background: #fbeceb; } .ds-no .ds-t::after { content: \"\"; position: absolute; left: -.06em; right: -.06em; top: 52%; height: .07em; background: #c62828; } .ds-ok { color: #0a7d4f; } .ds-ok .ds-t { background: #e6f3ec; }"
-    },
-    {
-      "name": "Review Notes",
-      "kind": "custom",
-      "refersTo": "note-approved",
-      "description": "Note a margine con bordo pieno tinto e segno di revisione.",
-      "html": "<div class=\"ds-notes\"><p class=\"ds-note ds-note-no\"><span class=\"ds-mark ds-mark-no\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></span><strong>Scartato</strong> Viola la definizione di \"fatto\".</p><p class=\"ds-note ds-note-ok\"><span class=\"ds-mark ds-mark-ok\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg></span><strong>Regola nel CLAUDE.md</strong> <span><code>npm test</code> e <code>npm run build</code> verdi</span></p></div>",
-      "css": ".ds-notes { display: grid; gap: 1rem; max-width: 19rem; } .ds-note { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: 0; padding: .875rem 1rem; border: 1px solid; border-radius: 4px; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .875rem; line-height: 1.55; color: #181335; } .ds-note strong { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; } .ds-note-ok { background: #e6f3ec; border-color: #a9d3bd; } .ds-note-ok strong { color: #0a7d4f; } .ds-note code { padding: 0 .3em; font-family: inherit; background: #ffffff; border: 1px solid #a9d3bd; border-radius: 3px; } .ds-note-no { background: #fbeceb; border-color: #eeb9b6; } .ds-note-no strong { color: #c62828; } .ds-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; color: #ffffff; } .ds-mark-ok { background: #0a7d4f; } .ds-mark-no { background: #c62828; }"
+      "refersTo": "hero-photo",
+      "description": "Foto piccola e tonda accanto a nome e ruolo, sotto il titolo dell'hero: accompagna il nome, non è in primo piano.",
+      "html": "<div class=\"ds-id\"><span class=\"ds-photo\"></span><p class=\"ds-name\">Antonio Iovine <span>Software Engineer freelance · Backend &amp; Mobile</span></p></div>",
+      "css": ".ds-id { display: flex; align-items: center; gap: 1rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; } .ds-photo { width: 64px; height: 64px; border-radius: 50%; background: #efeef7; flex: none; } .ds-name { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .ds-name span { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #575170; }"
     },
     {
       "name": "Method Step",
       "kind": "custom",
       "refersTo": "owner-chip",
-      "description": "Passo del metodo con filetto di 2px e cartellino di responsabilità.",
-      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>Specifica</h3><p class=\"ds-owner\">Antonio</p><p>Architettura e regole documentate in .md.</p></li><li class=\"ds-step ds-step-ai\"><h3>Implementazione</h3><p class=\"ds-owner\">Agente AI</p><p>Gli agenti AI producono codice e test.</p></li></ol>",
-      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; line-height: 1.6; } .ds-step { border-top: 2px solid #181335; padding-top: 1rem; } .ds-step h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; } .ds-step p { margin: 0; color: #575170; } .ds-step .ds-owner { display: inline-block; margin: 0 0 .75rem; padding: .1rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #181335; border: 1px solid #181335; border-radius: 3px; } .ds-step-ai .ds-owner { background: #efeef7; border-color: #efeef7; }"
+      "description": "Una card per passo (paper, bordo rule, raggio 12px), chi se ne occupa in fondo con un pallino pieno (io) o vuoto (AI); la card dell'AI è tratteggiata e senza fondo. Sotto, la catena di cosa consegna ogni passo.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>2. Specifica</h3><p>Regole scritte prima di iniziare.</p><p class=\"ds-owner\"><span class=\"ds-dot\"></span>Decido io</p></li><li class=\"ds-step ds-ai\"><h3>3. Sviluppo</h3><p>Gli agenti AI scrivono codice e test.</p><p class=\"ds-owner\"><span class=\"ds-dot\"></span>Propone l'AI</p></li></ol>",
+      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 1rem; background: #f7f6fb; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #181335; line-height: 1.6; } .ds-step { display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.25rem; background: #fff; border: 1px solid #e1dfec; border-radius: 12px; } .ds-step h3 { margin: 0 0 .5rem; font-size: 1.25rem; } .ds-step p { margin: 0; color: #575170; } .ds-step .ds-owner { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.5rem; font-size: .8125rem; font-weight: 700; color: #181335; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; background: #181335; } .ds-ai { background: transparent; border: 1.5px dashed #575170; } .ds-ai .ds-owner { color: #575170; } .ds-ai .ds-dot { background: transparent; border: 1.5px solid #575170; }"
     },
     {
       "name": "Validation Verdicts",
       "kind": "custom",
       "refersTo": "verdict-ok",
-      "description": "Esiti del passo Validazione: Approvato e Scartato con il segno di revisione. Unico uso di verde e rosso fuori dall'hero.",
+      "description": "Esiti del passo Verifica: Approvato e Scartato con il segno di revisione. Unico uso di verde e rosso nel sito.",
       "html": "<p class=\"ds-verdicts\"><span class=\"ds-verdict ds-verdict-ok\"><span class=\"ds-vmark\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg></span>Approvato</span><span class=\"ds-verdict ds-verdict-no\"><span class=\"ds-vmark\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></span>Scartato</span></p>",
-      "css": ".ds-verdicts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; } .ds-verdict { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem .25rem .3rem; border: 1px solid; border-radius: 3px; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; } .ds-vmark { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: #ffffff; } .ds-verdict-ok { color: #0a7d4f; background: #e6f3ec; border-color: #a9d3bd; } .ds-verdict-ok .ds-vmark { background: #0a7d4f; } .ds-verdict-no { color: #c62828; background: #fbeceb; border-color: #eeb9b6; } .ds-verdict-no .ds-vmark { background: #c62828; }"
-    },
-    {
-      "name": "Spec Excerpt",
-      "kind": "custom",
-      "refersTo": "spec-figure",
-      "description": "Estratto del CLAUDE.md: di base solo le tre regole citate nei principi, ciascuna su chip con il principio che dimostra; l'estratto completo in un details apribile.",
-      "html": "<figure class=\"ds-spec\"><figcaption>Estratto dal CLAUDE.md di questo sito</figcaption><ul class=\"ds-rules\"><li><code>- Nessuna nuova dipendenza npm senza motivazione esplicita.</code><span class=\"ds-ref\">Principio: L'esperienza come filtro</span></li></ul><details class=\"ds-full\"><summary>Estratto completo</summary><pre><code>## Regole\n<span class=\"ds-q\">- Nessuna nuova dipendenza npm senza motivazione esplicita.</span>- Tono dei testi: italiano, professionale.</code></pre></details></figure>",
-      "css": ".ds-spec { margin: 0; max-width: 27rem; background: #ffffff; border: 1px solid #e1dfec; border-radius: 4px; color: #181335; } .ds-spec figcaption { padding: .7rem 1rem; border-bottom: 1px solid #e1dfec; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #575170; } .ds-rules { display: grid; gap: .6rem; margin: 0; padding: 1rem 1.1rem 1.1rem; list-style: none; } .ds-rules li { padding: .55rem .7rem .6rem; background: #efeef7; border-radius: 2px; } .ds-rules code { display: block; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.65; } .ds-ref { display: block; margin-top: .3rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .75rem; font-weight: 700; line-height: 1.4; color: #575170; } .ds-full { border-top: 1px solid #e1dfec; } .ds-full summary { min-height: 44px; display: flex; align-items: center; padding: .5rem 1.1rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .875rem; font-weight: 700; color: #6035ff; cursor: pointer; } .ds-full pre { margin: 0; padding: 1rem 1.1rem 1.2rem; border-top: 1px solid #e1dfec; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.75; white-space: pre-wrap; } .ds-q { display: block; margin: .15em -.65em; padding: .35em .65em .4em; background: #efeef7; border-radius: 2px; }"
+      "css": ".ds-verdicts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; } .ds-verdict { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem .25rem .3rem; border-radius: 3px; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .8125rem; font-weight: 700; } .ds-vmark { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: #ffffff; } .ds-verdict-ok { color: #0a7d4f; background: #e6f3ec; } .ds-verdict-ok .ds-vmark { background: #0a7d4f; } .ds-verdict-no { color: #c62828; background: #fbeceb; } .ds-verdict-no .ds-vmark { background: #c62828; }"
     },
     {
       "name": "Ledger Row with Stack Tags",
@@ -510,25 +494,33 @@
       "description": "Header bianco pieno con sezione corrente (aria-current) e pulsante Contatti a contorno.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\"><img src=\"/logo.svg\" alt=\"\" width=\"37\" height=\"24\" style=\"display:inline-block;vertical-align:middle;margin-right:.6rem\">Antonio Iovine</a><ul><li><a href=\"#\">Principi</a></li><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
       "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #181335; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #575170; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #181335; } .ds-nav ul a[aria-current] { color: #181335; text-decoration: underline; text-decoration-color: #6035ff; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: #6035ff; text-decoration: none; padding: .45rem .9rem; border: 2px solid #6035ff; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #6035ff; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Stack Timeline",
+      "kind": "custom",
+      "refersTo": "tool-chip",
+      "description": "Lo stack nel tempo: una riga per tecnologia, barra piena ink se in uso oggi, solo contorno ink-2 se esperienza precedente.",
+      "html": "<ul class=\"ds-tl\"><li><span>Kotlin</span><span class=\"ds-track\"><span class=\"ds-bar ds-now\" style=\"left:33%;width:67%\"></span></span><span>2019 – oggi</span></li><li><span>RxJava</span><span class=\"ds-track\"><span class=\"ds-bar\" style=\"left:33%;width:25%\"></span></span><span>2019 – 2021</span></li></ul>",
+      "css": ".ds-tl { list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #181335; } .ds-tl li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 6.5rem; gap: 1rem; align-items: center; padding: .4rem 0; border-top: 1px solid #e1dfec; } .ds-tl li > span:first-child { font-weight: 700; } .ds-tl li > span:last-child { font-size: .875rem; color: #575170; text-align: right; white-space: nowrap; } .ds-track { position: relative; height: .75rem; } .ds-bar { position: absolute; top: 0; bottom: 0; border: 1.5px solid #575170; border-radius: 2px; background: #ffffff; } .ds-bar.ds-now { background: #181335; border-color: #181335; }"
     }
   ],
   "narrative": {
-    "northStar": "Revisione dei token",
-    "overview": "Il metodo si vede, non si dichiara. La pagina è una revisione: l'AI propone, la specifica decide. Il titolo è composto da token in gettoni grigio chiaro; la riga che viola la specifica è barrata in rosso, quella che la rispetta resta in verde ed è l'`h1`. A margine, note di revisione con bordo pieno tinto spiegano la decisione. Tutto il resto del sito usa lo stesso registro: carta bianca, inchiostro indaco notte, filetti sottili, e le citazioni letterali del `CLAUDE.md` del sito come prova di ogni principio.\n\nLa palette viene dal logo (`public/logo.svg`): l'inchiostro e i neutri sono l'indaco del logo, scurito o quasi bianco; il viola del logo è il colore delle azioni (Email, Contatti, link, voce di menu corrente) e non fa altro. Verde significa approvato, rosso significa scartato, e nessuno dei due viene usato per decorare. Il gradiente e il ciano vivono solo dentro il logo. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) compare solo dove si cita o si etichetta materiale tecnico.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti; il viola del logo resta un colore pieno e solo sulle azioni) e il costume da IDE (finestre di editor scure con i tre pallini). Il tono è quello di un documento di review ben tenuto: preciso, sobrio, verificabile.",
+    "northStar": "Una persona, un metodo",
+    "overview": "Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo racconta chi fa cosa in ogni passo (\"Decido io\" / \"Propone l'AI\"), i Progetti e il Percorso danno la prova.\n\nLa palette viene dal logo (`public/logo.svg`): l'inchiostro e i neutri sono l'indaco del logo, scurito o quasi bianco; il viola del logo è il colore delle azioni (Email, Contatti, link, voce di menu corrente) e non fa altro. Verde significa approvato, rosso significa scartato, e compaiono solo negli esiti della verifica del Metodo. Il gradiente e il ciano vivono solo dentro il logo. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) resta solo nei tag dello stack.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito \"troppo tecnico\" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.",
     "keyCharacteristics": [
       "Carta bianca (`paper`) e inchiostro indaco notte (`ink`); sezioni alternate appena tinte d'indaco (`tint`), mai scure.",
       "Viola del logo (`accent`) solo per le azioni; il logo, con il suo gradiente e il ciano, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.",
-      "Verde (`ok`) e rosso (`no`) con funzione unica: approvato e scartato.",
-      "Gettoni di token nel titolo, con cascata e barratura una sola volta al caricamento.",
-      "Note di revisione a bordo pieno tinto, in monospazio, con segno di spunta o croce; le citazioni usano una nota neutra, senza segno né colore di giudizio.",
+      "Verde (`ok`) e rosso (`no`) con funzione unica: gli esiti Approvato e Scartato del passo Verifica.",
+      "Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.",
+      "Foto piccola (64px, tonda) accanto al nome, mai in primo piano.",
       "Filetti di 1px (`rule`) e di 2px in inchiostro come struttura; angoli quasi vivi (2–4px).",
-      "Monospazio solo per regole citate, cartellini di responsabilità, tag dello stack ed estratto del `CLAUDE.md`."
+      "Monospazio solo per i tag dello stack."
     ],
     "rules": [
       {
         "name": "La Regola del Giudizio",
         "section": "colors",
-        "body": "Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (riga di token, nota, segno, riga citata); un uso decorativo è un errore."
+        "body": "Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (oggi solo gli esiti del passo Verifica); un uso decorativo è un errore."
       },
       {
         "name": "La Regola dell'Azione",
@@ -548,12 +540,12 @@
       {
         "name": "La Regola del Monospazio",
         "section": "typography",
-        "body": "JetBrains Mono compare solo per le regole citate (note), i cartellini di responsabilità (Antonio / Agente AI), i tag dello stack e l'estratto del `CLAUDE.md`. Titoli, gettoni, testo corrente e pulsanti restano in Schibsted Grotesk."
+        "body": "JetBrains Mono compare solo nei tag dello stack. Titoli, cartellini, esiti, testo corrente e pulsanti restano in Schibsted Grotesk: chi non è tecnico non deve leggere \"codice\"."
       },
       {
         "name": "La Regola senza Occhiello",
         "section": "typography",
-        "body": "Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Un solo `h1`: la riga approvata del titolo."
+        "body": "Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Un solo `h1`: le due righe del titolo dell'hero."
       },
       {
         "name": "La Regola del Foglio",
@@ -563,16 +555,16 @@
       {
         "name": "La Regola del Bordo Pieno",
         "section": "shapes",
-        "body": "Le note tinte hanno il bordo su tutti e quattro i lati nel colore `-line` del loro giudizio; mai una barra laterale colorata su un solo lato."
+        "body": "Gli elementi tinti hanno il bordo su tutti e quattro i lati; mai una barra laterale colorata su un solo lato."
       }
     ],
     "dos": [
-      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: le note dell'hero e gli esiti del passo Validazione.",
+      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: gli esiti del passo Verifica.",
       "Do aprire ogni sezione con l'`h2` (Headline, 800, -0.03em) senza nulla sopra.",
-      "Do citare il `CLAUDE.md` del sito alla lettera nelle note dei principi e nell'estratto del metodo, ed evidenziare le righe citate in `chip`; un test verifica l'allineamento. Le regole da specifiche di clienti dichiarano la fonte.",
+      "Do spiegare il metodo a parole, per chi non è tecnico: chi fa cosa, e perché. I dettagli tecnici stanno nei tag dello stack dei progetti e delle competenze.",
       "Do usare il viola `accent` (#6035ff) solo per le azioni: pulsante principale, \"Contatti\", link testuali, voce di menu corrente.",
-      "Do tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, con l'indirizzo email sempre visibile; ogni invito al contatto porta a `#contatti`.",
-      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint` (Principi carta, Metodo tinta, Servizi carta, Progetti tinta, Competenze carta).",
+      "Do tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, senza indirizzo in chiaro né pulsante di copia; ogni invito al contatto porta a `#contatti`.",
+      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint` (Metodo tinta, Servizi carta, Progetti tinta, Percorso carta, Competenze tinta; senza Percorso, Competenze torna carta).",
       "Do usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--accent`, `--accent-hover`, `--ok*`, `--no*`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.",
       "Do mantenere pulsanti alti almeno 48px, il toggle del menu a 44px, il focus a 3px `ink` e lo stato finale statico con `prefers-reduced-motion`.",
       "Do scrivere in registro impersonale verso il visitatore e in prima persona per Antonio."
@@ -583,9 +575,11 @@
       "Don't ricolorare, deformare o ingrandire il logo come decorazione di sezione.",
       "Don't usare il verde o il rosso come decorazione, accento di marca o stato generico.",
       "Don't mettere occhielli, kicker o etichette sopra i titoli.",
-      "Don't dare alle note una barra colorata su un solo lato: il bordo è sempre pieno.",
-      "Don't usare JetBrains Mono per titoli, gettoni, testo corrente o pulsanti.",
-      "Don't riprodurre il costume da IDE (finestra scura, tre pallini) né il kit landing AI (statistiche, card fluttuanti, pillole).",
+      "Don't dare a un elemento tinto una barra colorata su un solo lato: il bordo è sempre pieno.",
+      "Don't usare JetBrains Mono fuori dai tag dello stack.",
+      "Don't mostrare file di regole, estratti di specifiche o gergo da sviluppatore nel racconto del metodo.",
+      "Don't mettere la foto in primo piano (apertura, grande formato, sfondo di sezione).",
+      "Don't riprodurre il costume da IDE (finestra scura, tre pallini, terminali o chat finte) né il kit landing AI (statistiche, card fluttuanti, pillole).",
       "Don't superare 4px di raggio su controlli e superfici."
     ]
   }

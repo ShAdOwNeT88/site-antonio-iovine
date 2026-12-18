@@ -1,0 +1,32 @@
+import { DestroyRef, afterNextRender, inject } from '@angular/core';
+
+// Elementi che entrano in scena quando arrivano nello schermo: le card e la catena del Metodo, le barre del grafico
+// dello stack, le righe del registro. Il contenuto è visibile di default (prerendering, script falliti): solo qui,
+// nel browser e se il visitatore non ha chiesto movimento ridotto, <html> riceve la classe "motion" che nasconde
+// gli elementi finché non ricevono "in".
+const TARGETS = '.steps, .outputs, .timeline, .ledger-row';
+
+export function revealOnScroll(): void {
+  const destroyRef = inject(DestroyRef);
+  afterNextRender(() => {
+    if (!('IntersectionObserver' in window)) return;
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
+    // Ciò che è già nello schermo parte subito, nello stesso passaggio in cui si attiva "motion": nessun lampo.
+    const inView = (el: HTMLElement) => el.getBoundingClientRect().top < innerHeight * 0.9;
+    for (const el of targets) if (inView(el)) el.classList.add('in');
+    document.documentElement.classList.add('motion');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in');
+          observer.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    for (const el of targets) if (!el.classList.contains('in')) observer.observe(el);
+    destroyRef.onDestroy(() => observer.disconnect());
+  });
+}

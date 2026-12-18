@@ -16,81 +16,121 @@ export const profile = {
 
 export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`;
 
-// L'hero mostra il metodo come una revisione di token: l'AI propone, la specifica decide.
-// `title` + `highlight` formano l'h1; `rejected` è la proposta scartata (dimostrativa, non un fatto).
+// Hero: il messaggio centrale in due righe (la prima in secondo piano), poi chi sono e i contatti.
+// `title` + `highlight` formano l'h1.
 export const hero = {
   title: 'L\'AI genera codice.',
-  rejected: 'E lo manda subito in produzione.',
-  highlight: 'L\'esperienza decide cosa merita la produzione.',
-  rejectedNote: { label: 'Scartato', text: 'Nessuna verifica prima del rilascio: per la specifica il lavoro non è finito.' },
-  approvedNote: { label: 'Approvato', text: 'Rispetta la specifica scritta prima del codice.' },
-  text: 'Sviluppo app Android in Kotlin e backend in Kotlin e Java da oltre dieci anni, per aziende, startup e software house: app native, modernizzazione di app Java, MVP con backend e integrazione dell\'AI su stack JVM.',
+  highlight: 'L\'esperienza decide cosa arriva agli utenti.',
+  text: 'Progetto software e soluzioni potenziate dall\'AI, dove le decisioni restano mie. Dal 2015 sviluppo app Android; negli ultimi anni anche backend in Kotlin e Java, per aziende, startup e software house: app native, modernizzazione di app Java, MVP con backend e integrazione dell\'AI su stack JVM.',
+  // Foto piccola accanto al nome, non in primo piano (public/antonio.webp, 320×320).
+  photo: 'antonio.webp',
 };
 
-// Il messaggio centrale del sito: perché non sono "schiavo" dell'AI.
-// `rule` è una riga letterale del CLAUDE.md di questo sito (un test lo verifica): il Metodo la evidenzia nell'estratto.
-// `clientRule`, se c'è, viene da una specifica reale di un progetto cliente, anonimizzata e tradotta, e prende il
-// posto di `rule` nella nota accanto al principio; senza, la nota mostra `rule` con la fonte predefinita.
-export type Principle = { title: string; text: string; rule: string; clientRule?: { text: string; source: string } };
-export const ruleSourceDefault = 'Dal CLAUDE.md di questo sito';
+// Il metodo, raccontato a parole: chi fa cosa in ogni passo, poi i principi che lo reggono.
+// owner: chi lavora in quel passo ('io' = Antonio, 'ai' = agenti AI).
+// verdict: il passo mostra i due esiti possibili della verifica (Approvato / Scartato).
+// output: cosa consegna il passo, mostrato nella catena sotto le card.
+export type Step = { title: string; owner: 'io' | 'ai'; text: string; output: string; verdict?: boolean };
+export const method = {
+  title: 'Il metodo: l\'AI propone, io decido',
+  text: 'Prima metto per iscritto cosa deve fare il software e con quali regole; poi l\'AI scrive il codice dentro quei confini; alla fine controllo io ogni parte. Si chiama Spec-Driven Development: la specifica guida il lavoro.',
+  owners: { io: 'Decido io', ai: 'Propone l\'AI' },
+  verdicts: { ok: 'Approvato', no: 'Scartato' },
+  steps: [
+    { title: 'Analisi', owner: 'io', text: 'Obiettivi, requisiti e compromessi. Le decisioni che non si delegano.', output: 'Obiettivi chiari' },
+    { title: 'Specifica', owner: 'io', text: 'Architettura e regole scritte prima di iniziare: il metro con cui verrà giudicato il codice.', output: 'Specifica scritta' },
+    { title: 'Sviluppo', owner: 'ai', text: 'Gli agenti AI pianificano e scrivono codice e test, dentro la specifica.', output: 'Codice e test' },
+    { title: 'Verifica', owner: 'io', text: 'Rileggo, provo e controllo la sicurezza. Ciò che rispetta la specifica passa, il resto si corregge o si scarta.', output: 'Rilascio approvato', verdict: true },
+  ] as Step[],
+  outputsTitle: 'Ogni passo consegna',
+  principlesTitle: 'Come lavoro',
+  principles: [
+    {
+      title: 'Visione d\'insieme, dal business al codice',
+      text: 'Una buona scelta tecnica tiene insieme obiettivi di business, qualità del software e persone. Seguo il progetto dall\'architettura fino ai dettagli dell\'implementazione, senza perdere di vista nessuno dei tre.',
+    },
+    {
+      title: 'L\'AI come strumento, il giudizio resta mio',
+      text: 'Uso l\'AI in tutto il lavoro di engineering: per scrivere codice, rivedere quello esistente, preparare i test e confrontare alternative di architettura. Scegliere quale strada prendere resta un lavoro di giudizio tecnico.',
+    },
+  ],
+};
 
-export const principles = {
-  title: 'Tre principi per usare l\'AI senza dipenderne',
-  text: 'Un agente AI produce codice plausibile, non necessariamente corretto. La differenza la fa chi sa riconoscerla.',
+// Percorso professionale dal profilo LinkedIn: prima i ruoli in corso, poi i precedenti. Solo ruoli reali.
+// roles: più ruoli nella stessa azienda. Se l'elenco è vuoto la sezione e la sua voce di menu non vengono mostrate.
+// Non inclusi: assistenza PC part-time (Active Store, 2015–2020) e servizio civile (2009–2010).
+export type CareerEntry = {
+  company: string;
+  years: string;
+  place?: string;
+  role?: string;
+  roles?: { title: string; years: string }[];
+  text?: string;
+};
+export const career = {
+  title: 'Percorso',
+  text: 'Dal 2015 sviluppo app Android; negli anni si sono aggiunti il backend, la guida dei team e la formazione.',
   items: [
     {
-      title: 'Le specifiche come contratto',
-      text: 'Architettura, vincoli e definizione di "fatto" sono scritti in file .md prima di generare codice. L\'output dell\'AI si misura contro questo contratto, non contro l\'impressione che funzioni.',
-      rule: '`npm test` e `npm run build` verdi, senza warning di budget',
-      clientRule: {
-        text: 'Ogni chiamata di I/O sta in una classe `services/` dietro un\'interfaccia astratta, con un\'implementazione `Mock*` e una `Http*`.',
-        source: 'Da una specifica di un\'app mobile, anonimizzata',
-      },
+      company: 'Safehire.ai',
+      years: '2025 – oggi',
+      place: 'Da remoto',
+      role: 'Backend Engineer, freelance',
+      text: 'Backend della piattaforma di screening del rischio digitale nella selezione del personale, con un\'AI spiegabile per decisioni più eque e trasparenti: API REST e microservizi in Kotlin e Spring Boot, poi manutenzione e nuove funzionalità.',
     },
     {
-      title: 'L\'esperienza come filtro',
-      text: 'Dieci anni di sistemi in produzione permettono di riconoscere soluzioni fragili, astrazioni inutili e problemi di sicurezza anche quando il codice compila e i test passano.',
-      rule: 'Nessuna nuova dipendenza npm senza motivazione esplicita.',
-      clientRule: {
-        text: 'Kotlin resta ≥ 1.9.0 finché la CI usa Maven 3.10+: con un `kotlin-maven-plugin` più vecchio la build è verde, ma ogni `@Entity` compila `final` e l\'app si ferma all\'avvio.',
-        source: 'Da una specifica di un backend Kotlin, anonimizzata',
-      },
+      company: 'Aton',
+      years: '2024 – oggi',
+      place: 'Treviso, in parte da remoto',
+      role: 'Senior Android Engineer, freelance',
     },
     {
-      title: 'La responsabilità resta umana',
-      text: 'L\'AI propone, io valuto: adotto, correggo o scarto. Ogni riga che arriva in produzione è stata validata da me e ne rispondo personalmente.',
-      rule: 'Pagina verificata nel browser su desktop e mobile',
-      clientRule: {
-        text: 'Il rilascio in produzione richiede un tag `v<versione>` creato a mano: nessun workflow lo crea.',
-        source: 'Da una specifica di un backend Kotlin, anonimizzata',
-      },
+      company: 'Develhope',
+      years: '2019 – oggi',
+      place: 'Benevento e da remoto',
+      roles: [
+        { title: 'Back End Engineer e Team Lead', years: '2023 – oggi' },
+        { title: 'Android Senior Engineer e Team Lead', years: '2021 – 2024' },
+        { title: 'Tutor dei corsi di sviluppo Android e backend (Java, Kotlin, Spring)', years: '2019 – 2024' },
+        { title: 'Android Engineer, freelance', years: '2019 – 2023' },
+      ],
+      text: 'Oggi il codice lato server e le API delle applicazioni web; prima la guida tecnica del team mobile, con revisioni del codice, definizione dei requisiti, rilasci e crescita degli sviluppatori.',
     },
-  ] as Principle[],
+    {
+      company: 'PwC Italy',
+      years: '2022 – 2023',
+      place: 'Milano, da remoto',
+      role: 'Android Engineer, freelance',
+      text: 'Sviluppo e manutenzione di app Android native: nuove funzionalità con team di più discipline, integrazione di API esterne, test unitari e miglioramento delle prestazioni.',
+    },
+    {
+      company: 'Alter Ego Mobile Solutions',
+      years: '2015 – 2017',
+      place: 'Torino',
+      role: 'Junior Android Developer',
+      text: 'Progettazione e sviluppo di app Android.',
+    },
+  ] as CareerEntry[],
 };
 
-// verdict: il passo mostra i due esiti possibili della revisione (Approvato / Scartato), come nell'hero.
-export const method = {
-  title: 'Il metodo, dal requisito alla produzione',
-  // owner: chi decide o produce in quella fase
-  steps: [
-    { title: 'Analisi', owner: 'Antonio', text: 'Requisiti, obiettivi di business e trade-off. Le decisioni che non si delegano.' },
-    { title: 'Specifica', owner: 'Antonio', text: 'Architettura e regole documentate in .md: il criterio con cui verrà giudicato il codice.' },
-    { title: 'Implementazione', owner: 'Agente AI', text: 'Gli agenti AI producono codice, test e parti ripetitive all\'interno delle specifiche.' },
-    { title: 'Validazione', owner: 'Antonio', text: 'Review, test e verifiche di sicurezza. Ciò che non rispetta le specifiche viene corretto o scartato.', verdict: true },
-  ] as { title: string; owner: string; text: string; verdict?: boolean }[],
-  // Estratto reale del CLAUDE.md di questo sito: tenerlo allineato al file.
-  specCaption: 'Estratto dal CLAUDE.md di questo sito',
-  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione. Qui sotto, le tre regole di questo sito che applicano i principi.',
-  specFullLabel: 'Estratto completo',
-  spec: `## Regole
-- Ogni componente: \`ChangeDetectionStrategy.OnPush\`, campi esposti al template \`protected readonly\`.
-- Accessibilità obbligatoria: HTML semantico, un solo \`h1\`, \`aria-labelledby\` sulle sezioni, alt sulle immagini, focus visibile, rispetto di \`prefers-reduced-motion\`.
-- Nessuna nuova dipendenza npm senza motivazione esplicita.
-- Tono dei testi: italiano, professionale, nessuna emoji, nessun dato inventato (metriche, clienti, risultati).
-
-## Definizione di "fatto"
-- \`npm test\` e \`npm run build\` verdi, senza warning di budget
-- Pagina verificata nel browser su desktop e mobile (menu a scomparsa sotto i 960px)`,
+// Lo stack nel tempo (sezione Competenze): da quale anno a quale anno ho usato ogni tecnologia.
+// to assente = in uso oggi. Anni ricavati dal percorso e dai progetti qui sopra; where dice dove.
+export type StackSpan = { name: string; from: number; to?: number; where: string };
+export const stackTimeline = {
+  title: 'Lo stack nel tempo',
+  from: 2015,
+  items: [
+    { name: 'Android', from: 2015, where: 'Alter Ego, Develhope, Migreat, Urbnx, Stadeo, PwC, Uniwhere, Aton' },
+    { name: 'Java', from: 2015, where: 'App Android, Develhope (backend e corsi), Uniwhere' },
+    { name: 'Kotlin', from: 2019, where: 'Migreat, Urbnx, Stadeo, PwC, Uniwhere, Safehire.ai' },
+    { name: 'RxJava', from: 2019, to: 2021, where: 'Migreat, Urbnx' },
+    { name: 'Coroutines', from: 2022, where: 'Uniwhere' },
+    { name: 'Jetpack Compose', from: 2022, where: 'Uniwhere' },
+    { name: 'Spring Boot', from: 2023, where: 'Develhope (backend e corsi), Safehire.ai' },
+    { name: 'MySQL', from: 2022, where: 'Develhope, Uniwhere, Safehire.ai' },
+    { name: 'Docker', from: 2023, where: 'Develhope, Safehire.ai' },
+    { name: 'Flutter', from: 2026, where: 'Agreengento' },
+  ] as StackSpan[],
 };
 
 // Clienti e realtà con cui ho collaborato (fascia sotto l'hero)
@@ -126,8 +166,8 @@ export const projects: Project[] = [
     title: 'Safehire.ai',
     years: 'dal 2025 · in corso',
     area: 'Analisi del rischio digitale',
-    text: 'Screening del rischio digitale per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.',
-    role: 'Backend lead, architettura e sviluppo dei servizi Kotlin',
+    text: 'Piattaforma di screening del rischio digitale nella selezione del personale: un\'AI spiegabile individua segnali che i controlli tradizionali non raggiungono, e gli analisti rivedono ogni report prima della consegna.',
+    role: 'Backend Engineer, architettura e sviluppo dei servizi Kotlin',
     stack: ['Kotlin', 'Spring', 'Spring Boot', 'MySQL'],
     topics: ['Piattaforma', 'Dati sensibili', 'Revisione umana'],
   },
