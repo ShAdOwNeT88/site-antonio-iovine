@@ -42,3 +42,14 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 - `npm test` e `npm run build` verdi, senza warning di budget
 - Pagina verificata nel browser su desktop e mobile (menu a scomparsa sotto i 960px)
 - Contenuti nuovi aggiunti in `content.ts`, non nei template
+
+## Documentazione
+
+La [mappa della documentazione](docs/README.md) descrive come mantenere aggiornati i documenti in `docs/`.
+
+- `docs/REQUIREMENTS.md` definisce il contratto funzionale corrente e `docs/TECHNICAL.md` descrive l'implementazione attuale. Entrambi descrivono lo stato presente, senza cronologie delle modifiche.
+- `docs/DECISIONS.md` raccoglie le decisioni datate. Per superare una decisione aggiungere una nuova voce collegata alla precedente, senza riscriverla.
+- `docs/research/` contiene le indagini datate che precedono la progettazione, con fatti verificati, proposte e questioni aperte. Aggiornare un'indagine solo finché una specifica non si basa su di essa.
+- `docs/specs/` e `docs/plans/` conservano le specifiche accettate e i piani di implementazione. Sono documenti storici da lasciare invariati.
+
+Dopo ogni modifica verificata, aggiornare i requisiti e la documentazione tecnica sostituendo le informazioni obsolete e registrare le scelte durature in `docs/DECISIONS.md`.

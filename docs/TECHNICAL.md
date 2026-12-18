@@ -1,0 +1,85 @@
+# Implementazione del sito
+
+L'applicazione Angular 22 produce una pagina HTML statica. Il browser riceve i contenuti già
+renderizzati e Angular attiva le interazioni tramite idratazione. Cloudflare Workers serve i
+file della build. Non occorre un processo Node in produzione.
+
+## Dai contenuti alla pagina
+
+1. [content.ts](../src/app/content.ts) definisce profilo, testi, clienti, servizi, progetti,
+   esperienze e tecnologie. Da questi dati derivano anche `whatsappUrl`, `stack` e
+   `personSchema`. [dati-da-compilare.json](../dati-da-compilare.json) serve alla raccolta
+   dei dati e resta fuori dalla build.
+2. [App](../src/app/app.ts) compone i [componenti standalone](../src/app/sections/) con template
+   inline e strategia `OnPush`. I componenti leggono i dati direttamente dal modulo dei contenuti.
+   Gli stili e le variabili CSS sono in [styles.scss](../src/styles.scss). Immagini, icone e font
+   locali provengono da [public/](../public/).
+3. La [configurazione di build](../angular.json) usa `outputMode: "static"`.
+   [main.server.ts](../src/main.server.ts) carica la [configurazione server](../src/app/app.config.server.ts)
+   che applica [RenderMode.Prerender](../src/app/app.routes.server.ts). Durante il rendering,
+   [addStructuredData](../src/app/structured-data.ts) aggiunge il JSON-LD `Person` alla pagina.
+   Il controllo sull'identificativo `ld-person` evita duplicati.
+4. Dopo `ng build`, lo [script postbuild](../scripts/postbuild.ts) rimuove `index.csr.html`
+   e scrive `llms.txt` con il [generatore Markdown](../src/app/llms-txt.ts). Per ottenere
+   entrambi i passaggi usare `npm run build`.
+5. Nel browser [main.ts](../src/main.ts) avvia l'app con
+   [provideClientHydration](../src/app/app.config.ts). Il menu e le animazioni inizializzano
+   gli osservatori dopo il rendering.
+
+## Sezioni e interazioni
+
+| Componente | Dati e comportamento |
+|---|---|
+| [Header](../src/app/sections/header.ts) | Link ad ancore, senza router applicativo. I signal gestiscono menu, scorrimento e sezione attiva. Con `max-width: 960px` il menu si apre a pulsante. |
+| [Hero](../src/app/sections/hero.ts) e [Contatti](../src/app/sections/contact.ts) | Condividono [ContactActions](../src/app/sections/contact-actions.ts). I link usano `mailto:`, WhatsApp e LinkedIn. Il sito non raccoglie i messaggi. |
+| [Metodo](../src/app/sections/method.ts) e [Servizi](../src/app/sections/services.ts) | `method.steps` alimenta i passi e le relative consegne. Seguono i principi di `method.principles`. Ogni servizio indica destinatario, titolo e descrizione. Un unico link chiude l'elenco e porta ai contatti. |
+| [Progetti](../src/app/sections/projects.ts) | `featuredProjects` separa i primi quattro progetti da quelli compatti. I campi facoltativi sono condizionali. |
+| [Percorso](../src/app/sections/career.ts) | `career.items.length` governa sezione e voce di menu. Ogni esperienza può avere un singolo `role` oppure un elenco `roles[]` con i periodi dei singoli incarichi. |
+| [Competenze](../src/app/sections/competences.ts) | Il grafico usa `stackTimeline`. Senza anno di fine la tecnologia è in uso e la barra arriva all'anno corrente calcolato al rendering. |
+
+[reveal.ts](../src/app/reveal.ts) mantiene visibili i contenuti di base. Attiva le animazioni
+all'ingresso nell'area visibile solo se esiste `IntersectionObserver` e il browser indica
+`prefers-reduced-motion: no-preference`.
+
+## Sviluppo e pubblicazione
+
+Il [lockfile](../package-lock.json) riporta per Angular CLI 22.3.2 il vincolo Node
+`^22.22.3 || ^24.15.0 || >=26.0.0`. La soglia 22.18 indicata nel [README](../README.md#requisiti)
+per lo script TypeScript non copre tutte le dipendenze. Per la linea Node 24 usare almeno 24.15.0.
+Gli script sono definiti in [package.json](../package.json).
+
+| Comando | Risultato |
+|---|---|
+| `npm install` | Installa le dipendenze. |
+| `npm start` | Avvia lo sviluppo su `http://localhost:4200`. |
+| `npm test -- --watch=false` | Esegue la suite Vitest una volta. |
+| `npm run build` | Genera i file da pubblicare in `dist/sito/browser/`, incluso il postbuild. |
+| `npx wrangler deploy` | Pubblica la build sul Worker configurato. |
+
+[wrangler.toml](../wrangler.toml) configura il Worker `antonio-iovine` e la gestione
+`404-page` tramite [404.html](../public/404.html). [Gli header](../public/_headers) definiscono
+le direttive HTTP e la cache di script, stili e font. Il [README](../README.md#pubblicazione-su-cloudflare-workers)
+descrive anche la pubblicazione da Git. La configurazione locale da sola non attesta lo stato
+della distribuzione pubblica.
+
+## Verifiche
+
+- [app.spec.ts](../src/app/app.spec.ts) copre titolo, foto, contatti, ancore, passi e principi
+  del metodo, percorso, grafico, clienti, dati strutturati e parti di `llms.txt`.
+- Verificare che la build termini senza avvisi di budget. Controllare in `dist/sito/browser/`
+  l'HTML completo, un solo JSON-LD `Person`, il riepilogo testuale e l'assenza di `index.csr.html`.
+- Provare su desktop e mobile le ancore, il focus all'apertura e alla chiusura del menu con
+  Esc, i collegamenti di contatto e la preferenza di movimento ridotto.
+
+## Limiti verificati
+
+- Per le esperienze con più ruoli, [il generatore di llms.txt](../src/app/llms-txt.ts) legge
+  solo `role`. Nella voce Develhope scrive `undefined` e omette i ruoli di `roles[]`.
+  La sezione HTML gestisce entrambi i formati. Il test sul riepilogo non copre questo caso.
+- I metadati social in [index.html](../src/index.html) sono scritti a mano. `og:image` usa il
+  percorso relativo `/og-image.png`. Mancano canonical, `og:url`, sitemap e `url` nel JSON-LD
+  in attesa del [dominio definitivo](REQUIREMENTS.md#questioni-aperte).
+- Alcune etichette di navigazione e azioni sono nei template. Per modificare i testi controllare
+  anche [Header](../src/app/sections/header.ts) e [ContactActions](../src/app/sections/contact-actions.ts).
+- Il file [`_headers`](../public/_headers) non contiene una Content Security Policy.
+  La relativa verifica sul sito pubblicato è indicata nelle [note del progetto](../README.md#note).
