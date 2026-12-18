@@ -35,11 +35,14 @@
 /* Revisione dei token: carta, inchiostro, gettoni grigi; verde = approvato, rosso = scartato, e nient'altro. */
 :root {
   --paper: #ffffff;
-  --tint: #f5f6f8;
-  --ink: #111418;
-  --ink-2: #4a5059;
-  --rule: #dfe3e8;
-  --chip: #eceff3;
+  /* Palette ricavata dal logo (public/logo.svg): neutri e inchiostro nella tinta dell'indaco, viola per le azioni. */
+  --tint: #f7f6fb;
+  --ink: #181335;
+  --ink-2: #575170;
+  --rule: #e1dfec;
+  --chip: #efeef7;
+  --accent: #6035ff;
+  --accent-hover: #4a22e0;
   --ok: #0a7d4f;
   --ok-wash: #e6f3ec;
   --ok-line: #a9d3bd;
@@ -69,7 +72,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
 ul, ol, dl, dd { list-style: none; margin: 0; padding: 0; }
 img { max-width: 100%; }
-::selection { background: #d6dde6; color: var(--ink); }
+::selection { background: #ded8fd; color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
 .container { width: min(1200px, 100% - 3rem); margin-inline: auto; }
@@ -85,7 +88,7 @@ img { max-width: 100%; }
 .actions-email .address { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; user-select: all; }
 .copy { min-height: 44px; padding: .45rem .85rem; font: inherit; font-size: .8125rem; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: 3px; cursor: pointer; }
 .copy-status { flex-basis: 100%; font-size: .8125rem; color: var(--ink-2); }
-.copy:hover { border-color: var(--ink); }
+.copy:hover { border-color: var(--accent); }
 .btn {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem;
   font: inherit; font-weight: 700; color: var(--ink); background: var(--paper);
@@ -94,9 +97,9 @@ img { max-width: 100%; }
 }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--ink); color: var(--paper); }
-.btn-primary:hover { background: #2c3139; border-color: #2c3139; }
-.link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.link { font-weight: 700; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
 .link:hover { text-decoration-color: var(--ink-2); }
 
 /* Segni e note di revisione */
@@ -121,13 +124,14 @@ img { max-width: 100%; }
 app-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); display: flex; align-items: center; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color .2s; }
 app-header.scrolled { border-bottom-color: var(--rule); }
 .nav { display: flex; align-items: center; gap: 1.75rem; }
-.brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; text-decoration: none; }
+.brand img { display: block; height: 24px; width: auto; }
 .links { display: flex; align-items: center; gap: 1.5rem; }
 .links a { color: var(--ink-2); font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; }
 .links a:hover { color: var(--ink); }
-.links a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
-.nav-contact { font-weight: 700; font-size: .9375rem; text-decoration: none; padding: .45rem .9rem; border: 2px solid var(--ink); border-radius: 4px; }
-.nav-contact:hover, .nav-contact[aria-current] { background: var(--ink); color: var(--paper); }
+.links a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+.nav-contact { font-weight: 700; font-size: .9375rem; color: var(--accent); text-decoration: none; padding: .45rem .9rem; border: 2px solid var(--accent); border-radius: 4px; }
+.nav-contact:hover, .nav-contact[aria-current] { background: var(--accent); color: var(--paper); }
 .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
 
 /* Hero: la revisione dei token */
@@ -148,7 +152,7 @@ app-header.scrolled { border-bottom-color: var(--rule); }
 .hero-name .hero-role { display: block; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin-top: .2rem; }
 .lead { grid-area: lead; max-width: 36rem; color: var(--ink-2); }
 .lead p { margin-bottom: .6rem; }
-.lead .link { color: var(--ink); }
+.lead .link { color: var(--accent); }
 
 .clients { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; margin-top: 3rem; }
 .clients > p { margin: 0; font-size: .875rem; font-weight: 600; color: var(--ink-2); }
@@ -231,6 +235,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .contact p { color: var(--ink-2); margin-bottom: .5rem; }
 .footer { padding: 1.75rem 0 2.25rem; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
 .footer p { margin: 0; }
+.footer .container { display: flex; align-items: center; gap: .9rem; }
+.footer-mark { display: block; flex: none; height: 18px; width: auto; }
 
 /* Movimento: la revisione si svolge una volta al caricamento; con movimento ridotto si vede lo stato finale */
 @media (prefers-reduced-motion: no-preference) {
@@ -279,6 +285,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .actions .btn { justify-content: center; }
   .actions .btn-primary, .actions .actions-email { grid-column: 1 / -1; }
   .clients ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 1rem 2rem; }
+  .footer .container { align-items: flex-start; }
+  .footer-mark { margin-top: .2rem; }
   .footer .part { display: block; }
   .footer .sep { display: none; }
 }

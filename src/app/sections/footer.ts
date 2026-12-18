@@ -7,6 +7,7 @@ import { profile } from '../content';
   template: `
     <footer class="footer">
       <div class="container">
+        <img class="footer-mark" src="logo.svg" alt="" width="28" height="18" />
         <p>
           @for (part of parts; track part.text; let first = $first) {@if (!first) {<span class="sep" aria-hidden="true">·</span>&ngsp;}<span [class.nowrap]="!part.pieces" class="part">@if (part.pieces) {@for (pc of part.pieces; track pc; let last = $last) {<span class="nowrap">{{ pc }}</span>@if (!last) {&ngsp;·&ngsp;}}} @else {{{ part.text }}}</span>&ngsp;}
         </p>

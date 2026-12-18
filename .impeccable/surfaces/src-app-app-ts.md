@@ -8,6 +8,7 @@ related_targets: []
 # Surface brief: sito one-page (src/app/app.ts)
 
 - **Scope:** redesign completo della one-page; mondo visivo sostitutivo (il vecchio kit gradiente AI-SaaS è anti-riferimento).
+- **Emendamento palette (2026-12-18, scelta dell'utente):** la palette viene dal logo `public/logo.svg`. Inchiostro e neutri nella tinta dell'indaco del logo, viola del logo (#6035ff) solo per le azioni, gradiente e ciano solo dentro il logo. Verde e rosso restano i soli colori di giudizio.
 - **Mode:** Persuade.
 - **Audience/job:** committenti diretti e tech lead di software house, arrivati da LinkedIn, valutano in secondi se fidarsi; poi contattano.
 - **Proof:** clienti reali, progetti (ruolo/stack/anni quando forniti in `dati-da-compilare.json`), estratto reale del CLAUDE.md del sito (senza link al repo).

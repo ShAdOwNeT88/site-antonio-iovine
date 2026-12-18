@@ -21,7 +21,7 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
   },
   template: `
     <nav class="container nav" aria-label="Principale">
-      <a class="brand" href="#top">{{ profile.name }}</a>
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="37" height="24" />{{ profile.name }}</a>
       <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">
         @for (l of links; track l.id) {
           <li><a [href]="'#' + l.id" [attr.aria-current]="isCurrent(l) ? 'location' : null">{{ l.label }}</a></li>
