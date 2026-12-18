@@ -14,8 +14,10 @@ Per pubblico e priorità si veda [PRODUCT.md](../PRODUCT.md#product-purpose).
 
 - L'apertura presenta nome, ruolo, foto piccola, attività, contatti e clienti. Il titolo comunica
   che l'AI genera codice e che Antonio decide cosa arriva agli utenti.
-- Il nome di ciascun cliente è leggibile anche in assenza del logo. La foto accanto al nome
-  evita di ripetere l'identità di Antonio ai lettori di schermo.
+- I clienti compaiono in una fila di riquadri con il solo logo, senza etichetta né nomi scritti.
+  Il nome di ciascun cliente è nel testo alternativo del logo, ed è scritto nel riquadro se il
+  logo manca; l'elenco si annuncia ai lettori di schermo come "Hanno lavorato con me". La foto
+  accanto al nome evita di ripetere l'identità di Antonio ai lettori di schermo.
 
 Fonti [Posizionamento](../PRODUCT.md#positioning), [Hero](../DESIGN.md#hero) e
 [Fascia clienti](../DESIGN.md#fascia-clienti).

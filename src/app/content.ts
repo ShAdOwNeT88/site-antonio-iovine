@@ -159,16 +159,18 @@ export const stackTimeline = {
   ] as StackSpan[],
 };
 
-// Clienti e realtà con cui ho collaborato (fascia sotto l'hero)
-// logo: file in public/clients/ (SVG o PNG trasparente). Senza logo viene mostrato il nome; showName per icone senza scritta.
-export const clients: { name: string; logo?: string; showName?: boolean }[] = [
-  { name: 'Amony', logo: 'clients/amony.png' },
-  { name: 'Aton', logo: 'clients/aton.svg' },
-  { name: 'Develhope', logo: 'clients/develhope.svg' },
-  { name: 'Safehire.ai', logo: 'clients/safehire.png' },
-  { name: 'Stadeo', logo: 'clients/stadeo.png', showName: true },
-  { name: 'Uniwhere', logo: 'clients/uniwhere.svg', showName: true },
-  { name: 'Urbnx', logo: 'clients/urbnx.svg' },
+// Clienti e realtà con cui ho collaborato (fascia sotto l'hero): un riquadro per cliente, solo il logo.
+// logo: file in public/clients/ (SVG o PNG trasparente). Senza logo nel riquadro viene mostrato il nome.
+// aspect: larghezza / altezza del logo. Serve a dare a ogni logo la stessa area: i loghi larghi si abbassano, quelli quadrati si stringono.
+export type Client = { name: string; logo?: string; aspect?: number };
+export const clients: Client[] = [
+  { name: 'Amony', logo: 'clients/amony.png', aspect: 264 / 72 },
+  { name: 'Aton', logo: 'clients/aton.svg', aspect: 116 / 64 },
+  { name: 'Develhope', logo: 'clients/develhope.svg', aspect: 169 / 30 },
+  { name: 'Safehire.ai', logo: 'clients/safehire.png', aspect: 240 / 86 },
+  { name: 'Stadeo', logo: 'clients/stadeo.png', aspect: 1 },
+  { name: 'Uniwhere', logo: 'clients/uniwhere.svg', aspect: 1 },
+  { name: 'Urbnx', logo: 'clients/urbnx.svg', aspect: 148 / 46 },
 ];
 
 // Icone delle tecnologie in public/tech/, tutte a un colore: il sito le disegna nel colore del testo (maschera CSS), quindi

@@ -292,7 +292,7 @@ Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) co
 - **Lead** (400, 1.125rem, 1.6): sottotitolo delle testate di sezione.
 - **Body** (400, 1.0625rem, 1.6, misura 36rem nelle righe e nel testo dell'hero): testo corrente; anche brand dell'header (800).
 - **Label** (600, 0.9375rem): link di navigazione, cartellini del registro, liste fatti.
-- **Small** (600, 0.875rem): intestazione della fascia clienti; footer a 400.
+- **Small** (0.875rem): a 600 nelle voci delle illustrazioni dei Servizi; a 400 negli anni dello stack nel tempo e nel footer.
 - **Caption** (700, 0.8125rem): esiti della revisione nel Metodo (Approvato, Scartato).
 - **Mono** (400, 0.8125rem, 1.55): tag dello stack; righe di codice della revisione del Metodo (1.65 di interlinea).
 
@@ -313,8 +313,8 @@ Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) co
 - Percorso: linea del tempo larga al massimo 54rem, contenuto rientrato di 3rem (2.25rem sotto i 600px), 3rem tra un'azienda e l'altra.
 - Competenze: due colonne (gap 2.5rem 4rem).
 - Contatti (fascia `ink`, padding 7.5rem / 8rem): titolo grande su tutta la riga, sotto testo a sinistra e azioni a destra allineate in basso; una colonna sotto i 960px.
-- **960px:** le griglie a due colonne passano a una (piede dell'hero, contatti, aree); il Metodo va su una colonna, titolo sopra la scheda; il piede dell'hero diventa nome, testo, azioni (prima la presentazione, poi il contatto; "Contatti" resta sempre visibile nell'header); l'etichetta della fascia clienti va sopra i loghi, in griglia da tre; il footer va una voce per riga; accanto al brand compare la sezione corrente; compare il menu a scomparsa.
-- **600px:** schede dei progetti ridotte all'icona; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; foto a 56px; la fascia clienti sale subito dopo il titolo, prima di nome, testo e azioni (la prova più rapida per chi arriva dal telefono); azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; loghi dei clienti in griglia da due; anche le parti del ruolo nel footer vanno una per riga.
+- **960px:** le griglie a due colonne passano a una (piede dell'hero, contatti, aree); il Metodo va su una colonna, titolo sopra la scheda; il piede dell'hero diventa nome, testo, azioni (prima la presentazione, poi il contatto; "Contatti" resta sempre visibile nell'header); il footer va una voce per riga; accanto al brand compare la sezione corrente; compare il menu a scomparsa.
+- **600px:** schede dei progetti ridotte all'icona; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; foto a 56px; la fascia clienti sale subito dopo il titolo, prima di nome, testo e azioni (la prova più rapida per chi arriva dal telefono); azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; anche le parti del ruolo nel footer vanno una per riga.
 
 ## Elevation & Depth
 
@@ -402,7 +402,10 @@ Header fisso, bianco pieno, alto 64px; filetto `rule` dopo lo scroll (transizion
 Fascia `ink` di chiusura: `h2` Closing in `on-ink`, testo `on-ink-2` a 1.125rem, e le stesse azioni dell'hero nella variante per le fasce (`app-contact-actions`, sempre Email, WhatsApp, LinkedIn in quest'ordine), senza ripetere l'indirizzo in chiaro: basta il pulsante Email. Sotto i 600px Email occupa tutta la riga, WhatsApp e LinkedIn dividono la seconda a metà.
 
 ### Fascia clienti
-"Hanno lavorato con me" in Small `ink-2` (accanto ai loghi su desktop, sopra sotto i 960px), poi loghi alti 32px (max 132px) in scala di grigi all'80% di opacità, a colori pieni in hover; i clienti senza logo come testo 700 `ink-2`.
+Una fila di riquadri, uno per cliente, con il solo logo al centro: nessuna etichetta e nessun nome scritto (il nome è nel testo alternativo del logo, l'elenco ha `aria-label` "Hanno lavorato con me"). Riquadri di pari larghezza a tutta larghezza del contenitore, alti clamp(84px, 7.6vw, 110px), divisi da filetti verticali di 1px `rule`, senza filetti sopra e sotto.
+- **Logo:** stesso peso visivo per tutti. `--logo` (clamp(32px, 3.3vw, 44px)) è il lato di un logo quadrato; dal rapporto larghezza / altezza (`aspect` in `content.ts`) l'altezza scende con `aspect^0.35` e la larghezza cresce con `aspect^0.65` (con l'area uguale le scritte larghe diventerebbero troppo basse). In scala di grigi all'80% di opacità; l'icona di Stadeo ha gli angoli al 22%. I clienti senza logo mostrano il nome in 700 `ink-2`.
+- **Hover:** logo a colori pieni e riquadro su `tint` (0.35s).
+- **Sotto i 760px:** due righe da quattro riquadri alti 76px, con filetti verticali tra le colonne e orizzontali tra le righe.
 
 ### Footer
 Fuori da `<main>`, subito sotto la fascia dei Contatti (senza filetto): marchio del logo (18px) e poi, in Small 400 `ink-2`, una riga con anno e nome, ruolo, luogo ed eventuale P.IVA; il ruolo è una voce sola che va a capo solo tra le sue parti, le altre restano intere. Sotto i 960px le voci vanno una per riga senza separatori, così nessun "·" resta isolato; sotto i 600px anche le parti del ruolo vanno una per riga.

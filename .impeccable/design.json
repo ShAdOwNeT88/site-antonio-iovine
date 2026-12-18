@@ -330,7 +330,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Intestazione della fascia clienti e footer."
+        "purpose": "Anni e legenda dello stack nel tempo, footer."
       },
       "caption": {
         "displayName": "Caption",
@@ -388,8 +388,8 @@
       },
       {
         "name": "logo",
-        "value": "filter .2s, opacity .2s",
-        "purpose": "Loghi clienti da grigio all'80% a colore pieno."
+        "value": "filter .35s, opacity .35s, background-color .35s",
+        "purpose": "Riquadri dei clienti: logo da grigio all'80% a colore pieno, fondo del riquadro da carta a tint."
       },
       {
         "name": "scroll",
