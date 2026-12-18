@@ -35,14 +35,14 @@
 /* Carta e inchiostro; verde = approvato, rosso = scartato, solo negli esiti della verifica del Metodo. */
 :root {
   --paper: #ffffff;
-  /* Palette ricavata dal logo (public/logo.svg): neutri e inchiostro nella tinta dell'indaco, viola per le azioni. */
-  --tint: #f7f6fb;
-  --ink: #181335;
-  --ink-2: #575170;
-  --rule: #e1dfec;
-  --chip: #efeef7;
-  --accent: #6035ff;
-  --accent-hover: #4a22e0;
+  /* Carta bianca, inchiostro blu notte e blu per le azioni. */
+  --tint: #f5f6fa;
+  --ink: #191970;
+  --ink-2: #36454f;
+  --rule: #dbe0e6;
+  --chip: #e8ecf1;
+  --accent: #0000ff;
+  --accent-hover: #1919a0;
   --ok: #0a7d4f;
   --ok-wash: #e6f3ec;
   --ok-line: #a9d3bd;
@@ -72,7 +72,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
 ul, ol, dl, dd { list-style: none; margin: 0; padding: 0; }
 img { max-width: 100%; }
-::selection { background: #ded8fd; color: var(--ink); }
+::selection { background: #dce1ff; color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
 .container { width: min(1200px, 100% - 3rem); margin-inline: auto; }

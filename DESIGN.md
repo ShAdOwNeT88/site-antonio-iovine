@@ -3,16 +3,14 @@ name: Antonio Iovine
 description: Sito one-page di un Software Engineer Backend & Mobile; una persona e un metodo raccontati in linguaggio semplice, per chi cerca un freelance.
 colors:
   paper: "#ffffff"
-  tint: "#f7f6fb"
-  ink: "#181335"
-  ink-2: "#575170"
-  rule: "#e1dfec"
-  chip: "#efeef7"
-  selection: "#ded8fd"
-  accent: "#6035ff"
-  accent-hover: "#4a22e0"
-  logo-indigo: "#30189f"
-  logo-cyan: "#18b6ff"
+  tint: "#f5f6fa"
+  ink: "#191970"
+  ink-2: "#36454f"
+  rule: "#dbe0e6"
+  chip: "#e8ecf1"
+  selection: "#dce1ff"
+  accent: "#0000ff"
+  accent-hover: "#1919a0"
   ok: "#0a7d4f"
   ok-wash: "#e6f3ec"
   ok-line: "#a9d3bd"
@@ -196,13 +194,13 @@ components:
 
 Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo racconta chi fa cosa in ogni passo ("Decido io" / "Propone l'AI"), i Progetti e il Percorso danno la prova.
 
-La palette viene dal logo (`public/logo.svg`): l'inchiostro e i neutri sono l'indaco del logo, scurito o quasi bianco; il viola del logo è il colore delle azioni (Email, Contatti, link, voce di menu corrente) e non fa altro. Verde significa approvato, rosso significa scartato, e compaiono solo negli esiti della verifica del Metodo. Il gradiente e il ciano vivono solo dentro il logo. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) resta solo nei tag dello stack.
+Il nastro originale usa blu notte, piega scura e barra blu puro. Verde e rosso distinguono gli esiti della verifica.
 
 Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito "troppo tecnico" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.
 
 **Key Characteristics:**
-- Carta bianca (`paper`) e inchiostro indaco notte (`ink`); sezioni alternate appena tinte d'indaco (`tint`), mai scure.
-- Viola del logo (`accent`) solo per le azioni; il logo, con il suo gradiente e il ciano, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.
+- Carta bianca (`paper`) e inchiostro blu notte (`ink`); sezioni alternate grigio freddo (`tint`), mai scure.
+- Blu puro (`accent`) solo per le azioni; il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.
 - Verde (`ok`) e rosso (`no`) con funzione unica: gli esiti Approvato e Scartato del passo Verifica.
 - Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.
 - Foto piccola (64px, tonda) accanto al nome, mai in primo piano.
@@ -211,13 +209,13 @@ Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro s
 
 ## Colors
 
-Una carta bianca, un inchiostro e dei neutri presi dall'indaco del logo, il viola del logo per le azioni e due colori di giudizio che non fanno altro.
+Carta bianca, carbone e blu puro.
 
 ### Primary
-- **Inchiostro indaco** (#181335, `ink`): testo principale, titoli (la seconda riga dell'`h1`), contorni dei pulsanti secondari e loro hover pieno, filetti di 2px sopra passi, aree e contatti, anello di focus.
-- **Viola azione** (#6035ff, `accent`): il viola del logo. Pulsante principale pieno (Email, anche nella 404), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`), sottolineatura della voce di menu corrente. Testo bianco sopra: 6,1:1.
-- **Viola in hover** (#4a22e0, `accent-hover`): solo l'hover del pulsante principale.
-- **Colori del logo** (#6035ff–#6a4cff, #30189f–#3820b8, ciano #18b6ff–#00c8f8): solo dentro `logo.svg` e le icone derivate. Il ciano su bianco è 2,3:1 e non si usa mai per testo, bordi o focus.
+- **Inchiostro blu notte** (#191970, `ink`): testo principale, titoli (la seconda riga dell'`h1`), contorni dei pulsanti secondari e loro hover pieno, filetti di 2px sopra passi, aree e contatti, anello di focus.
+- **Blu azione** (#0000ff, `accent`): il blu puro. Pulsante principale pieno (Email, anche nella 404), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`), sottolineatura della voce di menu corrente. Testo bianco.
+- **Blu in hover** (#1919a0, `accent-hover`): solo l'hover del pulsante principale.
+- **Nastro** blu notte con piega scura e diagonale blu puro.
 
 ### Secondary
 - **Approvato** (#0a7d4f, `ok`): testo e segno di spunta dell'esito "Approvato" nel passo Verifica, su **Velo approvato** (#e6f3ec, `ok-wash`) con bordo **Filo approvato** (#a9d3bd, `ok-line`).
@@ -227,18 +225,18 @@ Una carta bianca, un inchiostro e dei neutri presi dall'indaco del logo, il viol
 
 ### Neutral
 - **Carta** (#ffffff, `paper`): sfondo della pagina, dell'header, dei pulsanti secondari, dei cartellini "Decido io" e dei tag dello stack. È anche il `theme-color`.
-- **Indaco sezione** (#f7f6fb, `tint`): sezioni alternate (Metodo, Progetti e, quando c'è il Percorso, Competenze).
-- **Inchiostro secondario** (#575170, `ink-2`): prima riga dell'`h1`, paragrafi, didascalie, filetto tratteggiato del passo dell'AI, link di navigazione a riposo, cartellini del registro, footer, colore della scrollbar. Saturazione bassa: sul testo lungo un blu-viola più saturo affatica e somiglia a un link.
-- **Filo** (#e1dfec, `rule`): filetti tra righe e sopra i principi, bordo dell'header dopo lo scroll, bordi dei tag dello stack.
-- **Gettone** (#efeef7, `chip`): fondo del cartellino "Propone l'AI" e segnaposto della foto mentre carica.
-- **Selezione** (#ded8fd, `selection`): solo `::selection`.
+- **Grigio chiaro** (#f5f6fa, `tint`): sezioni alternate (Metodo, Progetti e, quando c'è il Percorso, Competenze).
+- **Inchiostro secondario** (#36454f, `ink-2`): prima riga dell'`h1`, paragrafi, didascalie, filetto tratteggiato del passo dell'AI, link di navigazione a riposo, cartellini del registro, footer, colore della scrollbar. Saturazione bassa: sul testo lungo un blu-viola più saturo affatica e somiglia a un link.
+- **Filo** (#dbe0e6, `rule`): filetti tra righe e sopra i principi, bordo dell'header dopo lo scroll, bordi dei tag dello stack.
+- **Gettone** (#e8ecf1, `chip`): fondo del cartellino "Propone l'AI" e segnaposto della foto mentre carica.
+- **Selezione** (#dce1ff, `selection`): solo `::selection`.
 
 ### Named Rules
 **La Regola del Giudizio.** Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (oggi solo gli esiti del passo Verifica); un uso decorativo è un errore.
 
-**La Regola dell'Azione.** Il viola (`accent`) indica dove si agisce: pulsante principale, "Contatti", link, voce corrente. Mai su titoli, fondi di sezione, filetti o decorazioni.
+**La Regola dell'Azione.** Il blu (`accent`) indica dove si agisce: pulsante principale, "Contatti", link, voce corrente. Mai su titoli, fondi di sezione, filetti o decorazioni.
 
-**La Regola del Logo.** Il gradiente e il ciano esistono solo dentro il logo. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione.
+**La Regola del Logo.** Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione.
 
 **La Regola della Carta.** Niente gradienti, aloni o sezioni scure nella pagina. L'unica variazione di fondo tra sezioni è `tint`.
 
@@ -298,11 +296,11 @@ Angoli quasi vivi e coerenti: 4px su pulsanti e pulsante Contatti dell'header; 3
 ## Components
 
 ### Buttons
-Rettangoli decisi: il viola del logo per l'azione principale, inchiostro su carta per le altre.
+Rettangoli decisi: il blu puro per l'azione principale, inchiostro su carta per le altre.
 - **Primary** (`.btn.btn-primary`): fondo `accent`, testo `paper`, peso 700, bordo 2px `accent`, raggio 4px, altezza minima 48px, padding 0.7rem 1.25rem. Hover `accent-hover` (fondo e bordo). È sempre e solo Email.
 - **Secondary** (`.btn`): fondo `paper`, testo e bordo 2px `ink`; hover invertito (fondo `ink`, testo `paper`). WhatsApp e LinkedIn, alla pari, con una freccia SVG di 12px per il link esterno e testo `sr-only` "(si apre in una nuova scheda)".
 - Active: abbassamento di 1px. Focus: anello globale di 3px `ink` con offset 3px. Nessuno stato disabled.
-- **Link testuale** (`.link`): peso 700, testo `accent`, sottolineatura 2px (la sottolineatura resta: viola e inchiostro si distinguono soprattutto per luminosità); per esempio il link a LinkedIn nella testata dei Progetti.
+- **Link testuale** (`.link`): peso 700, testo `accent`, sottolineatura 2px (la sottolineatura resta: blu e inchiostro si distinguono soprattutto per luminosità); per esempio il link a LinkedIn nella testata dei Progetti.
 
 ### Hero
 - **Titolo** (`.hero-title`): `h1` in due righe (`.hero-premise` in 700 `ink-2`, `.hero-claim` in `ink`), Display.
@@ -333,7 +331,7 @@ Aree (`.area`) con filetto superiore di 2px `ink`, titolo, testo (60ch) e tag de
 **Lo stack nel tempo** (`.timeline`), sotto le aree: sottotitolo `h3` Title, legenda (campioni 1.5rem × 0.625rem) e una riga per tecnologia (`.tl-row`, filetto `rule`, hover su `chip`): nome in 700, binario con la barra (alta 0.75rem, raggio 2px) e anni in Small `ink-2` con cifre tabulari, allineati a destra e mai a capo. Una colonna per anno, dal primo anno di `stackTimeline` all'anno della build. **In uso oggi**: barra piena `ink`; **esperienza precedente**: solo contorno 1.5px `ink-2` su `paper`. La differenza sta nel riempimento e non nel colore, quindi si legge anche senza distinguere i colori e in stampa. Righe verticali `rule` a ogni etichetta dell'asse (ogni due anni; sotto i 600px solo una ogni quattro anni ha il testo). Il nome dei progetti dove ho usato la tecnologia è nel `title` della riga e nel testo per i lettori di schermo. Colonne: 10rem / 1fr / 7rem, sotto i 600px 6rem / 1fr / 5.25rem.
 
 ### Logo
-`public/logo.svg` (436×280): una "A" costruita da un nastro viola in gradiente (#6035ff–#6a4cff), una piega indaco (#30189f–#3820b8) e una barra ciano (#18b6ff–#00c8f8). Si usa così com'è, mai ricolorato, su fondo bianco:
+`public/logo.svg` (436 x 280) conserva il nastro originale con piega #101044 e diagonale #0000ff.
 - **Header:** prima del nome, alto 24px, gap 0.6rem, `alt=""` (il nome scritto accanto fa da testo del link).
 - **Footer:** marchio di 18px prima delle voci.
 - **404:** sopra il titolo, 36px. Sotto il testo due pulsanti: "Pagina iniziale" pieno `accent` e "Contatti" (`/#contatti`) a contorno `ink`, per chi arriva da un link vecchio e vuole scrivere.
@@ -366,7 +364,7 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 - **Do** usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: gli esiti del passo Verifica.
 - **Do** aprire ogni sezione con l'`h2` (Headline, 800, -0.03em) senza nulla sopra.
 - **Do** spiegare il metodo a parole, per chi non è tecnico: chi fa cosa, e perché; il nome Spec-Driven Development compare solo dopo la spiegazione. I dettagli tecnici stanno nei tag dello stack dei progetti e delle competenze.
-- **Do** usare il viola `accent` (#6035ff) solo per le azioni: pulsante principale, "Contatti", link testuali, voce di menu corrente.
+- **Do** usare il blu `accent` (#0000ff) solo per le azioni: pulsante principale, "Contatti", link testuali, voce di menu corrente.
 - **Do** tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, senza indirizzo in chiaro né pulsante di copia; ogni invito al contatto porta a `#contatti`.
 - **Do** costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint` (Metodo tinta, Servizi carta, Progetti tinta, Percorso carta, Competenze tinta; senza Percorso, Competenze torna carta).
 - **Do** usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--accent`, `--accent-hover`, `--ok*`, `--no*`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.
@@ -374,8 +372,8 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 - **Do** scrivere in registro impersonale verso il visitatore e in prima persona per Antonio.
 
 ### Don't:
-- **Don't** usare gradienti, aloni, `box-shadow`, `backdrop-filter` o sezioni scure: il gradiente esiste solo dentro il logo.
-- **Don't** usare il ciano del logo fuori dal logo (2,3:1 su bianco), né il viola su titoli, fondi di sezione o decorazioni.
+- **Don't** usare gradienti, aloni, `box-shadow`, `backdrop-filter` o sezioni scure: il logo usa una tinta piatta.
+- **Don't** usare il blu su titoli, fondi di sezione o decorazioni.
 - **Don't** ricolorare, deformare o ingrandire il logo come decorazione di sezione.
 - **Don't** usare il verde o il rosso come decorazione, accento di marca o stato generico.
 - **Don't** mettere occhielli, kicker o etichette sopra i titoli.
