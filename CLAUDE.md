@@ -17,6 +17,11 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 - `src/app/app.ts` compone la pagina nell'ordine: header, hero (con stats e clienti), principles, competences, method, services, projects (con stack), contact/footer.
 - Nessun router: la navigazione è ad ancore (`#approccio`, `#servizi`, …).
 
+## Design
+- `PRODUCT.md` (pubblico, obiettivi, materiali disponibili) e `DESIGN.md` (design system) sono il riferimento per ogni modifica visiva o di contenuto.
+- Il lavoro di design passa dalla skill `impeccable` (`.claude/skills/impeccable/`, comando `/impeccable`).
+- Se una modifica cambia colori, tipografia, spaziature o componenti, aggiornare anche `DESIGN.md` e `.impeccable/design.json`.
+
 ## Regole
 - Ogni componente: `ChangeDetectionStrategy.OnPush`, campi esposti al template `protected readonly`.
 - Stili nel file globale con le variabili CSS di `:root`; niente librerie UI o CSS framework.

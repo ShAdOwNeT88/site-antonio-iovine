@@ -26,9 +26,35 @@ Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e con
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
 - **SEO e anteprima social:** `<title>` e meta tag in `src/index.html`; dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
 
+## Design
+
+Le decisioni di design sono scritte in due file nella root, che fanno da riferimento per chi modifica il sito (persone e agenti AI):
+
+- **`PRODUCT.md`**: a chi si rivolge il sito, cosa deve ottenere, posizionamento, vincoli e materiali reali disponibili (cosa non va inventato).
+- **`DESIGN.md`**: il design system attuale, ricavato da `src/styles.scss`: colori con i loro nomi, tipografia, layout, ombre, forme, componenti e regole (Do's and Don'ts). I token estesi (scale tonali, ombre, transizioni, breakpoint, esempi di componenti) stanno in `.impeccable/design.json`.
+
+Il lavoro di design si fa con la skill **impeccable** per Claude Code, inclusa nel repository in `.claude/skills/impeccable/` (con gli agenti di supporto in `.claude/agents/`). Si richiama con `/impeccable <comando>`; senza argomenti propone i passi più utili. I comandi principali:
+
+| Comando | A cosa serve |
+|---|---|
+| `/impeccable critique` | valutazione della pagina con punteggio e priorità |
+| `/impeccable audit` | accessibilità, prestazioni e responsive |
+| `/impeccable polish` | rifinitura finale prima della pubblicazione |
+| `/impeccable typeset`, `layout`, `colorize`, `animate` | interventi mirati su tipografia, spaziature, colore, movimento |
+| `/impeccable live` | iterazione visuale nel browser con `npm start` attivo |
+| `/impeccable init` / `document` | aggiornare `PRODUCT.md` / `DESIGN.md` |
+
+Quando lo stile cambia, `DESIGN.md` va aggiornato insieme al codice (`/impeccable document`). `.impeccable/config.local.json` resta locale e non va committato.
+
 ## Struttura
 
 ```
+PRODUCT.md              pubblico, obiettivi, posizionamento e materiali disponibili
+DESIGN.md               design system: colori, tipografia, layout, componenti, regole
+.impeccable/            configurazione della skill impeccable e token estesi (design.json)
+.claude/
+  skills/impeccable/    skill di design per Claude Code
+  agents/               agenti di supporto della skill
 src/
   index.html            meta tag SEO / Open Graph
   styles.scss           design system e stili globali
