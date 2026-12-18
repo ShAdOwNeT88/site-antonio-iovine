@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { profile } from '../content';
+import { Logo } from '../logo';
 
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Logo],
   template: `
     <footer class="footer">
       <div class="container">
-        <img class="footer-mark" src="logo.svg" alt="" width="28" height="18" />
+        <svg appLogo class="footer-mark" width="28" height="18"></svg>
         <p>
           @for (part of parts; track part.text; let first = $first) {@if (!first) {<span class="sep" aria-hidden="true">·</span>&ngsp;}<span [class.nowrap]="!part.pieces" class="part">@if (part.pieces) {@for (pc of part.pieces; track pc; let last = $last) {<span class="nowrap piece">{{ pc }}</span>@if (!last) {<span class="piece-sep" aria-hidden="true">&ngsp;·&ngsp;</span>}}} @else {{{ part.text }}}</span>&ngsp;}
         </p>

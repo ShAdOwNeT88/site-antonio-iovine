@@ -23,6 +23,17 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>
+    /* Solo anteprima (src/app/palette.ts): applica la palette scelta con la barra in basso prima che la pagina compaia.
+       Stessa regola della barra: in locale o con ?colori nell'indirizzo. Da togliere quando la palette è scelta. */
+    (function () {
+      try {
+        var demo = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname) || /[?&]colori(=|&|$)/.test(location.search);
+        var key = demo && localStorage.getItem('ai-colore');
+        if (key) document.documentElement.setAttribute('data-colore', key);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
