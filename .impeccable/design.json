@@ -23,119 +23,169 @@
       },
       "tint": {
         "role": "neutral",
-        "displayName": "Grigio sezione",
-        "canonical": "#f5f6f8",
+        "displayName": "Indaco sezione",
+        "canonical": "#f7f6fb",
         "cssVar": "--tint",
-        "oklch": "oklch(97.3% 0.003 265)",
+        "oklch": "oklch(97.5% 0.007 295)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#3f4040",
-          "#5d5d5e",
-          "#7f8081",
-          "#a4a4a6",
-          "#cacacc",
-          "#eeeeef"
+          "#0b0b0d",
+          "#222124",
+          "#3b3a3d",
+          "#555558",
+          "#77777b",
+          "#9b9b9e",
+          "#c4c3c7",
+          "#eeeef1"
         ]
       },
       "ink": {
         "role": "primary",
-        "displayName": "Inchiostro",
-        "canonical": "#111418",
+        "displayName": "Inchiostro indaco",
+        "canonical": "#181335",
         "cssVar": "--ink",
-        "oklch": "oklch(19.0% 0.009 256)",
+        "oklch": "oklch(21.5% 0.064 286)",
         "tonalRamp": [
-          "#0a0b0d",
-          "#212428",
-          "#3d4044",
-          "#5b5e62",
-          "#7e8084",
-          "#a2a5a8",
-          "#c9cbcd",
-          "#eeeeef"
+          "#0a0819",
+          "#201e35",
+          "#383754",
+          "#535174",
+          "#74729b",
+          "#9897bc",
+          "#c1c0e1",
+          "#edecfe"
         ]
       },
       "ink-2": {
         "role": "neutral",
         "displayName": "Inchiostro secondario",
-        "canonical": "#4a5059",
+        "canonical": "#575170",
         "cssVar": "--ink-2",
-        "oklch": "oklch(42.9% 0.017 258)",
+        "oklch": "oklch(45.3% 0.050 293)",
         "tonalRamp": [
-          "#0a0b0e",
-          "#20242b",
-          "#3b4048",
-          "#585e67",
-          "#7b8189",
-          "#a0a5ad",
-          "#c6cbd2",
-          "#edeff1"
+          "#0c0916",
+          "#221f30",
+          "#3b374d",
+          "#56516c",
+          "#787292",
+          "#9c97b4",
+          "#c4c0da",
+          "#efecfe"
         ]
       },
-      "ink-hover": {
+      "accent": {
         "role": "primary",
-        "displayName": "Inchiostro in hover",
-        "canonical": "#2c3139",
-        "oklch": "oklch(31.2% 0.016 260)",
+        "displayName": "Viola azione (dal logo)",
+        "canonical": "#6035ff",
+        "cssVar": "--accent",
+        "oklch": "oklch(52.8% 0.272 281)",
         "tonalRamp": [
-          "#090b0e",
-          "#20242c",
-          "#3b4048",
-          "#595e65",
-          "#7c8087",
-          "#a1a5ab",
-          "#c7cbd0",
-          "#edeef1"
+          "#09002f",
+          "#1e0065",
+          "#3602a0",
+          "#4d23d4",
+          "#6953fe",
+          "#8c8bfe",
+          "#babefe",
+          "#ebedff"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Viola in hover",
+        "canonical": "#4a22e0",
+        "cssVar": "--accent-hover",
+        "oklch": "oklch(46.1% 0.256 279)",
+        "tonalRamp": [
+          "#080030",
+          "#1c0167",
+          "#31109d",
+          "#462ece",
+          "#6356ff",
+          "#878dfe",
+          "#b7bffe",
+          "#ebedfe"
         ]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Filo",
-        "canonical": "#dfe3e8",
+        "canonical": "#e1dfec",
         "cssVar": "--rule",
-        "oklch": "oklch(91.4% 0.008 254)",
+        "oklch": "oklch(90.9% 0.018 293)",
         "tonalRamp": [
-          "#0b0b0c",
-          "#232426",
-          "#3e4042",
-          "#5c5e60",
-          "#7e8084",
-          "#a2a5a9",
-          "#c7cbcf",
-          "#edeff1"
+          "#0b0a0f",
+          "#222127",
+          "#3b3941",
+          "#55545d",
+          "#777681",
+          "#9b9aa4",
+          "#c4c3cc",
+          "#eeedf5"
         ]
       },
       "chip": {
         "role": "neutral",
         "displayName": "Gettone",
-        "canonical": "#eceff3",
+        "canonical": "#efeef7",
         "cssVar": "--chip",
-        "oklch": "oklch(95.1% 0.006 255)",
+        "oklch": "oklch(95.2% 0.012 291)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#232425",
-          "#3f4041",
-          "#5c5e60",
-          "#7e8083",
-          "#a2a5a8",
-          "#c8cbce",
-          "#edeef0"
+          "#0b0b0e",
+          "#212125",
+          "#3a3a3f",
+          "#55545b",
+          "#77767e",
+          "#9b9aa1",
+          "#c4c3c9",
+          "#eeeef3"
         ]
       },
       "selection": {
         "role": "neutral",
         "displayName": "Selezione",
-        "canonical": "#d6dde6",
-        "oklch": "oklch(89.5% 0.014 255)",
+        "canonical": "#ded8fd",
+        "oklch": "oklch(89.9% 0.051 293)",
         "tonalRamp": [
-          "#0a0b0c",
-          "#222427",
-          "#3d4044",
-          "#5a5e63",
-          "#7c8187",
-          "#a0a5ac",
-          "#c5cbd4",
-          "#ebeff3"
+          "#0c0916",
+          "#221f31",
+          "#3b374e",
+          "#56516c",
+          "#787293",
+          "#9c97b4",
+          "#c4c0da",
+          "#efecfe"
+        ]
+      },
+      "logo-indigo": {
+        "role": "brand",
+        "displayName": "Indaco del logo (solo nel logo)",
+        "canonical": "#30189f",
+        "oklch": "oklch(35.8% 0.196 278)",
+        "tonalRamp": [
+          "#080030",
+          "#190d5e",
+          "#2e2787",
+          "#4441b3",
+          "#6263e5",
+          "#858eff",
+          "#b6bffe",
+          "#ebedfe"
+        ]
+      },
+      "logo-cyan": {
+        "role": "brand",
+        "displayName": "Ciano del logo (solo nel logo)",
+        "canonical": "#18b6ff",
+        "oklch": "oklch(73.6% 0.157 237)",
+        "tonalRamp": [
+          "#000d17",
+          "#002538",
+          "#003f5d",
+          "#025c84",
+          "#0680b6",
+          "#35a6e3",
+          "#81cefe",
+          "#dff2fe"
         ]
       },
       "ok": {
@@ -395,7 +445,7 @@
       "refersTo": "button-primary",
       "description": "Email: l'unica azione piena, sempre prima delle altre.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Email</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #111418; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #111418; color: #ffffff; } .ds-btn-primary:hover { background: #2c3139; border-color: #2c3139; } .ds-btn-primary:focus-visible { outline: 3px solid #111418; outline-offset: 3px; border-radius: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #6035ff; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #6035ff; color: #ffffff; } .ds-btn-primary:hover { background: #4a22e0; border-color: #4a22e0; } .ds-btn-primary:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "Secondary Button",
@@ -403,7 +453,7 @@
       "refersTo": "button-secondary",
       "description": "WhatsApp e LinkedIn alla pari, con freccia per il link esterno.",
       "html": "<div class=\"ds-actions\"><a class=\"ds-btn\" href=\"#\">WhatsApp <svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3.5 2.5h6v6M9.5 2.5l-7 7\"/></svg></a><a class=\"ds-btn\" href=\"#\">LinkedIn <svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3.5 2.5h6v6M9.5 2.5l-7 7\"/></svg></a></div>",
-      "css": ".ds-actions { display: flex; flex-wrap: wrap; gap: .625rem; } .ds-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #111418; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #ffffff; color: #111418; } .ds-btn:hover { background: #111418; color: #ffffff; } .ds-btn:focus-visible { outline: 3px solid #111418; outline-offset: 3px; border-radius: 2px; } .ds-btn:active { transform: translateY(1px); }"
+      "css": ".ds-actions { display: flex; flex-wrap: wrap; gap: .625rem; } .ds-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #181335; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #ffffff; color: #181335; } .ds-btn:hover { background: #181335; color: #ffffff; } .ds-btn:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-btn:active { transform: translateY(1px); }"
     },
     {
       "name": "Token Review",
@@ -411,7 +461,7 @@
       "refersTo": "token-chip",
       "description": "Titolo come revisione: riga proposta, riga scartata barrata, riga approvata.",
       "html": "<p class=\"ds-tokens\"><span class=\"ds-line\"><span class=\"ds-t\">L'AI</span><span class=\"ds-t\">genera</span><span class=\"ds-t\">codice.</span></span><span class=\"ds-line ds-no\"><span class=\"ds-t\">E</span><span class=\"ds-t\">lo</span><span class=\"ds-t\">manda</span><span class=\"ds-t\">subito</span></span><span class=\"ds-line ds-ok\"><span class=\"ds-t\">L'esperienza</span><span class=\"ds-t\">decide.</span></span></p>",
-      "css": ".ds-tokens { margin: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 2.6rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; color: #111418; } .ds-line { display: flex; flex-wrap: wrap; gap: .12em .2em; margin-bottom: .2em; } .ds-t { position: relative; display: inline-block; padding: 0 .14em; border-radius: .1em; background: #eceff3; } .ds-no { color: #c62828; font-size: max(.62em, 1.5rem); font-weight: 700; letter-spacing: -.02em; } .ds-no .ds-t { background: #fbeceb; } .ds-no .ds-t::after { content: \"\"; position: absolute; left: -.06em; right: -.06em; top: 52%; height: .07em; background: #c62828; } .ds-ok { color: #0a7d4f; } .ds-ok .ds-t { background: #e6f3ec; }"
+      "css": ".ds-tokens { margin: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 2.6rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; color: #181335; } .ds-line { display: flex; flex-wrap: wrap; gap: .12em .2em; margin-bottom: .2em; } .ds-t { position: relative; display: inline-block; padding: 0 .14em; border-radius: .1em; background: #efeef7; } .ds-no { color: #c62828; font-size: max(.62em, 1.5rem); font-weight: 700; letter-spacing: -.02em; } .ds-no .ds-t { background: #fbeceb; } .ds-no .ds-t::after { content: \"\"; position: absolute; left: -.06em; right: -.06em; top: 52%; height: .07em; background: #c62828; } .ds-ok { color: #0a7d4f; } .ds-ok .ds-t { background: #e6f3ec; }"
     },
     {
       "name": "Review Notes",
@@ -419,23 +469,31 @@
       "refersTo": "note-approved",
       "description": "Note a margine con bordo pieno tinto e segno di revisione.",
       "html": "<div class=\"ds-notes\"><p class=\"ds-note ds-note-no\"><span class=\"ds-mark ds-mark-no\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></span><strong>Scartato</strong> Viola la definizione di \"fatto\".</p><p class=\"ds-note ds-note-ok\"><span class=\"ds-mark ds-mark-ok\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg></span><strong>Regola nel CLAUDE.md</strong> <span><code>npm test</code> e <code>npm run build</code> verdi</span></p></div>",
-      "css": ".ds-notes { display: grid; gap: 1rem; max-width: 19rem; } .ds-note { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: 0; padding: .875rem 1rem; border: 1px solid; border-radius: 4px; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.55; color: #111418; } .ds-note strong { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; } .ds-note-ok { background: #e6f3ec; border-color: #a9d3bd; } .ds-note-ok strong { color: #0a7d4f; } .ds-note code { padding: 0 .3em; font-family: inherit; background: #ffffff; border: 1px solid #a9d3bd; border-radius: 3px; } .ds-note-no { background: #fbeceb; border-color: #eeb9b6; } .ds-note-no strong { color: #c62828; } .ds-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; color: #ffffff; } .ds-mark-ok { background: #0a7d4f; } .ds-mark-no { background: #c62828; }"
+      "css": ".ds-notes { display: grid; gap: 1rem; max-width: 19rem; } .ds-note { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: 0; padding: .875rem 1rem; border: 1px solid; border-radius: 4px; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.55; color: #181335; } .ds-note strong { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; } .ds-note-ok { background: #e6f3ec; border-color: #a9d3bd; } .ds-note-ok strong { color: #0a7d4f; } .ds-note code { padding: 0 .3em; font-family: inherit; background: #ffffff; border: 1px solid #a9d3bd; border-radius: 3px; } .ds-note-no { background: #fbeceb; border-color: #eeb9b6; } .ds-note-no strong { color: #c62828; } .ds-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; color: #ffffff; } .ds-mark-ok { background: #0a7d4f; } .ds-mark-no { background: #c62828; }"
     },
     {
       "name": "Method Step",
       "kind": "custom",
       "refersTo": "owner-chip",
       "description": "Passo del metodo con filetto di 2px e cartellino di responsabilità.",
-      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>Specifica</h3><p class=\"ds-owner\">Persona</p><p>Architettura e regole documentate in .md.</p></li><li class=\"ds-step ds-step-ai\"><h3>Implementazione</h3><p class=\"ds-owner\">Agente AI</p><p>Gli agenti AI producono codice e test.</p></li></ol>",
-      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #111418; line-height: 1.6; } .ds-step { border-top: 2px solid #111418; padding-top: 1rem; } .ds-step h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; } .ds-step p { margin: 0; color: #4a5059; } .ds-step .ds-owner { display: inline-block; margin: 0 0 .75rem; padding: .1rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #111418; border: 1px solid #111418; border-radius: 3px; } .ds-step-ai .ds-owner { background: #eceff3; border-color: #eceff3; }"
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>Specifica</h3><p class=\"ds-owner\">Antonio</p><p>Architettura e regole documentate in .md.</p></li><li class=\"ds-step ds-step-ai\"><h3>Implementazione</h3><p class=\"ds-owner\">Agente AI</p><p>Gli agenti AI producono codice e test.</p></li></ol>",
+      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; line-height: 1.6; } .ds-step { border-top: 2px solid #181335; padding-top: 1rem; } .ds-step h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; } .ds-step p { margin: 0; color: #575170; } .ds-step .ds-owner { display: inline-block; margin: 0 0 .75rem; padding: .1rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #181335; border: 1px solid #181335; border-radius: 3px; } .ds-step-ai .ds-owner { background: #efeef7; border-color: #efeef7; }"
+    },
+    {
+      "name": "Validation Verdicts",
+      "kind": "custom",
+      "refersTo": "verdict-ok",
+      "description": "Esiti del passo Validazione: Approvato e Scartato con il segno di revisione. Unico uso di verde e rosso fuori dall'hero.",
+      "html": "<p class=\"ds-verdicts\"><span class=\"ds-verdict ds-verdict-ok\"><span class=\"ds-vmark\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M3 8.5l3.2 3.2L13 4.8\"/></svg></span>Approvato</span><span class=\"ds-verdict ds-verdict-no\"><span class=\"ds-vmark\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></span>Scartato</span></p>",
+      "css": ".ds-verdicts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; } .ds-verdict { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem .25rem .3rem; border: 1px solid; border-radius: 3px; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; } .ds-vmark { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: #ffffff; } .ds-verdict-ok { color: #0a7d4f; background: #e6f3ec; border-color: #a9d3bd; } .ds-verdict-ok .ds-vmark { background: #0a7d4f; } .ds-verdict-no { color: #c62828; background: #fbeceb; border-color: #eeb9b6; } .ds-verdict-no .ds-vmark { background: #c62828; }"
     },
     {
       "name": "Spec Excerpt",
       "kind": "custom",
       "refersTo": "spec-figure",
-      "description": "Estratto letterale del CLAUDE.md con le righe citate in velo approvato.",
-      "html": "<figure class=\"ds-spec\"><figcaption>Estratto dal CLAUDE.md di questo sito</figcaption><pre tabindex=\"0\"><code>## Regole\n<span class=\"ds-q\">- Nessuna nuova dipendenza npm senza motivazione esplicita.</span>\n- Tono dei testi: italiano, professionale.</code></pre><p class=\"ds-legend\"><span class=\"ds-swatch\"></span>Evidenziate: le regole citate nei principi.</p></figure>",
-      "css": ".ds-spec { margin: 0; max-width: 27rem; background: #ffffff; border: 1px solid #dfe3e8; border-radius: 4px; color: #111418; } .ds-spec figcaption { padding: .7rem 1rem; border-bottom: 1px solid #dfe3e8; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #4a5059; } .ds-spec pre { margin: 0; padding: 1rem 1.1rem 1.2rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.75; white-space: pre-wrap; } .ds-spec pre:focus-visible { outline: 3px solid #111418; outline-offset: 3px; border-radius: 2px; } .ds-q { margin: 0 -.3em; padding: .12em .3em; background: #e6f3ec; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .ds-legend { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .6rem 1rem .8rem; border-top: 1px solid #dfe3e8; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .8125rem; color: #4a5059; } .ds-swatch { width: .9rem; height: .9rem; background: #e6f3ec; border: 1px solid #a9d3bd; border-radius: 2px; }"
+      "description": "Estratto letterale del CLAUDE.md: le righe citate nei principi sono blocchi su chip con il titolo del principio che dimostrano.",
+      "html": "<figure class=\"ds-spec\"><figcaption>Estratto dal CLAUDE.md di questo sito</figcaption><pre><code>## Regole\n<span class=\"ds-q\">- Nessuna nuova dipendenza npm senza motivazione esplicita.<span class=\"ds-ref\">Principio: L'esperienza come filtro</span></span>- Tono dei testi: italiano, professionale.</code></pre><p class=\"ds-legend\"><span class=\"ds-swatch\"></span>Evidenziate: le regole citate accanto ai principi, con il principio che dimostrano.</p></figure>",
+      "css": ".ds-spec { margin: 0; max-width: 27rem; background: #ffffff; border: 1px solid #e1dfec; border-radius: 4px; color: #181335; } .ds-spec figcaption { padding: .7rem 1rem; border-bottom: 1px solid #e1dfec; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .75rem; font-weight: 700; color: #575170; } .ds-spec pre { margin: 0; padding: 1rem 1.1rem 1.2rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; line-height: 1.75; white-space: pre-wrap; } .ds-q { display: block; margin: .15em -.65em; padding: .35em .65em .4em; background: #efeef7; border-radius: 2px; } .ds-ref { display: block; margin-top: .15em; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .75rem; font-weight: 700; line-height: 1.4; color: #575170; } .ds-legend { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .6rem 1rem .8rem; border-top: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: .8125rem; color: #575170; } .ds-swatch { width: .9rem; height: .9rem; background: #efeef7; border: 1px solid #e1dfec; border-radius: 2px; }"
     },
     {
       "name": "Ledger Row with Stack Tags",
@@ -443,25 +501,26 @@
       "refersTo": "tool-chip",
       "description": "Riga del registro: cartellino a sinistra, contenuto e tag dello stack a destra.",
       "html": "<div class=\"ds-ledger\"><dl class=\"ds-label\"><dd class=\"ds-years\">2022 - 2023</dd><dd>Università e istruzione</dd></dl><div><h3>Uniwhere</h3><p>App per tenere traccia del percorso universitario.</p><ul class=\"ds-tools\"><li>Android</li><li>RxJava</li></ul></div></div>",
-      "css": ".ds-ledger { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid #dfe3e8; border-bottom: 1px solid #dfe3e8; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #111418; line-height: 1.6; } .ds-label { margin: 0; font-size: .9375rem; color: #4a5059; } .ds-label dd { margin: 0; } .ds-years { font-weight: 700; color: #111418; font-variant-numeric: tabular-nums; } .ds-ledger h3 { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; } .ds-ledger p { margin: 0 0 .75rem; color: #4a5059; } .ds-tools { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; } .ds-tools li { padding: .15rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; background: #ffffff; border: 1px solid #dfe3e8; border-radius: 3px; }"
+      "css": ".ds-ledger { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid #e1dfec; border-bottom: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; line-height: 1.6; } .ds-label { margin: 0; font-size: .9375rem; color: #575170; } .ds-label dd { margin: 0; } .ds-years { font-weight: 700; color: #181335; font-variant-numeric: tabular-nums; } .ds-ledger h3 { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; } .ds-ledger p { margin: 0 0 .75rem; color: #575170; } .ds-tools { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; } .ds-tools li { padding: .15rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; background: #ffffff; border: 1px solid #e1dfec; border-radius: 3px; }"
     },
     {
       "name": "Header Navigation",
       "kind": "nav",
       "refersTo": "nav-link",
       "description": "Header bianco pieno con sezione corrente (aria-current) e pulsante Contatti a contorno.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\">Antonio Iovine</a><ul><li><a href=\"#\">Principi</a></li><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #dfe3e8; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #111418; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #111418; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #4a5059; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #111418; } .ds-nav ul a[aria-current] { color: #111418; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { font-weight: 700; font-size: .9375rem; color: #111418; text-decoration: none; padding: .45rem .9rem; border: 2px solid #111418; border-radius: 4px; } .ds-nav-contact:hover { background: #111418; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #111418; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\"><img src=\"/logo.svg\" alt=\"\" width=\"37\" height=\"24\" style=\"display:inline-block;vertical-align:middle;margin-right:.6rem\">Antonio Iovine</a><ul><li><a href=\"#\">Principi</a></li><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #181335; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #575170; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #181335; } .ds-nav ul a[aria-current] { color: #181335; text-decoration: underline; text-decoration-color: #6035ff; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { font-weight: 700; font-size: .9375rem; color: #6035ff; text-decoration: none; padding: .45rem .9rem; border: 2px solid #6035ff; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #6035ff; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
     }
   ],
   "narrative": {
     "northStar": "Revisione dei token",
-    "overview": "Il metodo si vede, non si dichiara. La pagina è una revisione: l'AI propone, la specifica decide. Il titolo è composto da token in gettoni grigio chiaro; la riga che viola la specifica è barrata in rosso, quella che la rispetta resta in verde ed è l'`h1`. A margine, note di revisione con bordo pieno tinto spiegano la decisione. Tutto il resto del sito usa lo stesso registro: carta bianca, inchiostro quasi nero, filetti sottili, e le citazioni letterali del `CLAUDE.md` del sito come prova di ogni principio.\n\nIl colore ha un lavoro solo. Verde significa approvato, rosso significa scartato; non esistono altre tinte d'accento e nessuna delle due viene usata per decorare. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) compare solo dove si cita o si etichetta materiale tecnico.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro, alone, statistiche gonfiate, card fluttuanti) e il costume da IDE (finestre di editor scure con i tre pallini). Il tono è quello di un documento di review ben tenuto: preciso, sobrio, verificabile.",
+    "overview": "Il metodo si vede, non si dichiara. La pagina è una revisione: l'AI propone, la specifica decide. Il titolo è composto da token in gettoni grigio chiaro; la riga che viola la specifica è barrata in rosso, quella che la rispetta resta in verde ed è l'`h1`. A margine, note di revisione con bordo pieno tinto spiegano la decisione. Tutto il resto del sito usa lo stesso registro: carta bianca, inchiostro indaco notte, filetti sottili, e le citazioni letterali del `CLAUDE.md` del sito come prova di ogni principio.\n\nLa palette viene dal logo (`public/logo.svg`): l'inchiostro e i neutri sono l'indaco del logo, scurito o quasi bianco; il viola del logo è il colore delle azioni (Email, Contatti, link, voce di menu corrente) e non fa altro. Verde significa approvato, rosso significa scartato, e nessuno dei due viene usato per decorare. Il gradiente e il ciano vivono solo dentro il logo. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) compare solo dove si cita o si etichetta materiale tecnico.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti; il viola del logo resta un colore pieno e solo sulle azioni) e il costume da IDE (finestre di editor scure con i tre pallini). Il tono è quello di un documento di review ben tenuto: preciso, sobrio, verificabile.",
     "keyCharacteristics": [
-      "Carta bianca (`paper`) e inchiostro quasi nero (`ink`); grigio di sezione (`tint`) solo come alternanza tenue, mai scuro.",
+      "Carta bianca (`paper`) e inchiostro indaco notte (`ink`); sezioni alternate appena tinte d'indaco (`tint`), mai scure.",
+      "Viola del logo (`accent`) solo per le azioni; il logo, con il suo gradiente e il ciano, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.",
       "Verde (`ok`) e rosso (`no`) con funzione unica: approvato e scartato.",
       "Gettoni di token nel titolo, con cascata e barratura una sola volta al caricamento.",
-      "Note di revisione a bordo pieno tinto, in monospazio, con segno di spunta o croce.",
+      "Note di revisione a bordo pieno tinto, in monospazio, con segno di spunta o croce; le citazioni usano una nota neutra, senza segno né colore di giudizio.",
       "Filetti di 1px (`rule`) e di 2px in inchiostro come struttura; angoli quasi vivi (2–4px).",
       "Monospazio solo per regole citate, cartellini di responsabilità, tag dello stack ed estratto del `CLAUDE.md`."
     ],
@@ -472,14 +531,24 @@
         "body": "Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (riga di token, nota, segno, riga citata); un uso decorativo è un errore."
       },
       {
+        "name": "La Regola dell'Azione",
+        "section": "colors",
+        "body": "Il viola (`accent`) indica dove si agisce: pulsante principale, \"Contatti\", link, voce corrente. Mai su titoli, fondi di sezione, filetti o decorazioni."
+      },
+      {
+        "name": "La Regola del Logo",
+        "section": "colors",
+        "body": "Il gradiente e il ciano esistono solo dentro il logo. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione."
+      },
+      {
         "name": "La Regola della Carta",
         "section": "colors",
-        "body": "Niente gradienti, aloni o sezioni scure. L'unica variazione di fondo tra sezioni è `tint`."
+        "body": "Niente gradienti, aloni o sezioni scure nella pagina. L'unica variazione di fondo tra sezioni è `tint`."
       },
       {
         "name": "La Regola del Monospazio",
         "section": "typography",
-        "body": "JetBrains Mono compare solo per le regole citate (note), i cartellini di responsabilità (Persona / Agente AI), i tag dello stack e l'estratto del `CLAUDE.md`. Titoli, gettoni, testo corrente e pulsanti restano in Schibsted Grotesk."
+        "body": "JetBrains Mono compare solo per le regole citate (note), i cartellini di responsabilità (Antonio / Agente AI), i tag dello stack e l'estratto del `CLAUDE.md`. Titoli, gettoni, testo corrente e pulsanti restano in Schibsted Grotesk."
       },
       {
         "name": "La Regola senza Occhiello",
@@ -498,17 +567,20 @@
       }
     ],
     "dos": [
-      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata.",
+      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: le note dell'hero e gli esiti del passo Validazione.",
       "Do aprire ogni sezione con l'`h2` (Headline, 800, -0.03em) senza nulla sopra.",
-      "Do citare il `CLAUDE.md` del sito alla lettera nelle note dei principi e nell'estratto del metodo, ed evidenziare le righe citate in `ok-wash`; un test verifica l'allineamento.",
-      "Do tenere Email come unico pulsante pieno `ink` e WhatsApp e LinkedIn come pulsanti secondari alla pari; ogni invito al contatto porta a `#contatti`.",
-      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint`.",
-      "Do usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--ok*`, `--no*`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.",
+      "Do citare il `CLAUDE.md` del sito alla lettera nelle note dei principi e nell'estratto del metodo, ed evidenziare le righe citate in `chip`; un test verifica l'allineamento. Le regole da specifiche di clienti dichiarano la fonte.",
+      "Do usare il viola `accent` (#6035ff) solo per le azioni: pulsante principale, \"Contatti\", link testuali, voce di menu corrente.",
+      "Do tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, con l'indirizzo email sempre visibile; ogni invito al contatto porta a `#contatti`.",
+      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint` (Principi carta, Metodo tinta, Servizi carta, Progetti tinta, Competenze carta).",
+      "Do usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--accent`, `--accent-hover`, `--ok*`, `--no*`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.",
       "Do mantenere pulsanti alti almeno 48px, il toggle del menu a 44px, il focus a 3px `ink` e lo stato finale statico con `prefers-reduced-motion`.",
       "Do scrivere in registro impersonale verso il visitatore e in prima persona per Antonio."
     ],
     "donts": [
-      "Don't usare gradienti, aloni, `box-shadow`, `backdrop-filter` o sezioni scure.",
+      "Don't usare gradienti, aloni, `box-shadow`, `backdrop-filter` o sezioni scure: il gradiente esiste solo dentro il logo.",
+      "Don't usare il ciano del logo fuori dal logo (2,3:1 su bianco), né il viola su titoli, fondi di sezione o decorazioni.",
+      "Don't ricolorare, deformare o ingrandire il logo come decorazione di sezione.",
       "Don't usare il verde o il rosso come decorazione, accento di marca o stato generico.",
       "Don't mettere occhielli, kicker o etichette sopra i titoli.",
       "Don't dare alle note una barra colorata su un solo lato: il bordo è sempre pieno.",
