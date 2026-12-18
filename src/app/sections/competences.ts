@@ -6,7 +6,7 @@ import { competences } from '../content';
   selector: 'app-competences',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section section-tint" id="competenze" aria-labelledby="cp-title">
+    <section class="section" id="competenze" aria-labelledby="cp-title">
       <div class="container">
         <header class="section-head">
           <h2 id="cp-title">Competenze e stack</h2>

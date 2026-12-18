@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { services } from '../content';
+import { services, servicesCta } from '../content';
 
-// Un servizio per riga, con il destinatario a sinistra; ogni richiesta porta alla sezione contatti.
+// Un servizio per riga, con il destinatario a sinistra; un solo invito, dopo l'elenco, porta alla sezione contatti.
 @Component({
   selector: 'app-services',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -12,21 +12,22 @@ import { services } from '../content';
           <h2 id="s-title">Servizi</h2>
         </header>
         <ul class="ledger">
-          @for (s of services; track s.title; let i = $index) {
+          @for (s of services; track s.title) {
             <li class="ledger-row">
               <p class="label"><span class="sr-only">Per: </span>{{ s.for }}</p>
               <div class="ledger-main">
-                <h3 [id]="'srv-' + i">{{ s.title }}</h3>
+                <h3>{{ s.title }}</h3>
                 <p>{{ s.text }}</p>
-                <a class="link" href="#contatti" [attr.aria-describedby]="'srv-' + i">Parliamone</a>
               </div>
             </li>
           }
         </ul>
+        <p class="ledger-cta"><a class="btn btn-primary" href="#contatti">{{ servicesCta }}</a></p>
       </div>
     </section>
   `,
 })
 export class Services {
   protected readonly services = services;
+  protected readonly servicesCta = servicesCta;
 }

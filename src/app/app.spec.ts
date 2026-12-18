@@ -40,7 +40,7 @@ describe('Page structure', () => {
     expect(anchors.length).toBeGreaterThan(0);
     for (const href of new Set(anchors)) expect(el.querySelector(href), href).toBeTruthy();
     expect(el.querySelector('main #contatti')).toBeTruthy();
-    expect(el.querySelectorAll('#servizi a[href="#contatti"]').length).toBe(content.services.length);
+    expect(el.querySelectorAll('#servizi a[href="#contatti"]').length).toBe(1);
   });
 });
 
@@ -49,7 +49,8 @@ describe('Method excerpt', () => {
     const claudeMd = readFileSync('CLAUDE.md', 'utf8').replace(/\r\n/g, '\n');
     const lines = content.method.spec.split('\n').filter((l) => l.trim());
     for (const line of lines) expect(claudeMd, line).toContain(line);
-    for (const p of content.principles.items) expect(claudeMd, p.rule).toContain(p.rule);
+    // Le regole senza `source` sono di questo sito; quelle con `source` vengono da specifiche di clienti.
+    for (const p of content.principles.items.filter((i) => !i.source)) expect(claudeMd, p.rule).toContain(p.rule);
   });
 });
 

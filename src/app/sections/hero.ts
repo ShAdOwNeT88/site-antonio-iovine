@@ -20,23 +20,26 @@ function tokenize(lines: string[]): Token[][] {
       <div class="container review">
         <h1 id="hero-title" class="tokens">
           <span class="line">
-            @for (t of proposed; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span> }
+            @for (t of proposed; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
           </span>
           <del class="line rejected" aria-hidden="true">
-            @for (t of rejected; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span> }
+            @for (t of rejected; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
           </del>
           <span class="line approved">
-            @for (t of approved; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span> }
+            @for (t of approved; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
           </span>
         </h1>
         <div class="notes">
-          <p class="note note-no"><app-review-mark kind="no" /><strong>{{ hero.rejectedNote.label }}</strong> {{ hero.rejectedNote.text }}</p>
+          <p class="note note-no"><app-review-mark kind="no" /><strong>{{ hero.rejectedNote.label }}</strong><span class="sr-only"> la proposta «{{ hero.rejected }}»:</span> {{ hero.rejectedNote.text }}</p>
           <p class="note note-ok"><app-review-mark kind="ok" /><strong>{{ hero.approvedNote.label }}</strong> {{ hero.approvedNote.text }}</p>
         </div>
       </div>
       <div class="container hero-foot">
-        <p class="hero-name">{{ profile.name }} <span>{{ profile.role }}</span></p>
-        <p class="lead">{{ hero.text }}</p>
+        <p class="hero-name">{{ profile.name }} <span class="hero-role">@for (r of roleParts; track r; let last = $last) {<span class="nowrap">{{ r }}</span>@if (!last) {&ngsp;·&ngsp;}}</span></p>
+        <div class="lead">
+          <p>{{ hero.text }}</p>
+          <a class="link" href="#servizi">{{ hero.servicesLink }}</a>
+        </div>
         <app-contact-actions />
       </div>
       <div class="container clients">
@@ -57,6 +60,8 @@ export class Hero {
   protected readonly hero = hero;
   protected readonly profile = profile;
   protected readonly clients = clients;
+  // Il ruolo va a capo solo tra le sue parti ("Backend & Mobile" resta unito).
+  protected readonly roleParts = profile.role.split(' · ');
   private readonly lines = tokenize([hero.title, hero.rejected, hero.highlight]);
   protected readonly proposed = this.lines[0];
   protected readonly rejected = this.lines[1];

@@ -16,7 +16,7 @@
   },
   "progetti": [
     {
-      "_nota": "Un oggetto per progetto. 'ordine' decide la posizione (1 = primo). 'mostra': false lo nasconde senza cancellarlo.",
+      "_nota": "Un oggetto per progetto. 'ordine' decide la posizione (1 = primo). 'mostra': false lo nasconde senza cancellarlo. Sul sito i primi 4 sono mostrati per intero, gli altri in una riga compatta (anni, nome, ambito).",
       "titolo": "Safehire.ai",
       "anni": "2025 – oggi",
       "ambito": "Risk screening",
@@ -200,6 +200,27 @@
       "_nota_citazione": "Solo se reale e con permesso di pubblicarla"
     }
   ],
+  "regoleDaClienti": {
+    "_nota": "Una regola per principio, presa da una specifica (.md) reale di un progetto Kotlin o Android e resa anonima: niente nomi di clienti, prodotti o dati riservati. Sul sito sostituisce la regola di questo sito accanto al principio, con la fonte indicata (es. \"Da una specifica di un'app Android, anonimizzata\").",
+    "regole": [
+      {
+        "principio": "Le specifiche come contratto",
+        "regola": "",
+        "fonte": "",
+        "_esempio": "Definizione di fatto: test di integrazione verdi sul flusso di pagamento prima del merge"
+      },
+      {
+        "principio": "L'esperienza come filtro",
+        "regola": "",
+        "fonte": ""
+      },
+      {
+        "principio": "La responsabilità resta umana",
+        "regola": "",
+        "fonte": ""
+      }
+    ]
+  },
   "competenze": {
     "_nota": "Le 4 aree sono già sul sito con il testo attuale. Per ognuna: se vuoi, aggiungi il risultato per il cliente in parole semplici; correggi titoli e strumenti se serve.",
     "aree": [
@@ -239,7 +260,7 @@
         ]
       },
       {
-        "titolo": "Governance del codice generato",
+        "titolo": "Qualità e test",
         "risultatoPerIlCliente": "",
         "strumenti": [
           "JUnit",
@@ -248,8 +269,7 @@
           "TDD",
           "Docker",
           "CI/CD",
-          "Claude Code",
-          "Orca"
+          "Claude Code"
         ]
       }
     ]

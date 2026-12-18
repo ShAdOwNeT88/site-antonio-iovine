@@ -7,7 +7,9 @@ import { profile } from '../content';
   template: `
     <footer class="footer">
       <div class="container">
-        <span>© {{ year }} {{ profile.name }} · {{ profile.role }} · {{ profile.location }}@if (profile.vatNumber) { · P.IVA {{ profile.vatNumber }} }</span>
+        <p>
+          @for (part of parts; track part.text; let first = $first) {@if (!first) {<span class="sep" aria-hidden="true">·</span>&ngsp;}<span [class.nowrap]="!part.pieces" class="part">@if (part.pieces) {@for (pc of part.pieces; track pc; let last = $last) {<span class="nowrap">{{ pc }}</span>@if (!last) {&ngsp;·&ngsp;}}} @else {{{ part.text }}}</span>&ngsp;}
+        </p>
       </div>
     </footer>
   `,
@@ -15,4 +17,12 @@ import { profile } from '../content';
 export class Footer {
   protected readonly profile = profile;
   protected readonly year = new Date().getFullYear();
+  // Su telefono le voci vanno una per riga e i separatori spariscono. Il ruolo è una voce sola
+  // che va a capo solo tra le sue parti ("Backend & Mobile" resta unito); le altre restano intere.
+  protected readonly parts: { text: string; pieces?: string[] }[] = [
+    { text: `© ${this.year} ${profile.name}` },
+    { text: profile.role, pieces: profile.role.split(' · ') },
+    { text: profile.location },
+    ...(profile.vatNumber ? [{ text: `P.IVA ${profile.vatNumber}` }] : []),
+  ];
 }

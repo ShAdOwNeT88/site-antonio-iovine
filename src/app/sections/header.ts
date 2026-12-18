@@ -1,31 +1,35 @@
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild,
+  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
 import { profile } from '../content';
 
-const LINKS = [
-  { id: 'principi', label: 'Principi' },
-  { id: 'metodo', label: 'Metodo' },
+// Principi e Metodo sono le due metà dello stesso discorso: una sola voce, attiva in entrambe le sezioni.
+const LINKS: { id: string; label: string; also?: string[] }[] = [
+  { id: 'principi', label: 'Metodo', also: ['metodo'] },
+  { id: 'servizi', label: 'Servizi' },
   { id: 'progetti', label: 'Progetti' },
   { id: 'competenze', label: 'Competenze' },
-  { id: 'servizi', label: 'Servizi' },
 ];
 
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.scrolled]': 'scrolled()', '(document:keydown.escape)': 'close(true)' },
+  host: {
+    '[class.scrolled]': 'scrolled()',
+    '(document:keydown.escape)': 'close(true)',
+    '(document:click)': 'onDocumentClick($event)',
+  },
   template: `
     <nav class="container nav" aria-label="Principale">
       <a class="brand" href="#top">{{ profile.name }}</a>
-      <ul id="menu" class="links" [class.open]="open()" (click)="close(false)">
+      <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">
         @for (l of links; track l.id) {
-          <li><a [href]="'#' + l.id" [attr.aria-current]="current() === l.id ? 'location' : null">{{ l.label }}</a></li>
+          <li><a [href]="'#' + l.id" [attr.aria-current]="isCurrent(l) ? 'location' : null">{{ l.label }}</a></li>
         }
       </ul>
       <a class="nav-contact" href="#contatti" [attr.aria-current]="current() === 'contatti' ? 'location' : null">Contatti</a>
       <button #toggle class="menu-toggle" type="button" [attr.aria-expanded]="open()" aria-controls="menu"
-              (click)="open.set(!open())">
+              (click)="toggleMenu()">
         <span class="sr-only">{{ open() ? 'Chiudi menu' : 'Apri menu' }}</span>
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="square">
@@ -42,25 +46,35 @@ export class Header {
   protected readonly scrolled = signal(false);
   protected readonly current = signal<string | null>(null);
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+  private readonly menu = viewChild.required<ElementRef<HTMLUListElement>>('menu');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     // Solo nel browser: stato "scrolled" e sezione corrente (aria-current) per la barra di navigazione.
     afterNextRender(() => {
-      const onScroll = () => this.scrolled.set(window.scrollY > 8);
-      onScroll();
+      const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const onScroll = () => {
+        this.scrolled.set(window.scrollY > 8);
+        // In fondo alla pagina la sezione contatti può non raggiungere la fascia osservata: la si segna comunque.
+        if (atBottom()) this.current.set('contatti');
+        // Il menu aperto si chiude quando si scorre la pagina.
+        this.close(false);
+      };
+      this.scrolled.set(window.scrollY > 8);
       window.addEventListener('scroll', onScroll, { passive: true });
 
       destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
       if (!('IntersectionObserver' in window)) return;
 
-      const ids = [...LINKS.map((l) => l.id), 'contatti'];
+      const ids = [...LINKS.flatMap((l) => [l.id, ...(l.also ?? [])]), 'contatti'];
       const sections = ids.map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s);
       const visible = new Set<string>();
       const observer = new IntersectionObserver(
         (entries) => {
           for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
-          this.current.set(ids.find((id) => visible.has(id)) ?? null);
+          this.current.set(atBottom() ? 'contatti' : (ids.find((id) => visible.has(id)) ?? null));
         },
         { rootMargin: '-45% 0px -50% 0px' },
       );
@@ -68,6 +82,24 @@ export class Header {
 
       destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  protected isCurrent(l: { id: string; also?: string[] }) {
+    const c = this.current();
+    return c === l.id || (!!c && !!l.also?.includes(c));
+  }
+
+  // Aprendo il menu il focus va sul primo link, così Tab percorre le voci nell'ordine in cui si vedono.
+  protected toggleMenu() {
+    if (this.open()) return this.close(false);
+    this.open.set(true);
+    afterNextRender(() => this.menu().nativeElement.querySelector('a')?.focus(), { injector: this.injector });
+  }
+
+  // Un clic fuori dalla barra chiude il menu.
+  protected onDocumentClick(event: MouseEvent) {
+    // composedPath: l'icona del pulsante viene sostituita durante il clic, quindi `target` può essere già staccato.
+    if (this.open() && !event.composedPath().includes(this.host.nativeElement)) this.close(false);
   }
 
   protected close(restoreFocus: boolean) {

@@ -39,7 +39,7 @@ Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, gove
 
 ## Capabilities and Constraints
 
-- Una sola pagina con navigazione ad ancore (`#approccio`, `#servizi`, …), senza router. Sezioni in quest'ordine: header, hero (con stats e clienti), principles, competences, method, services, projects (con stack), contact/footer.
+- Una sola pagina con navigazione ad ancore (`#principi`, `#metodo`, `#servizi`, `#progetti`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (revisione dei token, contatti, clienti), principi, metodo, servizi, progetti, competenze (con stack), contatti; footer fuori da `<main>`.
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre ai titoli di sezione.
 - Angular 22 (standalone, signals, zoneless), build statica con prerendering, hosting su Cloudflare Workers con static assets. Nessun server Node in produzione.
 - Nessuna nuova dipendenza npm senza motivazione esplicita; niente librerie UI o framework CSS.
@@ -58,7 +58,7 @@ Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, gove
 - **Clienti** con logo in `public/clients/`: Aton, Develhope, Safehire.ai, Stadeo, Uniwhere, Urbnx.
 - **Progetti** (dal profilo LinkedIn, in `content.ts`): Safehire.ai, Agreengento (Comune di Agrigento), Stadeo, Migreat, Sensitive File Detector, Urbnx, Uniwhere.
 - **Stack** per area (Backend, Mobile, Testing, AI, DevOps) e "10+ anni di sviluppo software".
-- **Snippet del metodo:** un `CLAUDE.md` di esempio per un "payments-service". È un'illustrazione del metodo, non un progetto reale di un cliente.
+- **Estratto del metodo:** un estratto letterale del `CLAUDE.md` di questo sito, verificato da un test. Le regole accanto ai principi vengono da lì finché Antonio non fornisce regole anonimizzate da specifiche reali di clienti (`regoleDaClienti` in `dati-da-compilare.json`).
 - **Casi studio con risultati:** disponibili, ma non ancora nel repository. Si usano solo quando Antonio fornisce i dati reali.
 - **Assenti, da non inventare:** testimonianze di clienti, foto ritratto, metriche o risultati numerici oltre a quelli sopra.
 

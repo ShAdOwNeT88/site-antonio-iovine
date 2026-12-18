@@ -21,14 +21,19 @@ export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encod
 export const hero = {
   title: 'L\'AI genera codice.',
   rejected: 'E lo manda subito in produzione.',
-  highlight: 'L\'esperienza decide quale merita la produzione.',
-  rejectedNote: { label: 'Scartato', text: 'Viola la definizione di "fatto": nessuna validazione prima del rilascio.' },
+  highlight: 'L\'esperienza decide cosa merita la produzione.',
+  rejectedNote: { label: 'Scartato', text: 'Nessuna verifica prima del rilascio: per la specifica il lavoro non è finito.' },
   approvedNote: { label: 'Approvato', text: 'Rispetta la specifica scritta prima del codice.' },
-  text: 'Sviluppo backend e mobile in Kotlin da oltre dieci anni. Oggi lavoro con agenti AI guidati da specifiche architetturali scritte prima del codice: ogni output viene valutato rispetto a criteri precisi, e solo ciò che li rispetta arriva in produzione.',
+  text: 'Sviluppo app Android in Kotlin e backend in Kotlin e Java da oltre dieci anni, per aziende, startup e software house. Gli agenti AI lavorano dentro specifiche scritte prima del codice: in produzione arriva solo ciò che le rispetta.',
+  servicesLink: 'Servizi',
 };
 
 // Il messaggio centrale del sito: perché non sono "schiavo" dell'AI.
-// `rule` è una regola reale del CLAUDE.md di questo sito, mostrata accanto al principio come prova.
+// `rule` è la regola mostrata accanto al principio come prova. Senza `source` è una riga letterale del CLAUDE.md
+// di questo sito (un test lo verifica); con `source` viene da una specifica reale di un cliente, anonimizzata.
+export type Principle = { title: string; text: string; rule: string; source?: string };
+export const ruleSourceDefault = 'Dal CLAUDE.md di questo sito';
+
 export const principles = {
   title: 'Usare l\'AI senza dipenderne',
   text: 'Un agente AI produce codice plausibile, non necessariamente corretto. La differenza la fa chi sa riconoscerla.',
@@ -48,20 +53,22 @@ export const principles = {
       text: 'L\'AI propone, io valuto: adotto, correggo o scarto. Ogni riga che arriva in produzione è stata validata da me e ne rispondo personalmente.',
       rule: 'Pagina verificata nel browser su desktop e mobile (menu a scomparsa sotto i 960px)',
     },
-  ],
+  ] as Principle[],
 };
 
+// verdict: il passo mostra i due esiti possibili della revisione (Approvato / Scartato), come nell'hero.
 export const method = {
   title: 'Dal requisito alla produzione, con un criterio chiaro',
   // owner: chi decide o produce in quella fase
   steps: [
-    { title: 'Analisi', owner: 'Persona', text: 'Requisiti, obiettivi di business e trade-off. Le decisioni che non si delegano.' },
-    { title: 'Specifica', owner: 'Persona', text: 'Architettura e regole documentate in .md: il criterio con cui verrà giudicato il codice.' },
+    { title: 'Analisi', owner: 'Antonio', text: 'Requisiti, obiettivi di business e trade-off. Le decisioni che non si delegano.' },
+    { title: 'Specifica', owner: 'Antonio', text: 'Architettura e regole documentate in .md: il criterio con cui verrà giudicato il codice.' },
     { title: 'Implementazione', owner: 'Agente AI', text: 'Gli agenti AI producono codice, test e parti ripetitive all\'interno delle specifiche.' },
-    { title: 'Validazione', owner: 'Persona', text: 'Review, test e verifiche di sicurezza. Ciò che non rispetta le specifiche viene corretto o scartato.' },
-  ],
+    { title: 'Validazione', owner: 'Antonio', text: 'Review, test e verifiche di sicurezza. Ciò che non rispetta le specifiche viene corretto o scartato.', verdict: true },
+  ] as { title: string; owner: string; text: string; verdict?: boolean }[],
   // Estratto reale del CLAUDE.md di questo sito: tenerlo allineato al file.
   specCaption: 'Estratto dal CLAUDE.md di questo sito',
+  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione.',
   spec: `## Regole
 - Ogni componente: \`ChangeDetectionStrategy.OnPush\`, campi esposti al template \`protected readonly\`.
 - Accessibilità obbligatoria: HTML semantico, un solo \`h1\`, \`aria-labelledby\` sulle sezioni, alt sulle immagini, focus visibile, rispetto di \`prefers-reduced-motion\`.
@@ -84,8 +91,8 @@ export const clients: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'Urbnx', logo: 'clients/urbnx.svg' },
 ];
 
-// Progetti presi dal profilo LinkedIn, in ordine di rilevanza.
-// role, results: da compilare con dati reali (vedi dati-da-compilare.json); se vuoti non vengono mostrati.
+// Progetti presi dal profilo LinkedIn.
+// role, results, url: da compilare con dati reali (vedi dati-da-compilare.json); se vuoti non vengono mostrati.
 export type Project = {
   title: string;
   years: string;
@@ -95,23 +102,26 @@ export type Project = {
   stack: string[];
   topics: string[];
   results?: string[];
+  url?: string; // pagina pubblica del progetto (store, sito del cliente)
 };
 
 // Ordinati per anno di fine, dal più recente (in corso per primi).
+// I primi `featuredProjects` sono mostrati per intero, gli altri in una riga compatta.
+export const featuredProjects = 4;
 export const projects: Project[] = [
   {
     title: 'Safehire.ai',
     years: '2025 – oggi',
-    area: 'Risk screening',
-    text: 'Digital Risk Screening per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.',
+    area: 'Analisi del rischio digitale',
+    text: 'Screening del rischio digitale per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.',
     stack: [],
-    topics: ['Piattaforma', 'Dati sensibili', 'Human-in-the-loop'],
+    topics: ['Piattaforma', 'Dati sensibili', 'Revisione umana'],
   },
   {
     title: 'Agreengento',
     years: '2026',
-    area: 'Comune di Agrigento',
-    text: 'App iOS e Android per valorizzare l\'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.',
+    area: 'Turismo e ambiente',
+    text: 'App iOS e Android per il Comune di Agrigento, per valorizzare l\'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.',
     stack: ['Flutter', 'Dart', 'MVVM', 'REST API'],
     topics: [],
   },
@@ -121,7 +131,7 @@ export const projects: Project[] = [
     area: 'Università e istruzione',
     text: 'App per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.',
     stack: ['Android', 'RxJava'],
-    topics: ['Università'],
+    topics: [],
   },
   {
     title: 'Stadeo',
@@ -129,7 +139,7 @@ export const projects: Project[] = [
     area: 'Social · Calcio',
     text: 'Community calcistica in tempo reale con chat audio e testuale, show interattivi, risultati e statistiche live.',
     stack: ['Android'],
-    topics: ['Real-time', 'Audio'],
+    topics: ['Tempo reale', 'Audio'],
   },
   {
     title: 'Sensitive File Detector',
@@ -137,7 +147,7 @@ export const projects: Project[] = [
     area: 'Sicurezza · NLP',
     text: 'Analisi del contenuto delle email per individuare informazioni sensibili tramite natural language processing e indicizzazione documentale.',
     stack: [],
-    topics: ['NLP', 'Sicurezza', 'Data protection'],
+    topics: ['NLP', 'Sicurezza', 'Protezione dei dati'],
   },
   {
     title: 'Urbnx',
@@ -145,7 +155,7 @@ export const projects: Project[] = [
     area: 'Marketplace',
     text: 'Marketplace per prenotare spazi di lavoro alternativi vicino a casa, a ore, giorni o settimane, con integrazione calendario.',
     stack: ['Android', 'RxJava'],
-    topics: ['Booking'],
+    topics: ['Prenotazioni'],
   },
   {
     title: 'Migreat',
@@ -161,7 +171,7 @@ export const projects: Project[] = [
 export const competences = [
   {
     title: 'AI nel backend JVM',
-    text: 'Integrazione di LLM, RAG e agenti in stack Kotlin/Java con Spring AI, LangChain4j e Koog, senza riscrivere l\'infrastruttura.',
+    text: 'Integrazione di LLM, RAG e agenti in stack Kotlin/Java con Spring AI, LangChain4j e Koog (il framework di JetBrains per agenti in Kotlin), senza riscrivere l\'infrastruttura.',
     tools: ['Kotlin', 'Java', 'Spring', 'Spring Boot', 'PostgreSQL', 'Spring AI', 'LangChain4j', 'Koog'],
   },
   {
@@ -175,9 +185,9 @@ export const competences = [
     tools: ['MediaPipe', 'Gemini Nano', 'CoreML'],
   },
   {
-    title: 'Governance del codice generato',
-    text: 'Specifiche scritte prima dell\'implementazione, repository strutturati con CLAUDE.md e regole, e poi review, test e controlli di sicurezza su tutto il codice generato.',
-    tools: ['JUnit', 'Mockito', 'Espresso', 'TDD', 'Docker', 'CI/CD', 'Claude Code', 'Orca'],
+    title: 'Qualità e test',
+    text: 'Test automatici e TDD, pipeline CI/CD e container; review e controlli di sicurezza anche sul codice scritto dagli agenti AI.',
+    tools: ['JUnit', 'Mockito', 'Espresso', 'TDD', 'Docker', 'CI/CD', 'Claude Code'],
   },
 ];
 
@@ -188,33 +198,35 @@ export const services = [
   {
     title: 'App Android native in Kotlin',
     for: 'Aziende e startup',
-    text: 'Progettazione e sviluppo di app Android native in Kotlin con architettura MVVM, Jetpack Compose e test automatici, pronte per crescere nel tempo.',
+    text: 'Un\'app Android solida e facile da far crescere. Progettazione e sviluppo in Kotlin con architettura MVVM, Jetpack Compose e test automatici.',
   },
   {
     title: 'Modernizzazione di app Android legacy',
-    for: 'Codebase Java esistenti',
-    text: 'Manutenzione ed evoluzione di app native Java con l\'aiuto dell\'AI: introduzione del TDD, migrazione progressiva a Kotlin e applicazione del pattern MVVM, senza fermare i rilasci.',
+    for: 'Aziende con app Android in Java',
+    text: 'L\'app esistente continua a funzionare mentre diventa più moderna e manutenibile. Migrazione progressiva da Java a Kotlin, test automatici (TDD) e pattern MVVM, con l\'aiuto dell\'AI e senza fermare i rilasci.',
   },
   {
     title: 'MVP Mobile + Backend con AI',
     for: 'Startup e PMI',
-    text: 'Dall\'idea a un\'app in produzione in tempi certi: app KMP/Flutter, backend Kotlin scalabile e funzionalità AI integrate.',
+    text: 'Dall\'idea a un\'app in produzione, con perimetro e milestone concordati prima di iniziare. App multipiattaforma (Kotlin Multiplatform o Flutter), backend in Kotlin e funzionalità AI integrate.',
   },
   {
     title: 'Integrazione AI su stack JVM',
-    for: 'Aziende Java / Kotlin',
-    text: 'Prototipi AI portati in produzione all\'interno dell\'infrastruttura esistente: RAG, agenti e LLM con sicurezza e osservabilità enterprise.',
+    for: 'Aziende con backend Java o Kotlin',
+    text: 'Funzionalità AI nei sistemi che l\'azienda usa già, senza rifarli da capo. Prototipi portati in produzione nell\'infrastruttura esistente: ricerca sui documenti aziendali (RAG), agenti e modelli linguistici, con controlli di sicurezza e monitoraggio.',
   },
   {
     title: 'Team AI-ready',
     for: 'Software house e team mobile',
-    text: 'Repository, regole e workflow per adottare l\'AI senza perdere qualità, con affiancamento del team fino alla piena autonomia.',
+    text: 'Un team che usa l\'AI senza perdere qualità. Repository, regole e workflow per adottare gli agenti AI, con affiancamento fino alla piena autonomia.',
   },
 ];
 
+export const servicesCta = 'Parliamo di uno di questi servizi';
+
 export const contact = {
   title: 'Parliamo del progetto',
-  text: 'Una prima call conoscitiva, senza impegno, per capire obiettivi e vincoli.',
+  text: 'Una prima call conoscitiva, senza impegno, per capire obiettivi e vincoli. Per fissarla basta un\'email con due righe sul progetto.',
 };
 
 // Dati strutturati schema.org (JSON-LD) inseriti nell'<head> della pagina prerenderizzata.

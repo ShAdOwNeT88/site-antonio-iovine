@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { method, principles } from '../content';
+import { hero, method, principles } from '../content';
+import { ReviewMark } from './review-mark';
 
 // Le quattro fasi, con chi decide o produce in ciascuna, accanto all'estratto reale del CLAUDE.md del sito.
 @Component({
   selector: 'app-method',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReviewMark],
   template: `
     <section class="section section-tint" id="metodo" aria-labelledby="m-title">
       <div class="container">
@@ -18,13 +20,17 @@ import { method, principles } from '../content';
                 <h3>{{ s.title }}</h3>
                 <p class="owner"><span class="sr-only">Chi se ne occupa: </span>{{ s.owner }}</p>
                 <p>{{ s.text }}</p>
+                @if (s.verdict) {
+                  <p class="verdicts"><span class="verdict verdict-ok"><app-review-mark kind="ok" />{{ hero.approvedNote.label }}</span><span class="verdict verdict-no"><app-review-mark kind="no" />{{ hero.rejectedNote.label }}</span></p>
+                }
               </li>
             }
           </ol>
           <figure class="spec">
             <figcaption>{{ method.specCaption }}</figcaption>
-            <pre tabindex="0"><code>@for (l of lines; track $index) {<span class="ln" [class.quoted]="l.quoted">{{ l.text }}</span>{{ nl }}}</code></pre>
-            <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate nei principi.</p>
+            <p class="spec-intro">{{ method.specIntro }}</p>
+            <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}<span class="ref">Principio: {{ l.principle }}</span></span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
+            <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate accanto ai principi, con il principio che dimostrano.</p>
           </figure>
         </div>
       </div>
@@ -33,10 +39,12 @@ import { method, principles } from '../content';
 })
 export class Method {
   protected readonly method = method;
+  protected readonly hero = hero;
   protected readonly nl = '\n';
-  // Le righe citate nei principi sono evidenziate: ogni affermazione ha accanto la sua prova.
+  // Le righe citate nei principi sono evidenziate e portano il titolo del principio che dimostrano.
+  // Una riga evidenziata è un blocco: il suo a capo è già nel layout, quindi niente `nl` dopo.
   protected readonly lines = method.spec.split('\n').map((text) => ({
     text,
-    quoted: principles.items.some((p) => text.includes(p.rule)),
+    principle: principles.items.find((p) => !p.source && text.includes(p.rule))?.title,
   }));
 }

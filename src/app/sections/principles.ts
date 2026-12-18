@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { principles } from '../content';
-import { ReviewMark } from './review-mark';
+import { principles, ruleSourceDefault } from '../content';
 
 type Part = { text: string; code: boolean };
 
@@ -13,7 +12,6 @@ function codeSpans(text: string): Part[] {
 @Component({
   selector: 'app-principles',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReviewMark],
   template: `
     <section class="section" id="principi" aria-labelledby="pr-title">
       <div class="container">
@@ -28,7 +26,7 @@ function codeSpans(text: string): Part[] {
                 <h3>{{ p.title }}</h3>
                 <p>{{ p.text }}</p>
               </div>
-              <p class="note note-ok"><app-review-mark kind="ok" /><strong>Regola nel CLAUDE.md</strong>&ngsp;<span>@for (r of p.rule; track $index) {@if (r.code) {<code>{{ r.text }}</code>} @else {<span>{{ r.text }}</span>}}</span></p>
+              <p class="note note-quote"><strong>{{ p.source ?? ruleSourceDefault }}</strong>&ngsp;<span>@for (r of p.rule; track $index) {@if (r.code) {<code>{{ r.text }}</code>} @else {<span>{{ r.text }}</span>}}</span></p>
             </li>
           }
         </ul>
@@ -38,5 +36,6 @@ function codeSpans(text: string): Part[] {
 })
 export class Principles {
   protected readonly principles = principles;
+  protected readonly ruleSourceDefault = ruleSourceDefault;
   protected readonly items = principles.items.map((p) => ({ ...p, rule: codeSpans(p.rule) }));
 }

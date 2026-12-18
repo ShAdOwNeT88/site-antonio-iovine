@@ -21,9 +21,9 @@ import { addStructuredData } from './structured-data';
       <app-hero />
       <app-principles />
       <app-method />
+      <app-services />
       <app-projects />
       <app-competences />
-      <app-services />
       <app-contact />
     </main>
     <app-footer />

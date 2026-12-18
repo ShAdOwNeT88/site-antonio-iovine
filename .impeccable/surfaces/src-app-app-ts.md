@@ -12,7 +12,7 @@ related_targets: []
 - **Audience/job:** committenti diretti e tech lead di software house, arrivati da LinkedIn, valutano in secondi se fidarsi; poi contattano.
 - **Proof:** clienti reali, progetti (ruolo/stack/anni quando forniti in `dati-da-compilare.json`), estratto reale del CLAUDE.md del sito (senza link al repo).
 - **Constraints:** contenuti solo in content.ts; prerender-safe; nessuna dipendenza npm; font self-hosted (Schibsted Grotesk, JetBrains Mono, OFL); WCAG AA; registro impersonale; nessun dato inventato.
-- **Sequence:** hero → principi → metodo → progetti → competenze+stack → servizi → contatti (dentro main) → footer.
+- **Sequence:** hero → principi → metodo → servizi → progetti → competenze+stack → contatti (dentro main) → footer. (Emendamento dopo la terza critique: Servizi subito dopo il Metodo, così il discorso Principi-Metodo resta unito e l'offerta arriva prima dei Progetti.)
 - **Open decisions:** dati reali dei progetti e casi studio (utente); disponibilità e tempi di risposta solo se forniti.
 
 ## Direction contract
