@@ -36,7 +36,7 @@ import { ReviewMark } from './review-mark';
             </ul>
             <details class="spec-full">
               <summary>{{ method.specFullLabel }}</summary>
-              <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}<span class="ref">Principio: {{ l.principle }}</span></span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
+              <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}</span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
               <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate accanto ai principi.</p>
             </details>
           </figure>
@@ -55,6 +55,9 @@ export class Method {
     text,
     principle: principles.items.find((p) => !p.source && text.includes(p.rule))?.title,
   }));
-  // Di base si vedono solo le righe citate; l'estratto completo è in un blocco apribile.
-  protected readonly quoted = this.lines.filter((l) => l.principle);
+  // Di base si vedono solo le righe citate, nell'ordine dei principi; l'estratto completo è in un blocco apribile
+  // e lì l'evidenziazione basta: il principio è già scritto accanto a ogni regola qui sopra.
+  protected readonly quoted = principles.items
+    .map((p) => this.lines.find((l) => l.principle === p.title))
+    .filter((l): l is (typeof this.lines)[number] => !!l);
 }

@@ -199,7 +199,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .spec figcaption { padding: .7rem 1rem; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: .75rem; font-weight: 700; color: var(--ink-2); }
 .spec-intro { max-width: 60ch; margin: 0; padding: .9rem 1.1rem 0; font-size: .875rem; color: var(--ink-2); }
 .spec .ln.quoted { display: block; margin: .15em -.65em; padding: .35em .65em .4em; background: var(--chip); border-radius: 2px; }
-.spec .ref { display: block; margin-top: .15em; font-family: var(--sans); font-size: .75rem; font-weight: 700; line-height: 1.4; color: var(--ink-2); }
 .spec-rules { display: grid; gap: .6rem; margin: 0; padding: 1rem 1.1rem 1.1rem; }
 .spec-rules li { padding: .55rem .7rem .6rem; background: var(--chip); border-radius: 2px; }
 .spec-rules code { display: block; font-family: var(--mono); font-size: .8125rem; line-height: 1.65; overflow-wrap: anywhere; }
