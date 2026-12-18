@@ -1,10 +1,10 @@
 import { DestroyRef, afterNextRender, inject } from '@angular/core';
 
-// Elementi che entrano in scena quando arrivano nello schermo: le card e la catena del Metodo, le barre del grafico
-// dello stack, le righe del registro. Il contenuto è visibile di default (prerendering, script falliti): solo qui,
+// Elementi che entrano in scena quando arrivano nello schermo: la revisione del Metodo, il bento dei servizi, i progetti,
+// la linea del tempo del percorso e le barre del grafico dello stack. Il contenuto è visibile di default (prerendering, script falliti): solo qui,
 // nel browser e se il visitatore non ha chiesto movimento ridotto, <html> riceve la classe "motion" che nasconde
 // gli elementi finché non ricevono "in".
-const TARGETS = '.steps, .outputs, .timeline, .ledger-row';
+const TARGETS = '.review, .timeline, .bento, .project, .career, .career-item';
 
 export function revealOnScroll(): void {
   const destroyRef = inject(DestroyRef);

@@ -46,15 +46,20 @@ describe('Page structure', () => {
 });
 
 describe('Method', () => {
-  it('shows who works in each step, with the AI step marked, and the principles', async () => {
+  it('shows the review: every diff line, one comment per verdict, the AI marked as such and the approval', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const section = (fixture.nativeElement as HTMLElement).querySelector('#metodo')!;
+    const lines = content.method.review.lines;
 
-    const steps = section.querySelectorAll('.step');
-    expect(steps.length).toBe(content.method.steps.length);
-    expect(section.querySelectorAll('.step-ai').length).toBe(content.method.steps.filter((s) => s.owner === 'ai').length);
-    expect(section.querySelectorAll('.principles li').length).toBe(content.method.principles.length);
+    expect(section.querySelectorAll('.diff-line').length).toBe(lines.length);
+    expect(section.querySelectorAll('.diff-add').length).toBe(lines.filter((l) => l.kind === 'add').length);
+    expect(section.querySelectorAll('.diff-del').length).toBe(lines.filter((l) => l.kind === 'del').length);
+    expect(section.querySelectorAll('.diff-comment .verdict-ok').length).toBe(1);
+    expect(section.querySelectorAll('.diff-comment .verdict-no').length).toBe(1);
+    expect(section.querySelectorAll('.diff-rejected').length).toBe(1);
+    expect(section.querySelectorAll('.avatar-ai').length).toBeGreaterThan(0);
+    expect(section.querySelector('.review-status')?.textContent).toContain(content.method.review.status);
   });
 });
 
@@ -64,7 +69,7 @@ describe('Career and stack timeline', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelectorAll('#percorso .ledger-row').length).toBe(content.career.items.length);
+    expect(el.querySelectorAll('#percorso .career-item').length).toBe(content.career.items.length);
     expect(el.querySelector('a[href="#percorso"]')).toBeTruthy();
     const rows = el.querySelectorAll<HTMLElement>('#competenze .tl-row');
     expect(rows.length).toBe(content.stackTimeline.items.length);
@@ -101,6 +106,14 @@ describe('SEO', () => {
 
     const footer = (fixture.nativeElement as HTMLElement).querySelector('footer')!;
     expect(footer.textContent).toContain(profile.location);
+  });
+});
+
+describe('Technology icons', () => {
+  it('has an icon file for every technology named in projects, competences and the stack timeline', () => {
+    const names = [...content.projects.flatMap((p) => p.stack), ...content.competences.flatMap((c) => c.tools), ...content.stackTimeline.items.map((r) => r.name)];
+    const missing = [...new Set(names)].filter((n) => !content.techIcon(n));
+    expect(missing).toEqual([]);
   });
 });
 

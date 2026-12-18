@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, computed, ElementRef, Injector, afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
 import { career, profile } from '../content';
+import { Logo } from '../logo';
 
 // Ogni voce porta a una sezione con lo stesso nome; also permette a una voce di restare attiva in più sezioni.
 // Percorso compare solo quando ci sono dati (come la sua sezione).
@@ -16,6 +17,7 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Logo],
   host: {
     '[class.scrolled]': 'scrolled()',
     '[class.has-current]': '!!currentLabel()',
@@ -24,7 +26,7 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
   },
   template: `
     <nav class="container nav" aria-label="Principale">
-      <a class="brand" href="#top"><img src="logo.svg" alt="" width="37" height="24" /><span class="brand-name">{{ profile.name }}</span></a>
+      <a class="brand" href="#top"><svg appLogo width="37" height="24"></svg><span class="brand-name">{{ profile.name }}</span></a>
       <!-- Sotto i 960px, a menu chiuso, la sezione corrente resta visibile accanto al nome. -->
       @if (currentLabel(); as label) { <span class="nav-current" aria-hidden="true">{{ label }}</span> }
       <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">

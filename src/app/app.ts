@@ -8,6 +8,7 @@ import { Competences } from './sections/competences';
 import { Services } from './sections/services';
 import { Contact } from './sections/contact';
 import { Footer } from './sections/footer';
+import { PaletteBar } from './sections/palette-bar';
 import { addStructuredData } from './structured-data';
 import { revealOnScroll } from './reveal';
 import { career } from './content';
@@ -15,7 +16,7 @@ import { career } from './content';
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Header, Hero, Method, Projects, Career, Competences, Services, Contact, Footer],
+  imports: [Header, Hero, Method, Projects, Career, Competences, Services, Contact, Footer, PaletteBar],
   template: `
     <a class="skip-link" href="#main">Vai al contenuto</a>
     <app-header />
@@ -29,6 +30,7 @@ import { career } from './content';
       <app-contact />
     </main>
     <app-footer />
+    <app-palette-bar />
   `,
 })
 export class App {

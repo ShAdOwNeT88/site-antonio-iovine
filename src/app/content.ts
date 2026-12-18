@@ -26,34 +26,51 @@ export const hero = {
   photo: 'antonio.webp',
 };
 
-// Il metodo, raccontato a parole: chi fa cosa in ogni passo, poi i principi che lo reggono.
-// owner: chi lavora in quel passo ('io' = Antonio, 'ai' = agenti AI).
-// verdict: il passo mostra i due esiti possibili della verifica (Approvato / Scartato).
-// output: cosa consegna il passo, mostrato nella catena sotto le card.
-export type Step = { title: string; owner: 'io' | 'ai'; text: string; output: string; verdict?: boolean };
+// Il metodo raccontato come la revisione di una modifica (una pull request): io scrivo la specifica, l'AI propone il codice,
+// io lo rivedo riga per riga e decido cosa passa. Il codice è un esempio illustrativo, non il codice di un cliente:
+// poche righe, perché il senso sta nei commenti, scritti per chi non legge il codice.
+// who: chi agisce ('io' = Antonio, 'ai' = agente AI). Nelle righe: add = aggiunta, del = tolta, ctx = invariata;
+// il rientro è una tabulazione, così su telefono si stringe (tab-size in styles.scss).
+export type ReviewWho = 'io' | 'ai';
+export type DiffLine = {
+  kind: 'ctx' | 'add' | 'del';
+  old?: number;
+  new?: number;
+  code: string;
+  comment?: { verdict: 'ok' | 'no'; text: string };
+};
 export const method = {
   title: 'Il metodo: l\'AI propone, io decido',
-  text: 'Prima metto per iscritto cosa deve fare il software e con quali regole; poi l\'AI scrive il codice dentro quei confini; alla fine controllo io ogni parte. Si chiama Spec-Driven Development: la specifica guida il lavoro.',
-  owners: { io: 'Decido io', ai: 'Propone l\'AI' },
+  text: 'Scrivo la specifica, l\'AI scrive il codice e io lo rivedo riga per riga, come nella revisione di una modifica: passa solo ciò che rispetta la specifica. Si chiama',
+  term: 'Spec-Driven Development',
+  names: { io: 'Antonio', ai: 'Agente AI' } as Record<ReviewWho, string>,
   verdicts: { ok: 'Approvato', no: 'Scartato' },
-  steps: [
-    { title: 'Analisi', owner: 'io', text: 'Obiettivi, requisiti e compromessi. Le decisioni che non si delegano.', output: 'Obiettivi chiari' },
-    { title: 'Specifica', owner: 'io', text: 'Architettura e regole scritte prima di iniziare: il metro con cui verrà giudicato il codice.', output: 'Specifica scritta' },
-    { title: 'Sviluppo', owner: 'ai', text: 'Gli agenti AI pianificano e scrivono codice e test, dentro la specifica.', output: 'Codice e test' },
-    { title: 'Verifica', owner: 'io', text: 'Rileggo, provo e controllo la sicurezza. Ciò che rispetta la specifica passa, il resto si corregge o si scarta.', output: 'Rilascio approvato', verdict: true },
-  ] as Step[],
-  outputsTitle: 'Ogni passo consegna',
-  principlesTitle: 'Come lavoro',
-  principles: [
-    {
-      title: 'Visione d\'insieme, dal business al codice',
-      text: 'Una buona scelta tecnica tiene insieme obiettivi di business, qualità del software e persone. Seguo il progetto dall\'architettura fino ai dettagli dell\'implementazione, senza perdere di vista nessuno dei tre.',
+  review: {
+    label: 'Esempio di revisione di una modifica',
+    spec: {
+      action: 'ha scritto la specifica',
+      text: 'La conferma della prenotazione parte solo verso indirizzi verificati. Nessun dato personale nei log.',
     },
-    {
-      title: 'L\'AI come strumento, il giudizio resta mio',
-      text: 'Uso l\'AI in tutto il lavoro di engineering: per scrivere codice, rivedere quello esistente, preparare i test e confrontare alternative di architettura. Scegliere quale strada prendere resta un lavoro di giudizio tecnico.',
-    },
-  ],
+    proposal: 'ha proposto le modifiche',
+    file: 'ConfermaPrenotazione.kt',
+    lines: [
+      { kind: 'ctx', old: 12, new: 12, code: 'fun inviaConferma(p: Prenotazione) {' },
+      { kind: 'del', old: 13, code: '\tval email = p.email' },
+      {
+        kind: 'add', new: 13, code: '\tval email = p.emailVerificata ?: return',
+        comment: { verdict: 'ok', text: 'Se l\'indirizzo non è verificato non parte nulla, come chiede la specifica.' },
+      },
+      { kind: 'ctx', old: 14, new: 14, code: '\tmailer.invia(email, "conferma")' },
+      {
+        kind: 'add', new: 15, code: '\tlog.info("Conferma inviata a $email")',
+        comment: { verdict: 'no', text: 'L\'indirizzo finirebbe nei log: un dato personale non si registra. Da togliere.' },
+      },
+      { kind: 'ctx', old: 15, new: 16, code: '}' },
+    ] as DiffLine[],
+    fix: 'ha tolto la riga scartata',
+    approval: 'ha approvato la modifica',
+    status: 'Pronta per il rilascio',
+  },
 };
 
 // Percorso professionale dal profilo LinkedIn: prima i ruoli in corso, poi i precedenti. Solo ruoli reali.
@@ -154,6 +171,41 @@ export const clients: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'Urbnx', logo: 'clients/urbnx.svg' },
 ];
 
+// Icone delle tecnologie in public/tech/, tutte a un colore: il sito le disegna nel colore del testo (maschera CSS), quindi
+// sono nere sulla carta e bianche sulle fasce scure. Marchi da Simple Icons (CC0); Java e MySQL da Devicon (MIT: Simple Icons
+// non ha Java, e il suo MySQL include la scritta, illeggibile a 14px); pratiche e librerie senza un marchio libero hanno un simbolo di Lucide (ISC) che richiama il loro logo o l'idea:
+// Dagger un pugnale, Espresso una tazzina, Mockito un cocktail, Dropwizard una bacchetta, CI/CD il ciclo infinito.
+// Ogni tecnologia nominata nel sito deve avere qui la sua icona (lo verifica un test).
+const techIcons: Record<string, string> = {
+  Android: 'tech/android.svg',
+  'CI/CD': 'tech/cicd.svg',
+  'Claude Code': 'tech/claude.svg',
+  iOS: 'tech/apple.svg',
+  Compose: 'tech/jetpackcompose.svg',
+  Coroutines: 'tech/coroutines.svg',
+  Dagger: 'tech/dagger.svg',
+  Dart: 'tech/dart.svg',
+  Docker: 'tech/docker.svg',
+  Dropwizard: 'tech/dropwizard.svg',
+  Espresso: 'tech/espresso.svg',
+  Flutter: 'tech/flutter.svg',
+  Hibernate: 'tech/hibernate.svg',
+  Java: 'tech/java.svg',
+  'Jetpack Compose': 'tech/jetpackcompose.svg',
+  JUnit: 'tech/junit.svg',
+  Kotlin: 'tech/kotlin.svg',
+  Mockito: 'tech/mockito.svg',
+  MVVM: 'tech/mvvm.svg',
+  MySQL: 'tech/mysql.svg',
+  PostgreSQL: 'tech/postgresql.svg',
+  'REST API': 'tech/rest-api.svg',
+  RxJava: 'tech/reactivex.svg',
+  Spring: 'tech/spring.svg',
+  'Spring Boot': 'tech/springboot.svg',
+  TDD: 'tech/tdd.svg',
+};
+export const techIcon = (name: string): string | undefined => techIcons[name];
+
 // Progetti presi dal profilo LinkedIn.
 // role, results, url: da compilare con dati reali (vedi dati-da-compilare.json); se vuoti non vengono mostrati.
 export type Project = {
@@ -166,6 +218,8 @@ export type Project = {
   topics: string[];
   results?: string[];
   url?: string; // pagina pubblica del progetto (store, sito del cliente)
+  icon?: string; // icona dell'app o del prodotto in public/projects/ (quadrata, 256px), presa dallo store o dal sito ufficiale
+  color?: string; // colore della copertina della scheda, preso dal fondo dell'icona
 };
 
 // Ordinati per anno di fine, dal più recente (in corso per primi).
@@ -177,6 +231,8 @@ export const projects: Project[] = [
     years: 'dal 2025 · in corso',
     area: 'Analisi del rischio digitale',
     text: safehireDescription,
+    icon: 'projects/safehire.webp',
+    color: '#002a32',
     role: 'Backend Engineer, architettura e sviluppo di API REST e microservizi in Kotlin e Spring Boot',
     stack: ['Kotlin', 'Spring', 'Spring Boot', 'MySQL'],
     topics: ['Piattaforma', 'Dati sensibili', 'Revisione umana'],
@@ -186,6 +242,8 @@ export const projects: Project[] = [
     years: 'dal 2022 · in corso',
     area: 'Università e istruzione',
     text: 'App e backend per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.',
+    icon: 'projects/uniwhere.svg',
+    color: '#334ac0',
     role: 'Mobile e Backend Engineer',
     stack: ['Android', 'Kotlin', 'Compose', 'Coroutines', 'Dagger', 'MVVM', 'Java', 'Dropwizard', 'Hibernate', 'MySQL'],
     topics: ['Recensioni', 'Percorso universitario'],
@@ -197,6 +255,8 @@ export const projects: Project[] = [
     text: 'App iOS e Android per il Comune di Agrigento, per valorizzare l\'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.',
     role: 'Mobile Engineer',
     stack: ['Flutter', 'Dart', 'MVVM', 'REST API'],
+    icon: 'projects/agreengento.webp',
+    color: '#c8653f',
     topics: ['iOS e Android', 'Backend headless'],
   },
   {
@@ -204,6 +264,8 @@ export const projects: Project[] = [
     years: '2021',
     area: 'Social · Calcio',
     text: 'Community calcistica in tempo reale con chat audio e testuale, show interattivi, risultati e statistiche live.',
+    icon: 'projects/stadeo.webp',
+    color: '#0b9e47',
     role: 'Mobile Engineer',
     stack: ['Android', 'Kotlin', 'MVVM', 'REST API'],
     topics: ['Tempo reale', 'Audio'],
@@ -264,35 +326,72 @@ export const competences = [
 // I prototipi proposti restano fuori dallo stack di esperienza in JSON-LD e llms.txt.
 export const stack = competences.filter((c) => c.tools.length).map((c) => ({ area: c.title, items: c.tools }));
 
-export const services = [
+// Servizi in un bento: ogni scheda ha un'illustrazione animata (sections/services.ts) che mostra il servizio, senza parole
+// da leggere per forza. art.kind sceglie l'illustrazione; le altre voci sono le sue scritte, tutte di esempio.
+// stack: l'app al centro e le tecnologie che le scorrono dietro; migrate: le parti dell'app passano da Java a Kotlin una
+// alla volta; launch: il clic che pubblica la prima versione sui due store; docs: una domanda ai documenti aziendali,
+// con la fonte e chi può vederla; team: il team al centro, da cosa affidare all'AI fino al rilascio.
+export type ServiceArt = {
+  kind: 'stack' | 'migrate' | 'launch' | 'docs' | 'team';
+  items: string[];
+  main?: string;
+  status?: string;
+  from?: string;
+  to?: string;
+  action?: string;
+  question?: string;
+  answer?: string;
+  source?: string;
+  access?: string;
+};
+export type Service = { title: string; for: string; text: string; art: ServiceArt };
+export const services: Service[] = [
   {
     title: 'Sviluppo di app Android',
     for: 'Aziende e startup',
     text: 'Progetto le schermate e sviluppo l\'app in Kotlin. Prima di ogni rilascio, i test automatici controllano che le ultime modifiche non abbiano introdotto errori.',
+    art: { kind: 'stack', main: 'Android', items: ['Kotlin', 'Jetpack Compose', 'Coroutines', 'JUnit', 'Espresso'] },
   },
   {
     title: 'Aggiornamento di app Android',
     for: 'Aziende con app Android in Java',
     text: 'Trasferisco il codice da Java a Kotlin una parte alla volta. Verifico a ogni passaggio che l\'app mantenga le sue funzioni, così il team può continuare a pubblicare aggiornamenti.',
+    art: { kind: 'migrate', status: 'L\'app resta pubblicabile', from: 'java', to: 'kt', items: ['Accesso', 'Profilo', 'Pagamenti', 'Notifiche'] },
   },
   {
     title: 'Prima versione di un\'app per Android e iOS',
     for: 'Startup e PMI',
     text: 'Concordiamo quali funzioni far provare ai primi utenti e quando pubblicarle. Sviluppo l\'app e i servizi che gestiscono i dati, integrando l\'AI dove serve.',
+    art: { kind: 'launch', action: 'Pubblica la prima versione', items: ['Android', 'iOS'] },
   },
   {
     title: 'AI nei sistemi aziendali',
     for: 'Aziende che usano Java o Kotlin',
     text: 'Integro l\'AI nei programmi già in uso, per esempio per trovare risposte nei documenti aziendali. Parto da un prototipo e verifico chi può accedere ai dati e come controllare le risposte.',
+    art: {
+      kind: 'docs',
+      items: ['Manuali', 'Contratti', 'Procedure', 'Listini'],
+      question: 'Come si gestisce un reso?',
+      answer: 'Lo spiega la procedura resi, al punto 4.',
+      source: 'Procedura resi',
+      access: 'Solo ufficio clienti',
+    },
   },
   {
     title: 'Affiancamento per sviluppare con l\'AI',
     for: 'Software house e team di sviluppo',
     text: 'Lavoro con il team sul codice del progetto. Definiamo quali attività affidare all\'AI, quali istruzioni darle e come verificare le modifiche prima di pubblicarle.',
+    art: { kind: 'team', main: 'Team', items: ['Attività', 'Istruzioni', 'Verifica', 'Rilascio'] },
   },
 ];
 
 export const servicesCta = 'Parliamo di uno di questi servizi';
+
+// Fascia a tutta larghezza in fondo ai Servizi, con l'unico invito al contatto della sezione.
+export const servicesBand = {
+  title: 'Da quale servizio partire si decide insieme.',
+  text: 'Bastano due righe sul progetto: cosa serve, entro quando e cosa esiste già.',
+};
 
 export const contact = {
   title: 'Parliamo del progetto',

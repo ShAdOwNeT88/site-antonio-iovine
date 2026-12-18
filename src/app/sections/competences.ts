@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { career, competences, stackTimeline } from '../content';
+import { career, competences, stackTimeline, techIcon } from '../content';
 
 // Competenze e stack insieme: ogni area con il suo testo e i suoi strumenti.
 // Fondo tinto solo dopo il Percorso (carta), così le sezioni restano alternate.
@@ -19,7 +19,9 @@ import { career, competences, stackTimeline } from '../content';
               <p>{{ c.text }}</p>
               @if (c.tools.length) {
                 <ul class="tools" [attr.aria-label]="'Strumenti per ' + c.title">
-                  @for (t of c.tools; track t) { <li>{{ t }}</li> }
+                  @for (t of c.tools; track t) {
+                    <li>@if (techIcon(t); as ic) { <span class="tool-icon" aria-hidden="true" [style.--icon]="'url(/' + ic + ')'"></span> }{{ t }}</li>
+                  }
                 </ul>
               }
             </li>
@@ -37,7 +39,7 @@ import { career, competences, stackTimeline } from '../content';
           <ul aria-labelledby="cp-timeline">
             @for (r of rows; track r.name; let i = $index) {
               <li class="tl-row" [class.tl-current]="r.current" [title]="r.where" [style.--i]="i">
-                <span class="tl-name">{{ r.name }}</span>
+                <span class="tl-name">@if (techIcon(r.name); as ic) { <span class="tool-icon" aria-hidden="true" [style.--icon]="'url(/' + ic + ')'"></span> } @else { <span class="tool-icon tool-icon-none" aria-hidden="true"></span> }{{ r.name }}</span>
                 <span class="tl-track" aria-hidden="true"><span class="tl-bar" [style.left.%]="r.left" [style.width.%]="r.width"></span></span>
                 <span class="tl-years">{{ r.years }}<span class="sr-only">{{ r.current ? ', in uso oggi' : '' }}. Dove: {{ r.where }}.</span></span>
               </li>
@@ -51,6 +53,7 @@ import { career, competences, stackTimeline } from '../content';
 export class Competences {
   protected readonly tinted = career.items.length > 0;
   protected readonly competences = competences;
+  protected readonly techIcon = techIcon;
   protected readonly timeline = stackTimeline;
 
   // Una colonna per anno, dal primo anno del grafico all'anno in corso (calcolato alla build, come nel footer).
