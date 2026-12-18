@@ -1,11 +1,12 @@
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, inject, signal, viewChild,
+  ChangeDetectionStrategy, Component, DestroyRef, computed, ElementRef, Injector, afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
 import { profile } from '../content';
 
-// Principi e Metodo sono le due metà dello stesso discorso: una sola voce, attiva in entrambe le sezioni.
+// Ogni voce porta a una sezione con lo stesso nome; also permette a una voce di restare attiva in più sezioni.
 const LINKS: { id: string; label: string; also?: string[] }[] = [
-  { id: 'principi', label: 'Metodo', also: ['metodo'] },
+  { id: 'principi', label: 'Principi' },
+  { id: 'metodo', label: 'Metodo' },
   { id: 'servizi', label: 'Servizi' },
   { id: 'progetti', label: 'Progetti' },
   { id: 'competenze', label: 'Competenze' },
@@ -16,12 +17,15 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.scrolled]': 'scrolled()',
+    '[class.has-current]': '!!currentLabel()',
     '(document:keydown.escape)': 'close(true)',
     '(document:click)': 'onDocumentClick($event)',
   },
   template: `
     <nav class="container nav" aria-label="Principale">
-      <a class="brand" href="#top"><img src="logo.svg" alt="" width="37" height="24" />{{ profile.name }}</a>
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="37" height="24" /><span class="brand-name">{{ profile.name }}</span></a>
+      <!-- Sotto i 960px, a menu chiuso, la sezione corrente resta visibile accanto al nome. -->
+      @if (currentLabel(); as label) { <span class="nav-current" aria-hidden="true">{{ label }}</span> }
       <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">
         @for (l of links; track l.id) {
           <li><a [href]="'#' + l.id" [attr.aria-current]="isCurrent(l) ? 'location' : null">{{ l.label }}</a></li>
@@ -83,6 +87,8 @@ export class Header {
       destroyRef.onDestroy(() => observer.disconnect());
     });
   }
+
+  protected readonly currentLabel = computed(() => LINKS.find((l) => this.isCurrent(l))?.label ?? null);
 
   protected isCurrent(l: { id: string; also?: string[] }) {
     const c = this.current();

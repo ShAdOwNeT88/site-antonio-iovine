@@ -28,7 +28,9 @@ describe('Page structure', () => {
     expect(el.querySelectorAll('h1').length).toBe(1);
     const rejected = el.querySelector('h1 del')!;
     expect(rejected.getAttribute('aria-hidden')).toBe('true');
-    expect(rejected.textContent).toContain(content.hero.rejected.split(' ')[0]);
+    // La proposta scartata è disegnata dal CSS: resta fuori dal testo dell'h1.
+    expect(rejected.querySelector('[data-t]')?.getAttribute('data-t')).toBe(content.hero.rejected.split(' ')[0]);
+    expect(el.querySelector('h1')!.textContent).not.toContain(content.hero.rejected);
   });
 
   it('points every in-page link at an existing section, with contacts inside main', async () => {

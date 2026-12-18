@@ -10,7 +10,7 @@ import { featuredProjects, profile, projects } from '../content';
       <div class="container">
         <header class="section-head">
           <h2 id="p-title">Progetti selezionati</h2>
-          <p>Esperienze e progetti completi su <a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (si apre in una nuova scheda)</span></a>.</p>
+          <p>Esperienze e progetti completi su <a class="link" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (si apre in una nuova scheda)</span></a>.</p>
         </header>
         <ul class="ledger">
           @for (p of featured; track p.title) {

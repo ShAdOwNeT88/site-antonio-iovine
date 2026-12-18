@@ -29,8 +29,16 @@ import { ReviewMark } from './review-mark';
           <figure class="spec">
             <figcaption>{{ method.specCaption }}</figcaption>
             <p class="spec-intro">{{ method.specIntro }}</p>
-            <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}<span class="ref">Principio: {{ l.principle }}</span></span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
-            <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate accanto ai principi, con il principio che dimostrano.</p>
+            <ul class="spec-rules">
+              @for (l of quoted; track $index) {
+                <li><code>{{ l.text }}</code><span class="ref">Principio: {{ l.principle }}</span></li>
+              }
+            </ul>
+            <details class="spec-full">
+              <summary>{{ method.specFullLabel }}</summary>
+              <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}<span class="ref">Principio: {{ l.principle }}</span></span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
+              <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate accanto ai principi.</p>
+            </details>
           </figure>
         </div>
       </div>
@@ -47,4 +55,6 @@ export class Method {
     text,
     principle: principles.items.find((p) => !p.source && text.includes(p.rule))?.title,
   }));
+  // Di base si vedono solo le righe citate; l'estratto completo è in un blocco apribile.
+  protected readonly quoted = this.lines.filter((l) => l.principle);
 }

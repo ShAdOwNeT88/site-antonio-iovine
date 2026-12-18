@@ -35,7 +35,7 @@ export class ContactActions {
   protected copy() {
     const done = (s: 'copied' | 'selected') => {
       this.state.set(s);
-      setTimeout(() => this.state.set('idle'), s === 'copied' ? 2500 : 6000);
+      setTimeout(() => this.state.set('idle'), s === 'copied' ? 4000 : 6000);
     };
     // Senza API degli appunti (o con permesso negato) si seleziona il testo: copiarlo resta a un tasto.
     const select = () => {

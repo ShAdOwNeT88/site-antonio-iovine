@@ -22,8 +22,10 @@ function tokenize(lines: string[]): Token[][] {
           <span class="line">
             @for (t of proposed; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
           </span>
+          <!-- I gettoni scartati sono disegnati dal CSS (data-t): la frase non entra nel testo dell'h1
+               letto da motori di ricerca, modalità lettura, copia-incolla e riassunti AI. -->
           <del class="line rejected" aria-hidden="true">
-            @for (t of rejected; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
+            @for (t of rejected; track t.i) { <span class="t" [style.--i]="t.i" [attr.data-t]="t.text"></span>&ngsp; }
           </del>
           <span class="line approved">
             @for (t of approved; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
@@ -38,7 +40,6 @@ function tokenize(lines: string[]): Token[][] {
         <p class="hero-name">{{ profile.name }} <span class="hero-role">@for (r of roleParts; track r; let last = $last) {<span class="nowrap">{{ r }}</span>@if (!last) {&ngsp;·&ngsp;}}</span></p>
         <div class="lead">
           <p>{{ hero.text }}</p>
-          <a class="link" href="#servizi">{{ hero.servicesLink }}</a>
         </div>
         <app-contact-actions />
       </div>

@@ -24,8 +24,7 @@ export const hero = {
   highlight: 'L\'esperienza decide cosa merita la produzione.',
   rejectedNote: { label: 'Scartato', text: 'Nessuna verifica prima del rilascio: per la specifica il lavoro non è finito.' },
   approvedNote: { label: 'Approvato', text: 'Rispetta la specifica scritta prima del codice.' },
-  text: 'Sviluppo app Android in Kotlin e backend in Kotlin e Java da oltre dieci anni, per aziende, startup e software house. Gli agenti AI lavorano dentro specifiche scritte prima del codice: in produzione arriva solo ciò che le rispetta.',
-  servicesLink: 'Servizi',
+  text: 'Sviluppo app Android in Kotlin e backend in Kotlin e Java da oltre dieci anni, per aziende, startup e software house: app native, modernizzazione di app Java, MVP con backend e integrazione dell\'AI su stack JVM.',
 };
 
 // Il messaggio centrale del sito: perché non sono "schiavo" dell'AI.
@@ -35,7 +34,7 @@ export type Principle = { title: string; text: string; rule: string; source?: st
 export const ruleSourceDefault = 'Dal CLAUDE.md di questo sito';
 
 export const principles = {
-  title: 'Usare l\'AI senza dipenderne',
+  title: 'Tre principi per usare l\'AI senza dipenderne',
   text: 'Un agente AI produce codice plausibile, non necessariamente corretto. La differenza la fa chi sa riconoscerla.',
   items: [
     {
@@ -51,14 +50,14 @@ export const principles = {
     {
       title: 'La responsabilità resta umana',
       text: 'L\'AI propone, io valuto: adotto, correggo o scarto. Ogni riga che arriva in produzione è stata validata da me e ne rispondo personalmente.',
-      rule: 'Pagina verificata nel browser su desktop e mobile (menu a scomparsa sotto i 960px)',
+      rule: 'Pagina verificata nel browser su desktop e mobile',
     },
   ] as Principle[],
 };
 
 // verdict: il passo mostra i due esiti possibili della revisione (Approvato / Scartato), come nell'hero.
 export const method = {
-  title: 'Dal requisito alla produzione, con un criterio chiaro',
+  title: 'Il metodo, dal requisito alla produzione',
   // owner: chi decide o produce in quella fase
   steps: [
     { title: 'Analisi', owner: 'Antonio', text: 'Requisiti, obiettivi di business e trade-off. Le decisioni che non si delegano.' },
@@ -68,7 +67,8 @@ export const method = {
   ] as { title: string; owner: string; text: string; verdict?: boolean }[],
   // Estratto reale del CLAUDE.md di questo sito: tenerlo allineato al file.
   specCaption: 'Estratto dal CLAUDE.md di questo sito',
-  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione.',
+  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione. Qui sotto, le tre regole citate accanto ai principi.',
+  specFullLabel: 'Estratto completo',
   spec: `## Regole
 - Ogni componente: \`ChangeDetectionStrategy.OnPush\`, campi esposti al template \`protected readonly\`.
 - Accessibilità obbligatoria: HTML semantico, un solo \`h1\`, \`aria-labelledby\` sulle sezioni, alt sulle immagini, focus visibile, rispetto di \`prefers-reduced-motion\`.
@@ -111,7 +111,7 @@ export const featuredProjects = 4;
 export const projects: Project[] = [
   {
     title: 'Safehire.ai',
-    years: '2025 – oggi',
+    years: 'dal 2025 · in corso',
     area: 'Analisi del rischio digitale',
     text: 'Screening del rischio digitale per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.',
     stack: [],
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     area: 'Turismo e ambiente',
     text: 'App iOS e Android per il Comune di Agrigento, per valorizzare l\'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.',
     stack: ['Flutter', 'Dart', 'MVVM', 'REST API'],
-    topics: [],
+    topics: ['iOS e Android', 'Backend headless'],
   },
   {
     title: 'Uniwhere',
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     area: 'Università e istruzione',
     text: 'App per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.',
     stack: ['Android', 'RxJava'],
-    topics: [],
+    topics: ['Recensioni', 'Percorso universitario'],
   },
   {
     title: 'Stadeo',
