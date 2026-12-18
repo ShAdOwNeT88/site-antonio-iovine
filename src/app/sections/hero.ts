@@ -1,43 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { clients, hero, profile } from '../content';
 import { ContactActions } from './contact-actions';
-import { ReviewMark } from './review-mark';
 
-type Token = { text: string; i: number };
-
-// Divide le righe in token e numera i token in sequenza, per l'animazione a cascata.
-function tokenize(lines: string[]): Token[][] {
-  let i = 0;
-  return lines.map((line) => line.split(' ').map((text) => ({ text, i: i++ })));
-}
-
+// Il messaggio in due righe, poi chi sono (con una foto piccola, non in primo piano), le azioni di contatto e i clienti.
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ContactActions, ReviewMark],
+  imports: [ContactActions],
   template: `
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container review">
-        <h1 id="hero-title" class="tokens">
-          <span class="line">
-            @for (t of proposed; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
-          </span>
-          <!-- I gettoni scartati sono disegnati dal CSS (data-t): la frase non entra nel testo dell'h1
-               letto da motori di ricerca, modalità lettura, copia-incolla e riassunti AI. -->
-          <del class="line rejected" aria-hidden="true">
-            @for (t of rejected; track t.i) { <span class="t" [style.--i]="t.i" [attr.data-t]="t.text"></span>&ngsp; }
-          </del>
-          <span class="line approved">
-            @for (t of approved; track t.i) { <span class="t" [style.--i]="t.i">{{ t.text }}</span>&ngsp; }
-          </span>
+      <div class="container hero-head">
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-premise">{{ hero.title }}</span>&ngsp;<span class="hero-claim">{{ hero.highlight }}</span>
         </h1>
-        <div class="notes">
-          <p class="note note-no"><app-review-mark kind="no" /><strong>{{ hero.rejectedNote.label }}</strong><span class="sr-only"> la proposta «{{ hero.rejected }}»:</span> {{ hero.rejectedNote.text }}</p>
-          <p class="note note-ok"><app-review-mark kind="ok" /><strong>{{ hero.approvedNote.label }}</strong> {{ hero.approvedNote.text }}</p>
-        </div>
       </div>
       <div class="container hero-foot">
-        <p class="hero-name">{{ profile.name }} <span class="hero-role">@for (r of roleParts; track r; let last = $last) {<span class="nowrap">{{ r }}</span>@if (!last) {&ngsp;·&ngsp;}}</span></p>
+        <div class="hero-id">
+          <img class="hero-photo" [src]="hero.photo" alt="" width="64" height="64" />
+          <p class="hero-name">{{ profile.name }} <span class="hero-role">@for (r of roleParts; track r; let last = $last) {<span class="nowrap">{{ r }}</span>@if (!last) {&ngsp;·&ngsp;}}</span></p>
+        </div>
         <div class="lead">
           <p>{{ hero.text }}</p>
         </div>
@@ -63,8 +44,4 @@ export class Hero {
   protected readonly clients = clients;
   // Il ruolo va a capo solo tra le sue parti ("Backend & Mobile" resta unito).
   protected readonly roleParts = profile.role.split(' · ');
-  private readonly lines = tokenize([hero.title, hero.rejected, hero.highlight]);
-  protected readonly proposed = this.lines[0];
-  protected readonly rejected = this.lines[1];
-  protected readonly approved = this.lines[2];
 }

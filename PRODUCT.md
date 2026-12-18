@@ -25,11 +25,11 @@ Successo, in quest'ordine:
 
 ## Positioning
 
-Messaggio centrale: *l'AI genera codice; l'esperienza e le specifiche `.md` decidono cosa va in produzione.*
+Messaggio centrale: *l'AI genera codice; l'esperienza decide cosa arriva agli utenti.* Si racconta a parole, per chi cerca un freelance anche senza essere tecnico: chi decide cosa, non cosa c'è nei file di specifica.
 
-La differenza rispetto a un generico sviluppatore "AI-powered": oltre dieci anni di sistemi backend e mobile in Kotlin, uniti a un metodo spec-driven. Architettura, vincoli e definizione di "fatto" sono scritti prima del codice. Ogni output degli agenti AI si misura contro quelle specifiche, e ogni riga che va in produzione è validata personalmente da Antonio, che ne risponde.
+La differenza rispetto a un generico sviluppatore "AI-powered": app Android dal 2015 e, negli ultimi anni, backend in Kotlin e Java, uniti a un metodo spec-driven. Architettura, vincoli e definizione di "fatto" sono scritti prima del codice. Ogni output degli agenti AI si misura contro quelle specifiche, e ogni riga che va in produzione è validata personalmente da Antonio, che ne risponde.
 
-Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, governato dal proprio `CLAUDE.md`.
+Il codice del sito segue lo stesso metodo (piccolo, leggibile, testato, governato dal proprio `CLAUDE.md`), ma la pagina non lo mette in mostra.
 
 ## Operating Context
 
@@ -39,7 +39,7 @@ Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, gove
 
 ## Capabilities and Constraints
 
-- Una sola pagina con navigazione ad ancore (`#principi`, `#metodo`, `#servizi`, `#progetti`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (revisione dei token, contatti, clienti), principi, metodo, servizi, progetti, competenze (con stack), contatti; footer fuori da `<main>`.
+- Una sola pagina con navigazione ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), metodo (con i principi), servizi, progetti, percorso, competenze (con stack), contatti; footer fuori da `<main>`.
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre ai titoli di sezione.
 - Angular 22 (standalone, signals, zoneless), build statica con prerendering, hosting su Cloudflare Workers con static assets. Nessun server Node in produzione.
 - Nessuna nuova dipendenza npm senza motivazione esplicita; niente librerie UI o framework CSS.
@@ -58,15 +58,18 @@ Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, gove
 - **Clienti** con logo in `public/clients/`: Aton, Develhope, Safehire.ai, Stadeo, Uniwhere, Urbnx.
 - **Progetti** (dal profilo LinkedIn, in `content.ts`): Safehire.ai, Agreengento (Comune di Agrigento), Stadeo, Migreat, Sensitive File Detector, Urbnx, Uniwhere.
 - **Stack** per area (Backend, Mobile, Testing, AI, DevOps) e "10+ anni di sviluppo software".
-- **Estratto del metodo:** un estratto letterale del `CLAUDE.md` di questo sito, verificato da un test. Le regole accanto ai principi vengono da specifiche reali di progetti clienti, anonimizzate (`regoleDaClienti` in `dati-da-compilare.json`); l'estratto evidenzia le righe del sito che applicano gli stessi principi.
+- **Foto ritratto:** `public/antonio.webp` (ritaglio 320×320), mostrata piccola accanto al nome nell'hero, mai in primo piano.
+- **Percorso professionale:** da LinkedIn (fornito da Antonio il 2026-12-18), in `career` dentro `content.ts`: Safehire.ai, Aton, Develhope (quattro ruoli), PwC Italy, Alter Ego Mobile Solutions. Esclusi l'assistenza PC part-time e il servizio civile.
+- **Stack nel tempo:** `stackTimeline` in `content.ts`, anni ricavati dal percorso e dai progetti; ogni riga dice dove.
+- **Regole da specifiche di clienti** (`regoleDaClienti` in `dati-da-compilare.json`): raccolte, ma non più mostrate nella pagina, perché parlano a chi scrive codice e non a chi cerca un freelance.
 - **Casi studio con risultati:** disponibili, ma non ancora nel repository. Si usano solo quando Antonio fornisce i dati reali.
-- **Assenti, da non inventare:** testimonianze di clienti, foto ritratto, metriche o risultati numerici oltre a quelli sopra.
+- **Assenti, da non inventare:** testimonianze di clienti, metriche o risultati numerici oltre a quelli sopra.
 
 ## Product Principles
 
-1. **Mostrare il metodo, non solo dichiararlo.** Ogni parte del sito, codice compreso, deve essere coerente con lo sviluppo spec-driven.
+1. **Spiegare il metodo a parole.** Chi legge deve capire chi decide e chi esegue, senza conoscere strumenti, file o gergo da sviluppatore.
 2. **Credibilità tramite fatti verificabili.** Clienti reali, progetti reali, tecnologie precise; niente che non si possa sostenere.
-3. **Lettura rapida per chi valuta.** Due pubblici diversi devono capire senza sforzo chi è, cosa fa e come lavora.
+3. **Lettura rapida per chi valuta.** Due pubblici diversi, tecnici e non, devono capire senza sforzo chi è, cosa fa, dove ha lavorato e come lavora.
 4. **Il contatto è sempre a portata di mano, mai insistente.** Segue la credibilità e non la sostituisce.
 
 ## Accessibility & Inclusion

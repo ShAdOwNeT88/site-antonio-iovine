@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import * as content from './content';
@@ -20,17 +19,17 @@ describe('App', () => {
 });
 
 describe('Page structure', () => {
-  it('hides the rejected proposal from assistive tech and keeps one h1', async () => {
+  it('keeps one h1 with the whole message, and a small photo that adds nothing to read', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelectorAll('h1').length).toBe(1);
-    const rejected = el.querySelector('h1 del')!;
-    expect(rejected.getAttribute('aria-hidden')).toBe('true');
-    // La proposta scartata è disegnata dal CSS: resta fuori dal testo dell'h1.
-    expect(rejected.querySelector('[data-t]')?.getAttribute('data-t')).toBe(content.hero.rejected.split(' ')[0]);
-    expect(el.querySelector('h1')!.textContent).not.toContain(content.hero.rejected);
+    const h1 = el.querySelector('h1')!.textContent!.replace(/\s+/g, ' ').trim();
+    expect(h1).toBe(`${content.hero.title} ${content.hero.highlight}`);
+    const photo = el.querySelector<HTMLImageElement>('.hero-photo')!;
+    expect(photo.getAttribute('alt')).toBe('');
+    expect(photo.getAttribute('src')).toBe(content.hero.photo);
   });
 
   it('points every in-page link at an existing section, with contacts inside main', async () => {
@@ -46,13 +45,31 @@ describe('Page structure', () => {
   });
 });
 
-describe('Method excerpt', () => {
-  it('quotes this site\'s CLAUDE.md literally, principles rules included', () => {
-    const claudeMd = readFileSync('CLAUDE.md', 'utf8').replace(/\r\n/g, '\n');
-    const lines = content.method.spec.split('\n').filter((l) => l.trim());
-    for (const line of lines) expect(claudeMd, line).toContain(line);
-    // `rule` è sempre di questo sito; le regole dei clienti stanno in `clientRule`.
-    for (const p of content.principles.items) expect(claudeMd, p.rule).toContain(p.rule);
+describe('Method', () => {
+  it('shows who works in each step, with the AI step marked, and the principles', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const section = (fixture.nativeElement as HTMLElement).querySelector('#metodo')!;
+
+    const steps = section.querySelectorAll('.step');
+    expect(steps.length).toBe(content.method.steps.length);
+    expect(section.querySelectorAll('.step-ai').length).toBe(content.method.steps.filter((s) => s.owner === 'ai').length);
+    expect(section.querySelectorAll('.principles li').length).toBe(content.method.principles.length);
+  });
+});
+
+describe('Career and stack timeline', () => {
+  it('shows the career with its menu item, and one timeline row per technology inside the chart span', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('#percorso .ledger-row').length).toBe(content.career.items.length);
+    expect(el.querySelector('a[href="#percorso"]')).toBeTruthy();
+    const rows = el.querySelectorAll<HTMLElement>('#competenze .tl-row');
+    expect(rows.length).toBe(content.stackTimeline.items.length);
+    for (const r of content.stackTimeline.items) expect(r.from).toBeGreaterThanOrEqual(content.stackTimeline.from);
+    expect(el.querySelectorAll('#competenze .tl-current').length).toBe(content.stackTimeline.items.filter((i) => i.to === undefined).length);
   });
 });
 

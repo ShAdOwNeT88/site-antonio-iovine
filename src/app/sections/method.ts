@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { hero, method, principles } from '../content';
+import { method } from '../content';
 import { ReviewMark } from './review-mark';
 
-// Le quattro fasi, con chi decide o produce in ciascuna, accanto all'estratto reale del CLAUDE.md del sito.
+// Il metodo in card: una per passo, con chi se ne occupa in fondo. La card dell'AI è tratteggiata e senza fondo:
+// è una proposta, non ancora approvata. Sotto, la catena di cosa consegna ogni passo, poi come lavoro, in righe.
 @Component({
   selector: 'app-method',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -12,52 +13,41 @@ import { ReviewMark } from './review-mark';
       <div class="container">
         <header class="section-head">
           <h2 id="m-title">{{ method.title }}</h2>
+          <p>{{ method.text }}</p>
         </header>
-        <div class="method">
-          <ol class="steps">
-            @for (s of method.steps; track s.title) {
-              <li class="step" [class.step-ai]="s.owner === 'Agente AI'">
-                <h3>{{ s.title }}</h3>
-                <p class="owner"><span class="sr-only">Chi se ne occupa: </span>{{ s.owner }}</p>
-                <p>{{ s.text }}</p>
-                @if (s.verdict) {
-                  <p class="verdicts"><span class="verdict verdict-ok"><app-review-mark kind="ok" />{{ hero.approvedNote.label }}</span><span class="verdict verdict-no"><app-review-mark kind="no" />{{ hero.rejectedNote.label }}</span></p>
-                }
-              </li>
+        <ol class="steps">
+          @for (s of method.steps; track s.title; let i = $index) {
+            <li class="step" [class.step-ai]="s.owner === 'ai'" [style.--i]="i">
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.text }}</p>
+              @if (s.verdict) {
+                <p class="verdicts"><span class="sr-only">Esiti possibili: </span><span class="verdict verdict-ok"><app-review-mark kind="ok" />{{ method.verdicts.ok }}</span><span class="verdict verdict-no"><app-review-mark kind="no" />{{ method.verdicts.no }}</span></p>
+              }
+              <p class="owner"><span class="owner-mark" aria-hidden="true"></span><span class="sr-only">Chi se ne occupa: </span>{{ method.owners[s.owner] }}</p>
+            </li>
+          }
+        </ol>
+        <div class="outputs">
+          <p class="outputs-title" id="m-outputs">{{ method.outputsTitle }}</p>
+          <ol aria-labelledby="m-outputs">
+            @for (s of method.steps; track s.title; let i = $index) {
+              <li [style.--i]="i">{{ s.output }}</li>
             }
           </ol>
-          <figure class="spec">
-            <figcaption>{{ method.specCaption }}</figcaption>
-            <p class="spec-intro">{{ method.specIntro }}</p>
-            <ul class="spec-rules">
-              @for (l of quoted; track $index) {
-                <li><code>{{ l.text }}</code><span class="ref">Principio: {{ l.principle }}</span></li>
-              }
-            </ul>
-            <details class="spec-full">
-              <summary>{{ method.specFullLabel }}</summary>
-              <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}</span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
-              <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole che applicano i principi.</p>
-            </details>
-          </figure>
         </div>
+        <h3 class="principles-title" id="m-principles">{{ method.principlesTitle }}</h3>
+        <ul class="principles" aria-labelledby="m-principles">
+          @for (p of method.principles; track p.title) {
+            <li>
+              <h4>{{ p.title }}</h4>
+              <p>{{ p.text }}</p>
+            </li>
+          }
+        </ul>
       </div>
     </section>
   `,
 })
 export class Method {
   protected readonly method = method;
-  protected readonly hero = hero;
-  protected readonly nl = '\n';
-  // Le righe legate ai principi sono evidenziate e portano il titolo del principio che dimostrano.
-  // Una riga evidenziata è un blocco: il suo a capo è già nel layout, quindi niente `nl` dopo.
-  protected readonly lines = method.spec.split('\n').map((text) => ({
-    text,
-    principle: principles.items.find((p) => text.includes(p.rule))?.title,
-  }));
-  // Di base si vedono solo le righe citate, nell'ordine dei principi; l'estratto completo è in un blocco apribile
-  // e lì l'evidenziazione basta: il principio è già scritto accanto a ogni regola qui sopra.
-  protected readonly quoted = principles.items
-    .map((p) => this.lines.find((l) => l.principle === p.title))
-    .filter((l): l is (typeof this.lines)[number] => !!l);
 }

@@ -20,12 +20,14 @@ npm run build      # build di produzione in dist/sito/browser
 
 ## Modificare i contenuti
 
-Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (le tre righe della revisione dei token e le note), principi, metodo (con l'estratto letterale di `CLAUDE.md`, verificato da un test), servizi, progetti, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
+Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (titolo in due righe, testo e foto), metodo (passi e principi), servizi, progetti, percorso, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
 
 - **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`. Senza logo viene mostrato il nome; `showName: true` affianca il nome a un'icona.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
 - **Progetti:** campi `role`, `results` e `url` facoltativi, mostrati solo se compilati. I primi `featuredProjects` (4) sono mostrati per intero, i precedenti in una riga compatta con anni, nome e ambito. I dati da raccogliere stanno in `dati-da-compilare.json`, poi vanno riportati in `content.ts`.
-- **Regole accanto ai principi:** `rule` è una riga letterale di `CLAUDE.md` (un test lo verifica) ed è quella evidenziata nell'estratto del Metodo; `clientRule`, se presente, viene da una specifica reale di un cliente, anonimizzata e tradotta, e la sostituisce nella nota accanto al principio (sezione `regoleDaClienti` di `dati-da-compilare.json`).
+- **Percorso:** `career.items` (azienda, ruolo, anni, luogo e una riga facoltativi), dal più recente; dati da LinkedIn. Con l'elenco vuoto la sezione e la voce di menu non compaiono.
+- **Foto:** `public/antonio.webp` (320×320), indicata da `hero.photo`.
+- **Stack nel tempo:** `stackTimeline.items` (tecnologia, anno di inizio, anno di fine se non è più in uso, dove); il grafico arriva fino all'anno della build.
 - **Registro:** forma impersonale verso il visitatore (né "tu" né "Lei").
 - **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito viene dal logo (vedi `DESIGN.md`).
 - **SEO e anteprima social:** `<title>` e meta tag in `src/index.html` (`og:image` è ancora relativo: va reso assoluto quando il dominio è definitivo); dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).

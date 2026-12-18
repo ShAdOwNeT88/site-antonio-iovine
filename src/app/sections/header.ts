@@ -1,14 +1,15 @@
 import {
   ChangeDetectionStrategy, Component, DestroyRef, computed, ElementRef, Injector, afterNextRender, inject, signal, viewChild,
 } from '@angular/core';
-import { profile } from '../content';
+import { career, profile } from '../content';
 
 // Ogni voce porta a una sezione con lo stesso nome; also permette a una voce di restare attiva in più sezioni.
+// Percorso compare solo quando ci sono dati (come la sua sezione).
 const LINKS: { id: string; label: string; also?: string[] }[] = [
-  { id: 'principi', label: 'Principi' },
   { id: 'metodo', label: 'Metodo' },
   { id: 'servizi', label: 'Servizi' },
   { id: 'progetti', label: 'Progetti' },
+  ...(career.items.length ? [{ id: 'percorso', label: 'Percorso' }] : []),
   { id: 'competenze', label: 'Competenze' },
 ];
 
