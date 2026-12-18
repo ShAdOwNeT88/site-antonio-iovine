@@ -28,9 +28,10 @@ export const hero = {
 };
 
 // Il messaggio centrale del sito: perché non sono "schiavo" dell'AI.
-// `rule` è la regola mostrata accanto al principio come prova. Senza `source` è una riga letterale del CLAUDE.md
-// di questo sito (un test lo verifica); con `source` viene da una specifica reale di un cliente, anonimizzata.
-export type Principle = { title: string; text: string; rule: string; source?: string };
+// `rule` è una riga letterale del CLAUDE.md di questo sito (un test lo verifica): il Metodo la evidenzia nell'estratto.
+// `clientRule`, se c'è, viene da una specifica reale di un progetto cliente, anonimizzata e tradotta, e prende il
+// posto di `rule` nella nota accanto al principio; senza, la nota mostra `rule` con la fonte predefinita.
+export type Principle = { title: string; text: string; rule: string; clientRule?: { text: string; source: string } };
 export const ruleSourceDefault = 'Dal CLAUDE.md di questo sito';
 
 export const principles = {
@@ -41,16 +42,28 @@ export const principles = {
       title: 'Le specifiche come contratto',
       text: 'Architettura, vincoli e definizione di "fatto" sono scritti in file .md prima di generare codice. L\'output dell\'AI si misura contro questo contratto, non contro l\'impressione che funzioni.',
       rule: '`npm test` e `npm run build` verdi, senza warning di budget',
+      clientRule: {
+        text: 'Ogni chiamata di I/O sta in una classe `services/` dietro un\'interfaccia astratta, con un\'implementazione `Mock*` e una `Http*`.',
+        source: 'Da una specifica di un\'app mobile, anonimizzata',
+      },
     },
     {
       title: 'L\'esperienza come filtro',
       text: 'Dieci anni di sistemi in produzione permettono di riconoscere soluzioni fragili, astrazioni inutili e problemi di sicurezza anche quando il codice compila e i test passano.',
       rule: 'Nessuna nuova dipendenza npm senza motivazione esplicita.',
+      clientRule: {
+        text: 'Kotlin resta ≥ 1.9.0 finché la CI usa Maven 3.10+: con un `kotlin-maven-plugin` più vecchio la build è verde, ma ogni `@Entity` compila `final` e l\'app si ferma all\'avvio.',
+        source: 'Da una specifica di un backend Kotlin, anonimizzata',
+      },
     },
     {
       title: 'La responsabilità resta umana',
       text: 'L\'AI propone, io valuto: adotto, correggo o scarto. Ogni riga che arriva in produzione è stata validata da me e ne rispondo personalmente.',
       rule: 'Pagina verificata nel browser su desktop e mobile',
+      clientRule: {
+        text: 'Il rilascio in produzione richiede un tag `v<versione>` creato a mano: nessun workflow lo crea.',
+        source: 'Da una specifica di un backend Kotlin, anonimizzata',
+      },
     },
   ] as Principle[],
 };
@@ -67,7 +80,7 @@ export const method = {
   ] as { title: string; owner: string; text: string; verdict?: boolean }[],
   // Estratto reale del CLAUDE.md di questo sito: tenerlo allineato al file.
   specCaption: 'Estratto dal CLAUDE.md di questo sito',
-  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione. Qui sotto, le tre regole citate accanto ai principi.',
+  specIntro: 'Le regole che il codice di questo sito deve rispettare, scritte prima del codice e lette dagli agenti AI a ogni modifica. In un progetto Kotlin o Android lo stesso file descrive architettura, convenzioni e criteri di accettazione. Qui sotto, le tre regole di questo sito che applicano i principi.',
   specFullLabel: 'Estratto completo',
   spec: `## Regole
 - Ogni componente: \`ChangeDetectionStrategy.OnPush\`, campi esposti al template \`protected readonly\`.
@@ -114,31 +127,35 @@ export const projects: Project[] = [
     years: 'dal 2025 · in corso',
     area: 'Analisi del rischio digitale',
     text: 'Screening del rischio digitale per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.',
-    stack: [],
+    role: 'Backend lead, architettura e sviluppo dei servizi Kotlin',
+    stack: ['Kotlin', 'Spring', 'Spring Boot', 'MySQL'],
     topics: ['Piattaforma', 'Dati sensibili', 'Revisione umana'],
+  },
+  {
+    title: 'Uniwhere',
+    years: 'dal 2022 · in corso',
+    area: 'Università e istruzione',
+    text: 'App e backend per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.',
+    role: 'Mobile e Backend Engineer',
+    stack: ['Android', 'Kotlin', 'Compose', 'Coroutines', 'Dagger', 'MVVM', 'Java', 'Dropwizard', 'Hibernate', 'MySQL'],
+    topics: ['Recensioni', 'Percorso universitario'],
   },
   {
     title: 'Agreengento',
     years: '2026',
     area: 'Turismo e ambiente',
     text: 'App iOS e Android per il Comune di Agrigento, per valorizzare l\'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.',
+    role: 'Mobile Engineer',
     stack: ['Flutter', 'Dart', 'MVVM', 'REST API'],
     topics: ['iOS e Android', 'Backend headless'],
-  },
-  {
-    title: 'Uniwhere',
-    years: '2022 – 2023',
-    area: 'Università e istruzione',
-    text: 'App per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.',
-    stack: ['Android', 'RxJava'],
-    topics: ['Recensioni', 'Percorso universitario'],
   },
   {
     title: 'Stadeo',
     years: '2021',
     area: 'Social · Calcio',
     text: 'Community calcistica in tempo reale con chat audio e testuale, show interattivi, risultati e statistiche live.',
-    stack: ['Android'],
+    role: 'Mobile Engineer',
+    stack: ['Android', 'Kotlin', 'MVVM', 'REST API'],
     topics: ['Tempo reale', 'Audio'],
   },
   {
@@ -146,6 +163,7 @@ export const projects: Project[] = [
     years: '2020 – 2021',
     area: 'Sicurezza · NLP',
     text: 'Analisi del contenuto delle email per individuare informazioni sensibili tramite natural language processing e indicizzazione documentale.',
+    role: 'Ricerca e sviluppo per la tesi all\'Università del Sannio',
     stack: [],
     topics: ['NLP', 'Sicurezza', 'Protezione dei dati'],
   },
@@ -154,7 +172,8 @@ export const projects: Project[] = [
     years: '2020 – 2021',
     area: 'Marketplace',
     text: 'Marketplace per prenotare spazi di lavoro alternativi vicino a casa, a ore, giorni o settimane, con integrazione calendario.',
-    stack: ['Android', 'RxJava'],
+    role: 'Mobile Engineer',
+    stack: ['Android', 'Kotlin', 'RxJava', 'MVVM', 'REST API'],
     topics: ['Prenotazioni'],
   },
   {
@@ -162,7 +181,8 @@ export const projects: Project[] = [
     years: '2019 – 2021',
     area: 'Piattaforma',
     text: 'Piattaforma che rende accessibili informazioni su visti e servizi locali a chi si trasferisce in una nuova città, prima e dopo il trasferimento.',
-    stack: ['Android'],
+    role: 'Mobile Engineer',
+    stack: ['Android', 'Kotlin', 'RxJava', 'MVVM', 'REST API'],
     topics: ['Community'],
   },
 ];

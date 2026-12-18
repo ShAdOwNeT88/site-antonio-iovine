@@ -51,8 +51,8 @@ describe('Method excerpt', () => {
     const claudeMd = readFileSync('CLAUDE.md', 'utf8').replace(/\r\n/g, '\n');
     const lines = content.method.spec.split('\n').filter((l) => l.trim());
     for (const line of lines) expect(claudeMd, line).toContain(line);
-    // Le regole senza `source` sono di questo sito; quelle con `source` vengono da specifiche di clienti.
-    for (const p of content.principles.items.filter((i) => !i.source)) expect(claudeMd, p.rule).toContain(p.rule);
+    // `rule` è sempre di questo sito; le regole dei clienti stanno in `clientRule`.
+    for (const p of content.principles.items) expect(claudeMd, p.rule).toContain(p.rule);
   });
 });
 
