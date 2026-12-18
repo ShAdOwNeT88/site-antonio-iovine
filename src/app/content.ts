@@ -223,8 +223,6 @@ export type Project = {
 };
 
 // Ordinati per anno di fine, dal più recente (in corso per primi).
-// I primi `featuredProjects` sono mostrati per intero, gli altri in una riga compatta.
-export const featuredProjects = 4;
 export const projects: Project[] = [
   {
     title: 'Safehire.ai',
@@ -269,33 +267,6 @@ export const projects: Project[] = [
     role: 'Mobile Engineer',
     stack: ['Android', 'Kotlin', 'MVVM', 'REST API'],
     topics: ['Tempo reale', 'Audio'],
-  },
-  {
-    title: 'Sensitive File Detector',
-    years: '2020 – 2021',
-    area: 'Sicurezza · NLP',
-    text: 'Analisi del contenuto delle email per individuare informazioni sensibili tramite natural language processing e indicizzazione documentale.',
-    role: 'Ricerca e sviluppo per la tesi all\'Università del Sannio',
-    stack: [],
-    topics: ['NLP', 'Sicurezza', 'Protezione dei dati'],
-  },
-  {
-    title: 'Urbnx',
-    years: '2020 – 2021',
-    area: 'Marketplace',
-    text: 'Marketplace per prenotare spazi di lavoro alternativi vicino a casa, a ore, giorni o settimane, con integrazione calendario.',
-    role: 'Mobile Engineer',
-    stack: ['Android', 'Kotlin', 'RxJava', 'MVVM', 'REST API'],
-    topics: ['Prenotazioni'],
-  },
-  {
-    title: 'Migreat',
-    years: '2019 – 2021',
-    area: 'Piattaforma',
-    text: 'Piattaforma che rende accessibili informazioni su visti e servizi locali a chi si trasferisce in una nuova città, prima e dopo il trasferimento.',
-    role: 'Mobile Engineer',
-    stack: ['Android', 'Kotlin', 'RxJava', 'MVVM', 'REST API'],
-    topics: ['Community'],
   },
 ];
 

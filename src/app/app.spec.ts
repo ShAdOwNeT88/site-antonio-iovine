@@ -78,6 +78,48 @@ describe('Career and stack timeline', () => {
   });
 });
 
+describe('Projects', () => {
+  const projects = content.projects;
+
+  async function render() {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    return { fixture, section: (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#progetti')! };
+  }
+
+  it('switches project from the tabs, with one tab selected and its panel shown', async () => {
+    const { fixture, section } = await render();
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    expect(tabs.map((t) => t.querySelector('.sw-tab-name')!.textContent!.trim())).toEqual(projects.map((p) => p.title));
+    expect(section.querySelectorAll('[role="tabpanel"]').length).toBe(projects.length);
+    expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(projects.map((_, i) => String(i === 0)));
+
+    tabs[1].click();
+    await fixture.whenStable();
+    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+    tabs[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await fixture.whenStable();
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+    const panel = section.querySelector(`#${tabs[2].getAttribute('aria-controls')}`)!;
+    expect(panel.classList).toContain('on');
+    expect(panel.textContent).toContain(projects[2].text);
+  });
+
+  it('puts every technology of the stack in orbit around the app icon', async () => {
+    const { section } = await render();
+    for (const [i, p] of projects.entries()) {
+      const chips = section.querySelectorAll(`.pj-art:nth-child(${i + 1}) .orbit-chip`);
+      expect(chips.length, p.title).toBe(p.stack.filter((t) => content.techIcon(t)).length);
+    }
+  });
+
+  it('shows the topics in the details and no older projects', async () => {
+    const { section } = await render();
+    for (const p of projects) for (const t of p.topics) expect(section.textContent).toContain(t);
+    expect(section.querySelector('.older')).toBeNull();
+  });
+});
+
 describe('Clients band', () => {
   it('lists real clients', async () => {
     const fixture = TestBed.createComponent(App);

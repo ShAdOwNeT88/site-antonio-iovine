@@ -266,7 +266,7 @@ app-header.scrolled { border-bottom-color: var(--rule); }
 .clients li:hover img { filter: none; opacity: 1; }
 
 /* Sezioni. Ogni sezione ha una composizione sua: fascia blu notte (Metodo), titolo fermo a lato (Servizi),
-   riquadri (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). */
+   progetti in fisarmonica, switcher o bento (Progetti, in prova), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). */
 .section { padding: 7rem 0 6rem; }
 .section-tint { background: var(--tint); }
 .section h2 { margin: 0; font-size: clamp(2.25rem, 4.4vw, 3.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
@@ -443,24 +443,51 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .cta-band .btn-primary:hover { background: transparent; border-color: var(--on-accent); color: var(--on-accent); }
 .cta-band a:focus-visible { outline-color: var(--on-accent); }
 
-/* Progetti: copertina nel colore del progetto con la sua icona a cavallo del bordo; il più recente con la copertina a lato. */
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.project { display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; }
-.project-cover { position: relative; flex: none; height: 8.5rem; background: var(--brand, var(--ink)); }
-.project-icon { position: absolute; left: 1.5rem; bottom: -36px; display: block; width: 72px; height: 72px; border-radius: 22%; border: 3px solid var(--paper); object-fit: cover; background: var(--paper); }
-.project-body { display: flex; flex-direction: column; flex: 1; gap: 1.5rem; padding: 3.25rem 1.75rem 1.75rem; }
-.project h3 { margin: 0 0 .3rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
-.project-meta { margin: 0 0 1rem; font-size: .9375rem; color: var(--ink-2); }
-.project-meta .years { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.project-text { margin: 0; color: var(--ink-2); }
-.project .facts { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.project-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); border: 2px solid var(--ink); }
-.project-lead .project-cover { height: auto; display: grid; place-items: center; }
-.project-lead .project-icon { position: static; width: 144px; height: 144px; border: 0; background: transparent; }
-.project-lead .project-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem 3.5rem; padding: 2.5rem; }
-.project-lead h3 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); letter-spacing: -.035em; line-height: 1.05; }
-.project-lead .project-text { font-size: 1.125rem; }
-.project-lead .facts { margin-top: 0; align-self: end; border-top: 2px solid var(--ink); }
+/* Progetti: lo stesso linguaggio dei Servizi (scheda carta con raggio 12px su fondo grigio). Il progetto scelto in
+   grande, illustrazione a sinistra e dettagli a destra; sotto, a tutta larghezza, le schede per passare agli altri.
+   L'illustrazione ha le tinte tenui del colore del progetto (--brand, preso dal fondo della sua icona): è l'unico punto
+   in cui entrano i colori dei clienti, sempre dentro la scheda. */
+.pj {
+  --pj: var(--brand, var(--ink));
+  --pj-bg: color-mix(in srgb, var(--pj) 9%, var(--paper));
+  --pj-halo: color-mix(in srgb, var(--pj) 18%, var(--paper));
+  --pj-line: color-mix(in srgb, var(--pj) 30%, var(--paper));
+  --pj-text: color-mix(in srgb, var(--pj) 78%, var(--ink));
+}
+.pj-icon { display: block; flex: none; width: 52px; height: 52px; border-radius: 22%; object-fit: cover; }
+.pj-initial { display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; color: var(--paper); background: var(--pj); }
+
+.sw { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto; grid-template-areas: "art panel" "tabs tabs"; overflow: hidden; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.sw-art { grid-area: art; display: grid; }
+.sw-art > .pj-art { grid-area: 1 / 1; }
+.sw-art > .pj-art:not(.on), .sw-panel:not(.on) { visibility: hidden; opacity: 0; }
+.sw-art > .pj-art.on { transition: opacity .5s var(--ease); }
+.sw-panels { grid-area: panel; display: grid; padding: 2.75rem 2.75rem 2.75rem 3rem; }
+.sw-panel { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1.5rem; }
+.sw-panel.on { transition: opacity .45s var(--ease) .1s; }
+.sw-panel:focus-visible { outline-offset: 8px; }
+.sw-title { margin: 0; font-size: clamp(2.25rem, 3.4vw, 2.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.sw-title + .pj-intro { margin-top: -.85rem; }
+.sw-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .75rem; padding: 1.25rem; border-top: 1px solid var(--rule); }
+.sw-tab {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon name" "icon years"; align-items: center; column-gap: .85rem; row-gap: .1rem; padding: .8rem;
+  font: inherit; color: var(--ink); text-align: left; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; cursor: pointer;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.sw-tab .pj-icon { grid-area: icon; width: 44px; height: 44px; outline: 0 solid var(--pj-halo); transition: outline-width .3s var(--ease); }
+.sw-tab-name { grid-area: name; align-self: end; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.sw-tab-years { grid-area: years; align-self: start; font-size: .8125rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sw-tab:hover { border-color: var(--pj-line); }
+.sw-tab[aria-selected='true'] { background: var(--pj-bg); border-color: var(--pj-line); cursor: default; }
+.sw-tab[aria-selected='true'] .pj-icon { outline-width: 5px; }
+/* Sotto i 1080px le schede vanno su due colonne. */
+@media (max-width: 1079px) { .sw-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* I dettagli: anni e ambito, descrizione, poi ruolo, stack e temi in fondo, sotto un filetto. */
+.pj-meta { margin: 0 0 .9rem; font-size: .9375rem; color: var(--ink-2); }
+.pj-meta .years { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pj-text { max-width: 60ch; margin: 0; color: var(--ink-2); }
+.sw-panel > .facts { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; font-size: .9375rem; }
 .facts div { display: contents; }
 .facts dt { font-weight: 700; }
@@ -469,13 +496,25 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .results { margin-top: .75rem; }
 .results li { padding-left: 1.1rem; position: relative; }
 .results li::before { content: ""; position: absolute; left: 0; top: .7em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--ink-2); }
-.projects-subhead { margin: 4rem 0 1rem; font-size: 1rem; color: var(--ink-2); }
-.older { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
-.older li { padding-top: 1rem; border-top: 1px solid var(--ink); }
-.older p { margin: 0; }
-.older .years { font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.older .older-name { margin-top: .25rem; font-size: 1.1875rem; font-weight: 800; letter-spacing: -.015em; }
-.older-area { font-size: .9375rem; color: var(--ink-2); }
+
+/* L'illustrazione: l'icona dell'app (carta, raggio delle icone degli store, alone tinto) al centro di due anelli, con le
+   tecnologie dello stack in gettoni tondi che restano dritti mentre gli anelli girano; l'anello di .pj-app::after è
+   l'onda che parte dall'icona. Le misure seguono il riquadro (unità cqmin), così la stessa scena sta nella colonna su
+   desktop e nella fascia sopra i dettagli su telefono. Fuori dal movimento (ridotto, stampa, prima dell'arrivo nello
+   schermo) la scena è ferma. */
+.pj-art { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 14rem; overflow: hidden; background: var(--pj-bg); container-type: size; }
+.pj-art > * { grid-area: 1 / 1; }
+.pj-app { --app: clamp(72px, 26cqmin, 120px); position: relative; display: block; width: var(--app); height: var(--app); border-radius: 22%; background: var(--paper); outline: 12px solid var(--pj-halo); }
+.pj-app .pj-icon { width: 100%; height: 100%; font-size: 3rem; }
+.pj-app::after { content: ""; position: absolute; inset: -12px; z-index: -1; border: 1.5px solid var(--pj-line); border-radius: 26%; opacity: 0; pointer-events: none; }
+
+/* Due anelli, il secondo tratteggiato: metà delle tecnologie sull'uno e metà sull'altro. */
+.orbit { --r: 27cqmin; --a0: -90deg; --chip: clamp(32px, 10.5cqmin, 46px); position: relative; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border: 1px solid var(--pj-line); border-radius: 50%; }
+.orbit-outer { --r: 42cqmin; --a0: -45deg; border-style: dashed; }
+.orbit-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(calc(var(--k) * 360deg / var(--count) + var(--a0))) translateX(var(--r)) rotate(calc(var(--k) * -360deg / var(--count) - var(--a0))); }
+.orbit-chip { position: absolute; left: calc(var(--chip) / -2); top: calc(var(--chip) / -2); display: grid; place-items: center; width: var(--chip); height: var(--chip); color: var(--pj-text); background: var(--paper); border: 1px solid var(--pj-line); border-radius: 50%; }
+.orbit-chip .tool-icon { width: 46%; height: 46%; }
+
 
 /* Percorso: linea del tempo, nodo pieno se il lavoro è in corso, vuoto se è concluso. */
 .career { position: relative; max-width: 54rem; }
@@ -560,7 +599,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .hero .clients { animation-delay: 1s; }
 
   .motion .review:not(.in) :is(.event, .diff-file, .diff-comment),
-  .motion .bento:not(.in) .bento-card, .motion .project:not(.in), .motion .career-item:not(.in) { opacity: 0; }
+  .motion .bento:not(.in) .bento-card, .motion .section-projects:not(.in) .sw, .motion .career-item:not(.in) { opacity: 0; }
   .review.in :is(.event, .diff-file, .diff-comment) { animation: rise .5s var(--ease) backwards calc(.1s + var(--i) * .32s); }
   .review.in :is(.diff-comment .verdict, .review-status) { animation: pop .4s var(--ease) backwards calc(.4s + var(--i) * .32s); }
   .review.in .diff-rejected code { animation: strike .4s var(--ease) backwards calc(.2s + var(--strike) * .32s); }
@@ -587,7 +626,18 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .bento.in .art-ref:nth-child(2) { animation: chat-ref-2 9s var(--ease) infinite; }
   .bento.in .art-flow { opacity: 1; animation: flow 2.4s linear infinite calc(var(--j) * .4s); }
   .bento.in .art-hub { animation: hub 2.4s ease-in-out infinite; }
-  .project.in { animation: rise .6s var(--ease) backwards calc(var(--i) * .08s); }
+  /* Progetti: la scheda sale quando la sezione entra nello schermo. L'illustrazione del progetto scelto si muove solo
+     mentre la sezione è nello schermo; le altre, nascoste, restano ferme. */
+  .section-projects.in .sw { animation: rise .6s var(--ease) backwards; }
+  .section-projects.in .on .pj-app { animation: pj-pop .7s var(--ease) backwards .2s; }
+  /* Gli anelli girano piano in versi opposti, i gettoni restano dritti; ogni 3.2s un'onda parte dall'icona. */
+  .section-projects.in .on {
+    .orbit { animation: fade .6s var(--ease) backwards .1s, spin 48s linear infinite; }
+    .orbit-chip { animation: chip-in .5s var(--ease) backwards calc(.35s + var(--j) * .07s), spin 48s linear infinite reverse; }
+    .orbit-outer { animation: fade .6s var(--ease) backwards .2s, spin 72s linear infinite reverse; }
+    .orbit-outer .orbit-chip { animation: chip-in .5s var(--ease) backwards calc(.35s + var(--j) * .07s), spin 72s linear infinite; }
+    .pj-app::after { animation: ping 3.2s var(--ease) infinite 1s; }
+  }
   .motion .career:not(.in)::before { transform: scaleY(0); }
   .career.in::before { animation: draw-y 1.4s var(--ease) backwards .1s; }
   .career-item.in { animation: rise .55s var(--ease) backwards; }
@@ -601,6 +651,10 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes draw-y { from { transform: scaleY(0); } }
+@keyframes pj-pop { from { opacity: 0; transform: scale(.82); } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes chip-in { from { opacity: 0; scale: .4; } }
+@keyframes ping { 0% { opacity: .9; scale: 1; } 60%, 100% { opacity: 0; scale: 1.9; } }
 @keyframes track { to { transform: translateX(-50%); } }
 /* Ogni parte passa a kt in un momento suo (10%, 27%, 44%, 61% del ciclo); alla fine tutte tornano java insieme. */
 @for $i from 1 through 4 {
@@ -653,14 +707,12 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .art-doc { display: none; }
   .cta-band-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "text" "action"; justify-items: start; }
   .cta-band .btn { margin-top: 1rem; }
-  /* Un progetto per riga, copertina in alto, descrizione e dati affiancati. */
-  .projects { grid-template-columns: minmax(0, 1fr); }
-  .project-lead { display: flex; }
-  .project-lead .project-cover { height: 10rem; }
-  .project-lead .project-icon { width: 112px; height: 112px; }
-  .project-body, .project-lead .project-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; padding: 3.25rem 2rem 2rem; }
-  .project-lead .project-body { padding-top: 2rem; }
-  .project .facts { margin-top: 0; align-self: start; }
+  /* Progetti. Switcher: illustrazione in alto, poi le schede in due colonne e il pannello. Bento: due colonne, le
+     schede larghe su tutta la riga. */
+  .sw { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "art" "tabs" "panel"; }
+  .sw-art .pj-art { min-height: 18rem; }
+  .sw-tabs { padding: 1.25rem 1.25rem 0; border-top: 0; }
+  .sw-panels { padding: 1.75rem 1.5rem; }
   .contact-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "text" "actions"; gap: 1.5rem; }
   .contact .actions { margin-top: .75rem; }
   .areas { grid-template-columns: minmax(0, 1fr); }
@@ -701,9 +753,13 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .bento-body { padding: .5rem 1.25rem 1.5rem; }
   .art-migrate { padding: 0 1.25rem; }
   .art-node { padding: .25rem .5rem; font-size: .6875rem; }
-  .older { grid-template-columns: minmax(0, 1fr); }
-  .project-body, .project-lead .project-body { grid-template-columns: minmax(0, 1fr); padding: 3.25rem 1.5rem 1.5rem; }
-  .project-lead .project-body { padding-top: 1.75rem; }
+  /* Su telefono le schede mostrano solo l'icona, come miniature: il nome resta per i lettori di schermo e compare
+     grande nel pannello qui sotto. */
+  .sw-tabs { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .5rem; }
+  .sw-tab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "icon"; justify-items: center; padding: .6rem; }
+  .sw-tab .pj-icon { width: 48px; height: 48px; }
+  .sw-tab :is(.sw-tab-name, .sw-tab-years) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sw-panels { padding: 1.5rem 1.25rem; }
   .career-item { padding-left: 2.25rem; padding-bottom: 2.5rem; }
   .career-head { flex-direction: column; gap: .15rem; }
   .career-head h3 { order: 1; }
@@ -752,4 +808,10 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .demo-label { display: none; }
   .demo-name { min-width: 0; }
 }
-@media print { .demo-bar { display: none; } }
+@media print {
+  .demo-bar { display: none; }
+  /* In stampa i progetti sono tutti aperti, uno sotto l'altro. */
+  .sw-art, .sw-tabs { display: none; }
+  .sw-panels { display: block; }
+  .sw-panel:not(.on) { visibility: visible; opacity: 1; margin-top: 2rem; }
+}
