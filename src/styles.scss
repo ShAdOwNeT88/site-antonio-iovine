@@ -163,6 +163,13 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .step-ai { background: transparent; border: 1.5px dashed var(--ink-2); }
 .step-ai .owner { color: var(--ink-2); }
 .step-ai .owner-mark { background: transparent; border: 1.5px solid var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .step { transition: background-color .18s ease, border-color .18s ease; }
+  .step:hover {
+    background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    border-color: var(--accent);
+  }
+}
 .outputs { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; }
 .outputs-title { margin: 0; font-size: .8125rem; font-weight: 700; color: var(--ink-2); }
 .outputs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem; margin: 0; padding: 0; list-style: none; }
