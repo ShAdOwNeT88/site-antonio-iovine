@@ -8,6 +8,7 @@ related_targets: []
 # Surface brief: sito one-page (src/app/app.ts)
 
 - **Scope:** redesign completo della one-page; mondo visivo sostitutivo (il vecchio kit gradiente AI-SaaS è anti-riferimento).
+- **Emendamento dopo la quarta critique (2026-12-18, scelte dell'utente):** due voci di menu separate, Principi e Metodo; su telefono la fascia clienti sale subito dopo le note; l'estratto del metodo mostra di base solo le tre regole citate, il resto in "Estratto completo"; la riga scartata è disegnata dal CSS e resta fuori dal testo dell'h1.
 - **Emendamento palette (2026-12-18, scelta dell'utente):** la palette viene dal logo `public/logo.svg`. Inchiostro e neutri nella tinta dell'indaco del logo, viola del logo (#6035ff) solo per le azioni, gradiente e ciano solo dentro il logo. Verde e rosso restano i soli colori di giudizio.
 - **Mode:** Persuade.
 - **Audience/job:** committenti diretti e tech lead di software house, arrivati da LinkedIn, valutano in secondi se fidarsi; poi contattano.
