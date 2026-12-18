@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T12:23:13.184Z",
+  "title": "Design System: Antonio Iovine",
+  "extensions": {
+    "colorMeta": {
+      "indaco-kotlin": {
+        "role": "primary",
+        "displayName": "Indaco Kotlin",
+        "canonical": "#6a4cff",
+        "oklch": "oklch(56.2% 0.250 282)",
+        "tonalRamp": [
+          "#0a002e",
+          "#23016c",
+          "#3c1da3",
+          "#583adb",
+          "#7565fe",
+          "#9897fe",
+          "#c0c3ff",
+          "#ecedfe"
+        ]
+      },
+      "ciano-runtime": {
+        "role": "secondary",
+        "displayName": "Ciano Runtime",
+        "canonical": "#18b6ff",
+        "oklch": "oklch(73.6% 0.157 237)",
+        "tonalRamp": [
+          "#000d17",
+          "#02283d",
+          "#024768",
+          "#026996",
+          "#018cc7",
+          "#16b1f9",
+          "#8dd3ff",
+          "#dff2fe"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Inchiostro",
+        "canonical": "#1b1e3c",
+        "oklch": "oklch(24.9% 0.057 277)",
+        "tonalRamp": [
+          "#07081f",
+          "#1f2240",
+          "#3b405b",
+          "#5b5f78",
+          "#7d8196",
+          "#a1a4b5",
+          "#c6c8d4",
+          "#eceef8"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Grigio Nota",
+        "canonical": "#5d6385",
+        "oklch": "oklch(50.8% 0.055 276)",
+        "tonalRamp": [
+          "#080a18",
+          "#202338",
+          "#3b405b",
+          "#595f80",
+          "#7a80a0",
+          "#9ea3bf",
+          "#c3c8df",
+          "#eaeeff"
+        ]
+      },
+      "bg-alt": {
+        "role": "neutral",
+        "displayName": "Grigio Carta",
+        "canonical": "#f5f6fc",
+        "oklch": "oklch(97.4% 0.008 278)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828285",
+          "#a4a5a9",
+          "#c8c9ce",
+          "#edeef4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filo",
+        "canonical": "#e6e8f2",
+        "oklch": "oklch(93.2% 0.014 277)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#414244",
+          "#606165",
+          "#818287",
+          "#a3a5ac",
+          "#c7c9d1",
+          "#eceef8"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Notte",
+        "canonical": "#14162e",
+        "oklch": "oklch(21.2% 0.047 277)",
+        "tonalRamp": [
+          "#08081d",
+          "#20233a",
+          "#3d4056",
+          "#5d6073",
+          "#7e8191",
+          "#a2a4b1",
+          "#c7c9d1",
+          "#eceef7"
+        ]
+      },
+      "night-raised": {
+        "role": "neutral",
+        "displayName": "Notte Rialzata",
+        "canonical": "#1d2042",
+        "oklch": "oklch(26.0% 0.063 277)",
+        "tonalRamp": [
+          "#070721",
+          "#1e2143",
+          "#3b3f5f",
+          "#5a5f7b",
+          "#7c8199",
+          "#a0a4b7",
+          "#c6c8d6",
+          "#ebeef9"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Testo Codice",
+        "canonical": "#d7dbff",
+        "oklch": "oklch(90.0% 0.049 280)",
+        "tonalRamp": [
+          "#0a0b10",
+          "#24242b",
+          "#40414c",
+          "#5e6070",
+          "#7e8196",
+          "#a0a3be",
+          "#c3c6e7",
+          "#ebedfe"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Nebbia",
+        "canonical": "#b3b8dc",
+        "oklch": "oklch(79.1% 0.051 278)",
+        "tonalRamp": [
+          "#0a0b11",
+          "#23242e",
+          "#3f4150",
+          "#5d6074",
+          "#7d809b",
+          "#9ea3c3",
+          "#c2c7e9",
+          "#ebedff"
+        ]
+      },
+      "logo-gray": {
+        "role": "neutral",
+        "displayName": "Grigio Logo",
+        "canonical": "#8a8fb0",
+        "oklch": "oklch(65.8% 0.049 278)",
+        "tonalRamp": [
+          "#090a13",
+          "#222432",
+          "#3e4054",
+          "#5c5f78",
+          "#7b809e",
+          "#9ea3c2",
+          "#c3c7e3",
+          "#ebedfe"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Carta",
+        "canonical": "#ffffff"
+      },
+      "indaco-wash": {
+        "role": "primary",
+        "displayName": "Velo Indaco",
+        "canonical": "rgba(106, 76, 255, 0.1)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo l'h1 dell'hero; la seconda frase in gradiente."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titoli di sezione h2 e titolo della banda contatti."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titoli h3 di card, passi e principi."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragrafo introduttivo dell'hero, max 36rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragrafi in Grigio Nota."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrow maiuscole e intestazione della fascia clienti."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Numerali 01-03 dei principi in gradiente; statistiche a 1.5rem."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Contenuto della finestra CLAUDE.md."
+      }
+    },
+    "gradients": [
+      {
+        "name": "grad",
+        "value": "linear-gradient(135deg, #6a4cff, #18b6ff)",
+        "purpose": "Unico gradiente del sistema (--grad): pulsanti principali, numeri, testo evidenziato, statistiche, bordo card servizi, banda contatti."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "ambient",
+        "value": "0 10px 30px rgba(40, 40, 110, .08)",
+        "purpose": "Card, statistiche, menu mobile (--shadow)."
+      },
+      {
+        "name": "ambient-hover",
+        "value": "0 14px 34px rgba(40, 40, 110, .12)",
+        "purpose": "Card al passaggio del mouse."
+      },
+      {
+        "name": "glow-primary",
+        "value": "0 8px 20px rgba(106, 76, 255, .3)",
+        "purpose": "Pulsante principale."
+      },
+      {
+        "name": "glow-primary-hover",
+        "value": "0 12px 26px rgba(106, 76, 255, .4)",
+        "purpose": "Pulsante principale in hover."
+      },
+      {
+        "name": "deep",
+        "value": "0 30px 60px rgba(27, 30, 60, .3)",
+        "purpose": "Solo la finestra di codice."
+      },
+      {
+        "name": "hairline",
+        "value": "0 1px 0 #e6e8f2",
+        "purpose": "Header dopo lo scroll."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "transform .2s, box-shadow .2s",
+        "purpose": "Sollevamento di 2px dei pulsanti in hover."
+      },
+      {
+        "name": "surface",
+        "value": "box-shadow .25s; background .25s",
+        "purpose": "Ombra delle card e cambio di sfondo dell'header."
+      },
+      {
+        "name": "logo",
+        "value": "filter .2s, opacity .2s",
+        "purpose": "Loghi clienti da grigio a colore."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Navigazione ad ancora; disattivata con prefers-reduced-motion insieme a tutte le transizioni."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "560px"
+      }
+    ],
+    "layout": {
+      "container": "min(1140px, 100% - 2.5rem)",
+      "headerHeight": "72px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Azione principale (contatto WhatsApp) nell'hero.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Contattami su WhatsApp</a>",
+      "css": ".ds-btn { display: inline-block; font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s; color: #fff; background: linear-gradient(135deg, #6a4cff, #18b6ff); box-shadow: 0 8px 20px rgba(106, 76, 255, .3); } .ds-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(106, 76, 255, .4); } .ds-btn:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; } .ds-btn:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Contattami nell'header.",
+      "html": "<a class=\"ds-btn-sm\" href=\"#\">Contattami</a>",
+      "css": ".ds-btn-sm { display: inline-block; font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s; padding: .55rem 1.2rem; font-size: .9rem; color: #fff; background: linear-gradient(135deg, #6a4cff, #18b6ff); box-shadow: 0 8px 20px rgba(106, 76, 255, .3); } .ds-btn-sm:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(106, 76, 255, .4); } .ds-btn-sm:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; } .ds-btn-sm:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Azione secondaria nell'hero.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Il mio approccio</a>",
+      "css": ".ds-btn-ghost { display: inline-block; font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s; color: #1b1e3c; background: transparent; box-shadow: inset 0 0 0 2px #e6e8f2; } .ds-btn-ghost:hover { transform: translateY(-2px); } .ds-btn-ghost:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; } .ds-btn-ghost:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Light Buttons on Gradient",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Coppia di azioni sulla banda contatti in gradiente.",
+      "html": "<div class=\"ds-cta\"><a class=\"ds-btn-light\" href=\"#\">Contattami su WhatsApp</a><a class=\"ds-btn-ghost-light\" href=\"#\">Profilo LinkedIn</a></div>",
+      "css": ".ds-cta { display: flex; gap: 1rem; flex-wrap: wrap; padding: 2rem; background: linear-gradient(135deg, #6a4cff, #18b6ff); border-radius: 18px; } .ds-btn-light, .ds-btn-ghost-light { display: inline-block; font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s; } .ds-btn-light { color: #6a4cff; background: #fff; box-shadow: 0 8px 20px rgba(106, 76, 255, .3); } .ds-btn-ghost-light { color: #fff; background: transparent; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); } .ds-btn-light:hover, .ds-btn-ghost-light:hover { transform: translateY(-2px); } .ds-btn-light:focus-visible, .ds-btn-ghost-light:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; } .ds-btn-light:active, .ds-btn-ghost-light:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Card servizio con bordo superiore a gradiente, tag e link.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-tag\">Aziende e startup</span><h3>App Android native in Kotlin</h3><p>Progettazione e sviluppo di app Android native in Kotlin con architettura MVVM e test automatici.</p><a class=\"ds-link\" href=\"#\">Richiedi informazioni →</a></article>",
+      "css": ".ds-card { font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; display: flex; flex-direction: column; max-width: 340px; background: #fff; border: 1px solid #e6e8f2; border-top: 4px solid transparent; border-image: linear-gradient(135deg, #6a4cff, #18b6ff) 1; border-image-slice: 1 0 0 0; border-radius: 18px; padding: 2rem; box-shadow: 0 10px 30px rgba(40, 40, 110, .08); color: #1b1e3c; line-height: 1.6; transition: box-shadow .25s; } .ds-card:hover { box-shadow: 0 14px 34px rgba(40, 40, 110, .12); } .ds-card h3 { font-size: 1.2rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; } .ds-card p { color: #5d6385; margin: 0 0 1em; } .ds-tag { align-self: flex-start; font-size: .75rem; font-weight: 700; color: #6a4cff; background: rgba(106, 76, 255, .1); padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1rem; } .ds-link { color: #6a4cff; font-weight: 600; text-decoration: none; margin-top: auto; } .ds-link:hover { text-decoration: underline; } .ds-link:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; border-radius: 6px; } .ds-link:active { opacity: .8; }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Tecnologie dei progetti (piccole) e dello stack (grandi).",
+      "html": "<ul class=\"ds-chips\"><li>Android</li><li>RxJava</li><li>Booking</li></ul><ul class=\"ds-chips ds-chips-lg\"><li>Kotlin</li><li>Spring Boot</li><li>PostgreSQL</li></ul>",
+      "css": ".ds-chips { font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1rem; padding: 0; } .ds-chips li { font-size: .78rem; padding: .3rem .75rem; border-radius: 999px; background: #f5f6fc; color: #5d6385; } .ds-chips-lg li { font-size: .92rem; padding: .5rem 1.1rem; background: #fff; border: 1px solid #e6e8f2; color: #1b1e3c; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "button-small",
+      "description": "Header nello stato dopo lo scroll: nome, link ad ancora e Contattami.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\">Antonio Iovine<span>.</span></a><ul><li><a href=\"#\">Approccio</a></li><li><a href=\"#\">Metodo</a></li><li><a href=\"#\">Servizi</a></li></ul></nav>",
+      "css": ".ds-nav { font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 1.25rem; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 #e6e8f2; } .ds-brand { font-weight: 800; font-size: 1.15rem; color: #1b1e3c; text-decoration: none; } .ds-brand span { color: #6a4cff; } .ds-nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #1b1e3c; text-decoration: none; font-weight: 500; } .ds-nav a:hover { color: #6a4cff; } .ds-nav a:focus-visible { outline: 3px solid #18b6ff; outline-offset: 3px; border-radius: 6px; } .ds-nav a:active { opacity: .8; }"
+    },
+    {
+      "name": "Code Window",
+      "kind": "custom",
+      "refersTo": "code-window",
+      "description": "Il CLAUDE.md come finestra di editor nell'hero.",
+      "html": "<figure class=\"ds-code\" aria-label=\"Esempio di specifica per agenti AI\"><div class=\"ds-code-bar\" aria-hidden=\"true\"><i></i><i></i><i></i><span>CLAUDE.md</span></div><pre><code># CLAUDE.md — payments-service\n\n## Regole\n- Ogni use case ha un test prima del codice\n- Mai loggare dati personali o token</code></pre></figure>",
+      "css": ".ds-code { margin: 0; max-width: 460px; background: #14162e; border-radius: 18px; box-shadow: 0 30px 60px rgba(27, 30, 60, .3); overflow: hidden; } .ds-code-bar { display: flex; align-items: center; gap: .4rem; padding: .8rem 1rem; background: #1d2042; } .ds-code-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .ds-code-bar i:nth-child(2) { background: #febc2e; } .ds-code-bar i:nth-child(3) { background: #28c840; } .ds-code-bar span { margin-left: .6rem; color: #9aa0c8; font-size: .8rem; font-family: ui-monospace, monospace; } .ds-code pre { margin: 0; padding: 1.3rem 1.5rem; color: #d7dbff; font-family: ui-monospace, monospace; font-size: .82rem; line-height: 1.65; overflow-x: auto; white-space: pre; }"
+    },
+    {
+      "name": "Method Step",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "Passo del metodo con numero in cerchio a gradiente.",
+      "html": "<div class=\"ds-step\"><span class=\"ds-step-n\" aria-hidden=\"true\">2</span><h3>Specifica</h3><p>Architettura e regole documentate in .md: il criterio con cui verrà giudicato il codice.</p></div>",
+      "css": ".ds-step { font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; max-width: 260px; padding: 1.8rem; background: #fff; border: 1px solid #e6e8f2; border-radius: 18px; color: #1b1e3c; line-height: 1.6; } .ds-step-n { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #6a4cff, #18b6ff); color: #fff; font-weight: 800; margin-bottom: 1rem; } .ds-step h3 { font-size: 1.2rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; } .ds-step p { color: #5d6385; margin: 0; }"
+    },
+    {
+      "name": "Principle on Night",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Principio numerato sulla sezione scura Approccio.",
+      "html": "<div class=\"ds-night\"><div class=\"ds-principle\"><span class=\"ds-principle-n\" aria-hidden=\"true\">01</span><h3>Le specifiche come contratto</h3><p>Architettura, vincoli e definizione di fatto sono scritti in file .md prima di generare codice.</p></div></div>",
+      "css": ".ds-night { font-family: Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background: #14162e; color: #fff; padding: 2.5rem; border-radius: 18px; line-height: 1.6; } .ds-principle { max-width: 320px; border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 1.5rem; } .ds-principle-n { display: block; font-size: 2.2rem; font-weight: 800; margin-bottom: .5rem; background: linear-gradient(135deg, #6a4cff, #18b6ff); -webkit-background-clip: text; background-clip: text; color: transparent; } .ds-principle h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; } .ds-principle p { color: #b3b8dc; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La specifica luminosa",
+    "overview": "Il sito mostra un metodo tecnico in una pagina chiara e ariosa. Lo sfondo è bianco e su di esso il contenuto è organizzato con ordine: card dai bordi morbidi, griglie regolari, titoli compatti e decisi. Il gradiente da Indaco Kotlin a Ciano Runtime porta l'energia: compare nei punti dove serve agire o ricordare (pulsanti principali, la seconda riga del titolo, numeri e statistiche), mai come decorazione di fondo.\n\nIl codice è presentato come un documento da leggere. La finestra `CLAUDE.md` nell'hero è l'unico oggetto scuro nella parte alta: mostra il metodo prima ancora di spiegarlo. La sezione \"Approccio\" ripete lo stesso registro notturno su tutta la larghezza. Questo cambio di tono segna il messaggio centrale del sito, e il resto della pagina torna subito alla luce.\n\nTono: moderno, fiducioso, ordinato. Da evitare: il look da template startup generico, effetti appariscenti, la dark mode estesa a tutta la pagina.",
+    "keyCharacteristics": [
+      "Pagina chiara con alternanza tra bianco e Grigio Carta (`bg-alt`); una sola sezione scura e la finestra di codice in registro notturno.",
+      "Gradiente Indaco Kotlin → Ciano Runtime a 135° come unico accento cromatico.",
+      "Card arrotondate (18px) con bordo sottile e ombra ambientale leggera.",
+      "Pulsanti e chip a pillola.",
+      "Titoli in grassetto pesante con tracking leggermente negativo; etichette maiuscole e spaziate."
+    ],
+    "rules": [
+      {
+        "name": "La Regola del Gradiente Unico",
+        "section": "colors",
+        "body": "Il solo gradiente del sistema è `linear-gradient(135deg, #6a4cff, #18b6ff)` (`--grad`). Si usa su pulsanti principali, numeri dei passi, testo evidenziato, statistiche, numerali dei principi, bordo delle card servizi e banda dei contatti. Non si introducono altri gradienti né altre tinte d'accento."
+      },
+      {
+        "name": "La Regola della Notte Unica",
+        "section": "colors",
+        "body": "Il registro scuro (Notte) è riservato alla finestra di codice e alla sezione \"Approccio\". Le altre sezioni restano chiare."
+      },
+      {
+        "name": "La Regola dell'Etichetta",
+        "section": "typography",
+        "body": "Ogni sezione si apre con un'eyebrow maiuscola in Indaco Kotlin (in Ciano Runtime sulla Notte), seguita dall'`h2`. Un solo `h1` in tutta la pagina."
+      }
+    ],
+    "dos": [
+      "Do usare il gradiente `linear-gradient(135deg, #6a4cff, #18b6ff)` solo dove serve agire o ricordare: pulsanti principali, numeri, l'evidenza dell'`h1`, la banda contatti.",
+      "Do aprire ogni sezione con un'eyebrow maiuscola (0.78rem, tracking 0.14em, Indaco Kotlin) e un `h2` centrato.",
+      "Do costruire le nuove superfici come card bianche con bordo 1px #e6e8f2, raggio 18px, padding 2rem e ombra `0 10px 30px rgba(40, 40, 110, .08)`.",
+      "Do usare le variabili di `:root` (`--c1`, `--c2`, `--grad`, `--ink`, `--muted`, `--bg-alt`, `--line`, `--radius`, `--shadow`) invece di valori scritti a mano.",
+      "Do mantenere il focus visibile con l'anello di 3px in Ciano Runtime e disattivare le transizioni con `prefers-reduced-motion`.",
+      "Do alternare sezioni bianche e Grigio Carta per scandire il ritmo della pagina."
+    ],
+    "donts": [
+      "Don't introdurre nuove tinte d'accento o nuovi gradienti oltre a Indaco Kotlin e Ciano Runtime.",
+      "Don't estendere il registro Notte oltre la finestra di codice e la sezione \"Approccio\": niente dark mode diffusa.",
+      "Don't usare ombre nere o dure: le ombre sono sempre ampie e tinte di indaco.",
+      "Don't aggiungere effetti appariscenti (parallasse, animazioni d'ingresso vistose, glassmorphism diffuso) che spingano verso il look da template startup.",
+      "Don't usare angoli vivi su card o pulsanti, né raggi diversi da 18px (superfici) e pillola (controlli)."
+    ]
+  }
+}
