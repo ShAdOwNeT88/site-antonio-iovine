@@ -14,8 +14,9 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 ## Architettura
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre a titoli di sezione.
 - `src/app/sections/*.ts`: un componente per sezione, template inline, nessuna logica di business.
-- `src/app/app.ts` compone la pagina nell'ordine: header, hero (con stats e clienti), principles, competences, method, services, projects (con stack), contact/footer.
-- Nessun router: la navigazione è ad ancore (`#approccio`, `#servizi`, …).
+- `src/app/app.ts` compone la pagina nell'ordine: header, hero (revisione dei token, contatti, clienti), principles, method, projects, competences (con stack), services, contact; footer fuori da `<main>`.
+- Nessun router: la navigazione è ad ancore (`#principi`, `#metodo`, `#progetti`, `#competenze`, `#servizi`, `#contatti`).
+- `method.spec` in `content.ts` è un estratto letterale di questo file: se cambiano le righe citate va aggiornato (un test lo verifica).
 
 ## Design
 - `PRODUCT.md` (pubblico, obiettivi, materiali disponibili) e `DESIGN.md` (design system) sono il riferimento per ogni modifica visiva o di contenuto.
@@ -30,6 +31,7 @@ Il sito stesso deve essere un esempio di quel metodo: codice piccolo, leggibile,
 - Link esterni con `target="_blank" rel="noopener"`.
 - Nessuna nuova dipendenza npm senza motivazione esplicita.
 - Tono dei testi: italiano, professionale, nessuna emoji, nessun dato inventato (metriche, clienti, risultati).
+- Registro impersonale verso il visitatore (né "tu" né "Lei"); prima persona per Antonio.
 
 ## Comandi
 - `npm start` — sviluppo su http://localhost:4200

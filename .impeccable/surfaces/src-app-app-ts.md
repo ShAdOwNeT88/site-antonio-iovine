@@ -1,0 +1,30 @@
+---
+version: 1
+slug: "src-app-app-ts"
+primary_target: "src/app/app.ts"
+related_targets: []
+---
+
+# Surface brief: sito one-page (src/app/app.ts)
+
+- **Scope:** redesign completo della one-page; mondo visivo sostitutivo (il vecchio kit gradiente AI-SaaS è anti-riferimento).
+- **Mode:** Persuade.
+- **Audience/job:** committenti diretti e tech lead di software house, arrivati da LinkedIn, valutano in secondi se fidarsi; poi contattano.
+- **Proof:** clienti reali, progetti (ruolo/stack/anni quando forniti in `dati-da-compilare.json`), estratto reale del CLAUDE.md del sito (senza link al repo).
+- **Constraints:** contenuti solo in content.ts; prerender-safe; nessuna dipendenza npm; font self-hosted (Schibsted Grotesk, JetBrains Mono, OFL); WCAG AA; registro impersonale; nessun dato inventato.
+- **Sequence:** hero → principi → metodo → progetti → competenze+stack → servizi → contatti (dentro main) → footer.
+- **Open decisions:** dati reali dei progetti e casi studio (utente); disponibilità e tempi di risposta solo se forniti.
+
+## Direction contract
+
+**THESIS:** Il metodo si vede, non si dichiara: il titolo è una revisione di token proposti dall'AI, dove ciò che viola la specifica è barrato e ciò che la rispetta resta. Rifiuta il kit landing AI (gradiente, alone, statistiche) e il costume da IDE.
+
+**OWN-WORLD:** Carta bianca e inchiostro quasi nero; token come gettoni grigio chiaro (quelli dell'hero sono l'h1 e usano il carattere dei titoli; stack, strumenti e codice citato in JetBrains Mono); verde approvato e rosso scartato con funzione unica; note di revisione a margine con bordo pieno tinto; titoli in Schibsted Grotesk pesante; filetti sottili; nessuna ombra decorativa, nessuna sezione scura.
+
+**STORY:** Il visitatore vede l'AI proporre e la specifica decidere, capisce che ogni riga in produzione è validata da chi ne risponde, verifica clienti e progetti, poi scrive (Email primaria, WhatsApp e LinkedIn alla pari).
+
+**FIRST VIEWPORT:** Colonna larga a sinistra con tre righe di token a scala display (proposta, scarto barrato, riga approvata = h1); colonna stretta a destra con due note di revisione (Scartato / Approvato); sotto, filetto, nome, ruolo, testo breve e le tre azioni di contatto; fascia clienti subito sotto. Su telefono le note scendono subito sotto l'h1, nell'ordine Scartato poi Approvato, con lo stesso colore della riga che commentano (emendamento: intercalarle tra le righe richiederebbe display: contents sull'unico h1, che in alcune combinazioni browser/screen reader ne cancella la semantica di titolo). La riga scartata resta almeno 1.5rem.
+
+**FORM:** Revisione dei token, pick card del secondo giro (lista grounded posizione 1); seed:c9b5df416e13a776.
+
+**FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

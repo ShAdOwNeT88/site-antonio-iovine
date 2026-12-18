@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import * as content from './content';
@@ -15,6 +16,40 @@ describe('App', () => {
     expect(el.querySelector(`a[href="mailto:${profile.email}"]`)).toBeTruthy();
     expect(el.querySelector(`a[href="${whatsappUrl}"]`)).toBeTruthy();
     expect(el.querySelector(`a[href="${profile.linkedin}"]`)).toBeTruthy();
+  });
+});
+
+describe('Page structure', () => {
+  it('hides the rejected proposal from assistive tech and keeps one h1', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelectorAll('h1').length).toBe(1);
+    const rejected = el.querySelector('h1 del')!;
+    expect(rejected.getAttribute('aria-hidden')).toBe('true');
+    expect(rejected.textContent).toContain(content.hero.rejected.split(' ')[0]);
+  });
+
+  it('points every in-page link at an existing section, with contacts inside main', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const anchors = [...el.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => a.getAttribute('href')!);
+    expect(anchors.length).toBeGreaterThan(0);
+    for (const href of new Set(anchors)) expect(el.querySelector(href), href).toBeTruthy();
+    expect(el.querySelector('main #contatti')).toBeTruthy();
+    expect(el.querySelectorAll('#servizi a[href="#contatti"]').length).toBe(content.services.length);
+  });
+});
+
+describe('Method excerpt', () => {
+  it('quotes this site\'s CLAUDE.md literally, principles rules included', () => {
+    const claudeMd = readFileSync('CLAUDE.md', 'utf8').replace(/\r\n/g, '\n');
+    const lines = content.method.spec.split('\n').filter((l) => l.trim());
+    for (const line of lines) expect(claudeMd, line).toContain(line);
+    for (const p of content.principles.items) expect(claudeMd, p.rule).toContain(p.rule);
   });
 });
 
