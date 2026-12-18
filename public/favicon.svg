@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -96 472 472" role="img" aria-labelledby="title">
+  <title id="title">Antonio Iovine</title>
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#6035ff"/>
+      <stop offset="1" stop-color="#6a4cff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#3820b8"/>
+      <stop offset="1" stop-color="#30189f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#18b6ff"/>
+      <stop offset="1" stop-color="#00c8f8"/>
+    </linearGradient>
+  </defs>
+  <!-- Riquadro bianco: il marchio resta leggibile anche sulle barre delle schede scure. -->
+  <rect x="-18" y="-96" width="472" height="472" rx="96" fill="#fff"/>
+  <path fill="url(#fold)" d="M286 0 336 86H310L270 159 226 86Z"/>
+  <path fill="url(#ribbon)" d="M0 280 162 0H286L124 280Z"/>
+  <path fill="url(#ribbon)" d="M364 155 436 280H338L315 240Z"/>
+  <path fill="#3820b8" opacity=".45" d="M364 155 338 280 315 240Z"/>
+  <path fill="url(#accent)" d="M213 280 316 93H388L285 280Z"/>
+</svg>

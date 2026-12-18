@@ -1,0 +1,2 @@
+# Il launcher sh della skill impeccable deve restare con fine riga LF anche su Windows
+.claude/skills/impeccable/scripts/impeccable text eol=lf

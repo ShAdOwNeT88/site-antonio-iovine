@@ -27,7 +27,7 @@ export function llmsTxt(c: Content): string {
     '',
     '## Metodo',
     '',
-    ...c.method.steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.text}`),
+    ...c.method.steps.map((s, i) => `${i + 1}. **${s.title}** (${s.owner}): ${s.text}`),
     '',
     '## Servizi',
     '',
@@ -35,7 +35,10 @@ export function llmsTxt(c: Content): string {
     '',
     '## Progetti',
     '',
-    ...c.projects.map((p) => `- **${p.title}** (${p.context}): ${p.text} Tecnologie e temi: ${p.tags.join(', ')}.`),
+    ...c.projects.map((p) => {
+      const facts = [p.role && `Ruolo: ${p.role}.`, p.stack.length && `Stack: ${p.stack.join(', ')}.`, p.topics.length && `Temi: ${p.topics.join(', ')}.`];
+      return [`- **${p.title}** (${p.area}, ${p.years}): ${p.text}`, ...facts.filter(Boolean)].join(' ');
+    }),
     '',
     '## Stack',
     '',

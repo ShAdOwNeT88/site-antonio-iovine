@@ -20,15 +20,46 @@ npm run build      # build di produzione in dist/sito/browser
 
 ## Modificare i contenuti
 
-Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero, approccio, competenze, metodo, servizi, clienti, progetti e stack. Per aggiornare il sito di norma basta modificare solo quel file.
+Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (le tre righe della revisione dei token e le note), principi, metodo (con l'estratto letterale di `CLAUDE.md`, verificato da un test), servizi, progetti, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
 
 - **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`. Senza logo viene mostrato il nome; `showName: true` affianca il nome a un'icona.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
-- **SEO e anteprima social:** `<title>` e meta tag in `src/index.html`; dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
+- **Progetti:** campi `role`, `results` e `url` facoltativi, mostrati solo se compilati. I primi `featuredProjects` (4) sono mostrati per intero, i precedenti in una riga compatta con anni, nome e ambito. I dati da raccogliere stanno in `dati-da-compilare.json`, poi vanno riportati in `content.ts`.
+- **Regole accanto ai principi:** senza `source` sono righe letterali di `CLAUDE.md` (un test lo verifica); con `source` vengono da specifiche reali di clienti, anonimizzate (sezione `regoleDaClienti` di `dati-da-compilare.json`).
+- **Registro:** forma impersonale verso il visitatore (né "tu" né "Lei").
+- **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito viene dal logo (vedi `DESIGN.md`).
+- **SEO e anteprima social:** `<title>` e meta tag in `src/index.html` (`og:image` è ancora relativo: va reso assoluto quando il dominio è definitivo); dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
+
+## Design
+
+Le decisioni di design sono scritte in due file nella root, che fanno da riferimento per chi modifica il sito (persone e agenti AI):
+
+- **`PRODUCT.md`**: a chi si rivolge il sito, cosa deve ottenere, posizionamento, vincoli e materiali reali disponibili (cosa non va inventato).
+- **`DESIGN.md`**: il design system attuale, ricavato da `src/styles.scss`: colori con i loro nomi, tipografia, layout, ombre, forme, componenti e regole (Do's and Don'ts). I token estesi (scale tonali, ombre, transizioni, breakpoint, esempi di componenti) stanno in `.impeccable/design.json`.
+
+Il lavoro di design si fa con la skill **impeccable** per Claude Code, inclusa nel repository in `.claude/skills/impeccable/` (con gli agenti di supporto in `.claude/agents/`). Si richiama con `/impeccable <comando>`; senza argomenti propone i passi più utili. I comandi principali:
+
+| Comando | A cosa serve |
+|---|---|
+| `/impeccable critique` | valutazione della pagina con punteggio e priorità |
+| `/impeccable audit` | accessibilità, prestazioni e responsive |
+| `/impeccable polish` | rifinitura finale prima della pubblicazione |
+| `/impeccable typeset`, `layout`, `colorize`, `animate` | interventi mirati su tipografia, spaziature, colore, movimento |
+| `/impeccable live` | iterazione visuale nel browser con `npm start` attivo |
+| `/impeccable init` / `document` | aggiornare `PRODUCT.md` / `DESIGN.md` |
+
+Quando lo stile cambia, `DESIGN.md` va aggiornato insieme al codice (`/impeccable document`). `.impeccable/config.local.json` resta locale e non va committato.
 
 ## Struttura
 
 ```
+PRODUCT.md              pubblico, obiettivi, posizionamento e materiali disponibili
+dati-da-compilare.json  dati reali dei progetti da fornire (non collegato alla build)
+DESIGN.md               design system: colori, tipografia, layout, componenti, regole
+.impeccable/            configurazione della skill impeccable e token estesi (design.json)
+.claude/
+  skills/impeccable/    skill di design per Claude Code
+  agents/               agenti di supporto della skill
 src/
   index.html            meta tag SEO / Open Graph
   styles.scss           design system e stili globali
@@ -40,7 +71,11 @@ scripts/
   postbuild.ts          dopo la build: genera llms.txt, rimuove index.csr.html
 public/
   _headers              header HTTP per Cloudflare
+  fonts/                Schibsted Grotesk e JetBrains Mono (woff2, licenza OFL)
   clients/              loghi dei clienti
+  logo.svg              logo del sito (header, footer, 404)
+  favicon.svg, favicon.ico, apple-touch-icon.png   icone generate dal logo
+  og-image.png          immagine per l'anteprima dei link (1200×630)
 wrangler.toml           configurazione Cloudflare Workers
 ```
 
