@@ -58,7 +58,7 @@ Il sito stesso è una prova del metodo: codice piccolo, leggibile, testato, gove
 - **Clienti** con logo in `public/clients/`: Aton, Develhope, Safehire.ai, Stadeo, Uniwhere, Urbnx.
 - **Progetti** (dal profilo LinkedIn, in `content.ts`): Safehire.ai, Agreengento (Comune di Agrigento), Stadeo, Migreat, Sensitive File Detector, Urbnx, Uniwhere.
 - **Stack** per area (Backend, Mobile, Testing, AI, DevOps) e "10+ anni di sviluppo software".
-- **Estratto del metodo:** un estratto letterale del `CLAUDE.md` di questo sito, verificato da un test. Le regole accanto ai principi vengono da lì finché Antonio non fornisce regole anonimizzate da specifiche reali di clienti (`regoleDaClienti` in `dati-da-compilare.json`).
+- **Estratto del metodo:** un estratto letterale del `CLAUDE.md` di questo sito, verificato da un test. Le regole accanto ai principi vengono da specifiche reali di progetti clienti, anonimizzate (`regoleDaClienti` in `dati-da-compilare.json`); l'estratto evidenzia le righe del sito che applicano gli stessi principi.
 - **Casi studio con risultati:** disponibili, ma non ancora nel repository. Si usano solo quando Antonio fornisce i dati reali.
 - **Assenti, da non inventare:** testimonianze di clienti, foto ritratto, metriche o risultati numerici oltre a quelli sopra.
 

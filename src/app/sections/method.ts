@@ -37,7 +37,7 @@ import { ReviewMark } from './review-mark';
             <details class="spec-full">
               <summary>{{ method.specFullLabel }}</summary>
               <pre><code>@for (l of lines; track $index) {@if (l.principle) {<span class="ln quoted">{{ l.text }}</span>} @else {<span class="ln">{{ l.text }}</span>{{ nl }}}}</code></pre>
-              <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole citate accanto ai principi.</p>
+              <p class="spec-legend"><span class="swatch" aria-hidden="true"></span>Evidenziate: le regole che applicano i principi.</p>
             </details>
           </figure>
         </div>
@@ -49,11 +49,11 @@ export class Method {
   protected readonly method = method;
   protected readonly hero = hero;
   protected readonly nl = '\n';
-  // Le righe citate nei principi sono evidenziate e portano il titolo del principio che dimostrano.
+  // Le righe legate ai principi sono evidenziate e portano il titolo del principio che dimostrano.
   // Una riga evidenziata è un blocco: il suo a capo è già nel layout, quindi niente `nl` dopo.
   protected readonly lines = method.spec.split('\n').map((text) => ({
     text,
-    principle: principles.items.find((p) => !p.source && text.includes(p.rule))?.title,
+    principle: principles.items.find((p) => text.includes(p.rule))?.title,
   }));
   // Di base si vedono solo le righe citate, nell'ordine dei principi; l'estratto completo è in un blocco apribile
   // e lì l'evidenziazione basta: il principio è già scritto accanto a ogni regola qui sopra.

@@ -8,7 +8,7 @@ function codeSpans(text: string): Part[] {
   return text.split('`').map((part, i) => ({ text: part, code: i % 2 === 1 })).filter((p) => p.text);
 }
 
-// Ogni principio ha accanto, come prova, una regola reale del CLAUDE.md di questo sito.
+// Ogni principio ha accanto, come prova, una regola reale: da una specifica di un cliente se c'è, altrimenti dal CLAUDE.md del sito.
 @Component({
   selector: 'app-principles',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +26,7 @@ function codeSpans(text: string): Part[] {
                 <h3>{{ p.title }}</h3>
                 <p>{{ p.text }}</p>
               </div>
-              <p class="note note-quote"><strong>{{ p.source ?? ruleSourceDefault }}</strong>&ngsp;<span>@for (r of p.rule; track $index) {@if (r.code) {<code>{{ r.text }}</code>} @else {<span>{{ r.text }}</span>}}</span></p>
+              <p class="note note-quote"><strong>{{ p.source }}</strong>&ngsp;<span>@for (r of p.rule; track $index) {@if (r.code) {<code>{{ r.text }}</code>} @else {<span>{{ r.text }}</span>}}</span></p>
             </li>
           }
         </ul>
@@ -36,6 +36,9 @@ function codeSpans(text: string): Part[] {
 })
 export class Principles {
   protected readonly principles = principles;
-  protected readonly ruleSourceDefault = ruleSourceDefault;
-  protected readonly items = principles.items.map((p) => ({ ...p, rule: codeSpans(p.rule) }));
+  protected readonly items = principles.items.map((p) => ({
+    ...p,
+    source: p.clientRule?.source ?? ruleSourceDefault,
+    rule: codeSpans(p.clientRule?.text ?? p.rule),
+  }));
 }
