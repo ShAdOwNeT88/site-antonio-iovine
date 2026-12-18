@@ -74,6 +74,12 @@ export const career = {
   text: 'Dal 2015 sviluppo app Android; negli anni si sono aggiunti il backend, la guida dei team e la formazione.',
   items: [
     {
+      company: 'Amony',
+      years: '2025 – oggi',
+      role: 'Backend Engineer, Kotlin e Spring',
+      text: 'Su un progetto ancora in sviluppo sto sperimentando Node.js 24 e TypeScript 6 con NestJS 12 e Fastify 5. Uso l’AI come supporto allo sviluppo.',
+    },
+    {
       company: 'Safehire.ai',
       years: '2025 – oggi',
       place: 'Da remoto',
@@ -85,6 +91,7 @@ export const career = {
       years: '2024 – oggi',
       place: 'Treviso, in parte da remoto',
       role: 'Senior Android Engineer, freelance',
+      text: 'Mi occupo sia della manutenzione del codice Java legacy delle app Android sia della sua migrazione. Durante la migrazione seguo il TDD, scrivendo i test prima del codice. Sviluppo le nuove funzionalità in Kotlin con architettura MVVM.',
     },
     {
       company: 'Develhope',
@@ -124,7 +131,7 @@ export const stackTimeline = {
   items: [
     { name: 'Android', from: 2015, where: 'Alter Ego, Develhope, Migreat, Urbnx, Stadeo, PwC, Uniwhere, Aton' },
     { name: 'Java', from: 2015, where: 'App Android, Develhope (backend e corsi), Uniwhere' },
-    { name: 'Kotlin', from: 2019, where: 'Migreat, Urbnx, Stadeo, PwC, Uniwhere, Safehire.ai' },
+    { name: 'Kotlin', from: 2019, where: 'Migreat, Urbnx, Stadeo, PwC, Uniwhere, Safehire.ai, Amony' },
     { name: 'RxJava', from: 2019, to: 2021, where: 'Migreat, Urbnx' },
     { name: 'Coroutines', from: 2022, where: 'Uniwhere' },
     { name: 'Jetpack Compose', from: 2022, where: 'Uniwhere' },
@@ -138,6 +145,7 @@ export const stackTimeline = {
 // Clienti e realtà con cui ho collaborato (fascia sotto l'hero)
 // logo: file in public/clients/ (SVG o PNG trasparente). Senza logo viene mostrato il nome; showName per icone senza scritta.
 export const clients: { name: string; logo?: string; showName?: boolean }[] = [
+  { name: 'Amony', logo: 'clients/amony.png' },
   { name: 'Aton', logo: 'clients/aton.svg' },
   { name: 'Develhope', logo: 'clients/develhope.svg' },
   { name: 'Safehire.ai', logo: 'clients/safehire.png' },
@@ -233,7 +241,7 @@ export const projects: Project[] = [
 export const competences = [
   {
     title: 'Backend in Kotlin e Java',
-    text: 'Per Safehire.ai sviluppo i servizi in Kotlin che supportano il lavoro degli analisti. Per Uniwhere lavoro anche sul backend in Java.',
+    text: 'Per Amony sviluppo backend in Kotlin con Spring. Per Safehire.ai realizzo i servizi in Kotlin che supportano il lavoro degli analisti. Per Uniwhere lavoro anche sul backend in Java. Su un primo progetto, ancora in sviluppo, uso TypeScript con NestJS, Drizzle ORM e PostgreSQL.',
     tools: ['Kotlin', 'Java', 'Spring', 'Spring Boot', 'MySQL', 'PostgreSQL', 'Docker'],
   },
   {
