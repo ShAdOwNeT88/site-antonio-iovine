@@ -20,10 +20,12 @@ npm run build      # build di produzione in dist/sito/browser
 
 ## Modificare i contenuti
 
-Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero, approccio, competenze, metodo, servizi, clienti, progetti e stack. Per aggiornare il sito di norma basta modificare solo quel file.
+Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (le tre righe della revisione dei token e le note), principi, metodo (con l'estratto letterale di `CLAUDE.md`, verificato da un test), progetti, competenze con stack, servizi e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
 
 - **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`. Senza logo viene mostrato il nome; `showName: true` affianca il nome a un'icona.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
+- **Progetti:** campi `role` e `results` facoltativi, mostrati solo se compilati. I dati da raccogliere stanno in `dati-da-compilare.json`, poi vanno riportati in `content.ts`.
+- **Registro:** forma impersonale verso il visitatore (né "tu" né "Lei").
 - **SEO e anteprima social:** `<title>` e meta tag in `src/index.html`; dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
 
 ## Design
@@ -50,6 +52,7 @@ Quando lo stile cambia, `DESIGN.md` va aggiornato insieme al codice (`/impeccabl
 
 ```
 PRODUCT.md              pubblico, obiettivi, posizionamento e materiali disponibili
+dati-da-compilare.json  dati reali dei progetti da fornire (non collegato alla build)
 DESIGN.md               design system: colori, tipografia, layout, componenti, regole
 .impeccable/            configurazione della skill impeccable e token estesi (design.json)
 .claude/
@@ -66,6 +69,7 @@ scripts/
   postbuild.ts          dopo la build: genera llms.txt, rimuove index.csr.html
 public/
   _headers              header HTTP per Cloudflare
+  fonts/                Schibsted Grotesk e JetBrains Mono (woff2, licenza OFL)
   clients/              loghi dei clienti
 wrangler.toml           configurazione Cloudflare Workers
 ```

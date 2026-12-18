@@ -1,0 +1,257 @@
+{
+  "_istruzioni": [
+    "File di raccolta dati per il redesign: NON è collegato alla build. Quando è compilato, i dati vengono riportati in src/app/content.ts.",
+    "Lascia \"\" o [] dove non hai un dato: il campo semplicemente non verrà mostrato.",
+    "Solo dati reali e pubblicabili: niente stime, niente nomi di clienti senza permesso.",
+    "Registro dei testi: forma impersonale (né tu né Lei), terza persona per i progetti.",
+    "I campi che iniziano con _ sono note e vengono ignorati."
+  ],
+  "profilo": {
+    "_nota": "Il ruolo compare nell'hero e nel footer. 'freelance' chiarisce che si può ingaggiarti.",
+    "ruolo": "Software Engineer freelance · Backend & Mobile",
+    "disponibilita": "",
+    "_esempio_disponibilita": "Disponibile per nuovi progetti da febbraio 2027",
+    "tempiDiRisposta": "",
+    "_esempio_tempiDiRisposta": "Risposta entro un giorno lavorativo"
+  },
+  "progetti": [
+    {
+      "_nota": "Un oggetto per progetto. 'ordine' decide la posizione (1 = primo). 'mostra': false lo nasconde senza cancellarlo.",
+      "titolo": "Safehire.ai",
+      "anni": "2025 – oggi",
+      "ambito": "Risk screening",
+      "ordine": 1,
+      "mostra": true,
+      "ruolo": "",
+      "_esempio_ruolo": "Backend lead, architettura e sviluppo dei servizi Kotlin",
+      "cliente": "Safehire.ai",
+      "descrizione": "Digital Risk Screening per decisioni ad alta fiducia: individua segnali di esposizione digitale che i controlli tradizionali non raggiungono, con revisione degli analisti prima del report.",
+      "contributo": "",
+      "_esempio_contributo": "Progettazione della pipeline di analisi e delle specifiche per gli agenti AI",
+      "stack": [],
+      "_esempio_stack": [
+        "Kotlin",
+        "Spring Boot",
+        "PostgreSQL",
+        "Spring AI"
+      ],
+      "temi": [
+        "Piattaforma",
+        "Dati sensibili",
+        "Human-in-the-loop"
+      ],
+      "risultati": [],
+      "_esempio_risultati": [
+        "Report generati in ore invece che in giorni"
+      ],
+      "aiSpecDriven": false,
+      "_nota_aiSpecDriven": "true se il progetto è stato sviluppato con il metodo spec-driven + agenti AI",
+      "link": ""
+    },
+    {
+      "titolo": "Agreengento",
+      "anni": "2026",
+      "ambito": "App turistica ed ecologica",
+      "ordine": 2,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "Comune di Agrigento",
+      "descrizione": "App iOS e Android per valorizzare l'offerta ecologica e turistica della città, con architettura MVVM feature-first e backend WordPress headless.",
+      "contributo": "",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "MVVM",
+        "REST API"
+      ],
+      "temi": [],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    },
+    {
+      "titolo": "Stadeo",
+      "anni": "2021",
+      "ambito": "Social · Calcio",
+      "ordine": 3,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "Stadeo",
+      "descrizione": "Community calcistica in tempo reale con chat audio e testuale, show interattivi, risultati e statistiche live.",
+      "contributo": "",
+      "stack": [
+        "Android"
+      ],
+      "temi": [
+        "Real-time",
+        "Audio"
+      ],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    },
+    {
+      "titolo": "Migreat",
+      "anni": "2019 – 2021",
+      "ambito": "Piattaforma",
+      "ordine": 4,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "Migreat",
+      "descrizione": "Piattaforma che rende accessibili informazioni su visti e servizi locali a chi si trasferisce in una nuova città, prima e dopo il trasferimento.",
+      "contributo": "",
+      "stack": [
+        "Android"
+      ],
+      "temi": [
+        "Community"
+      ],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    },
+    {
+      "titolo": "Sensitive File Detector",
+      "anni": "2020 – 2021",
+      "ambito": "Sicurezza · NLP",
+      "ordine": 5,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "",
+      "descrizione": "Analisi del contenuto delle email per individuare informazioni sensibili tramite natural language processing e indicizzazione documentale.",
+      "contributo": "",
+      "stack": [],
+      "temi": [
+        "NLP",
+        "Sicurezza",
+        "Data protection"
+      ],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    },
+    {
+      "titolo": "Urbnx",
+      "anni": "2020 – 2021",
+      "ambito": "Marketplace",
+      "ordine": 6,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "Urbnx",
+      "descrizione": "Marketplace per prenotare spazi di lavoro alternativi vicino a casa, a ore, giorni o settimane, con integrazione calendario.",
+      "contributo": "",
+      "stack": [
+        "Android",
+        "RxJava"
+      ],
+      "temi": [
+        "Booking"
+      ],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    },
+    {
+      "titolo": "Uniwhere",
+      "anni": "2022 – 2023",
+      "ambito": "Università e istruzione",
+      "ordine": 7,
+      "mostra": true,
+      "ruolo": "",
+      "cliente": "Uniwhere",
+      "descrizione": "App per tenere traccia del percorso universitario, con recensioni degli esami sostenuti.",
+      "contributo": "",
+      "stack": [
+        "Android",
+        "RxJava"
+      ],
+      "temi": [
+        "Università"
+      ],
+      "risultati": [],
+      "aiSpecDriven": false,
+      "link": ""
+    }
+  ],
+  "casiStudio": [
+    {
+      "_nota": "Facoltativo: uno o due progetti raccontati più a fondo. Copia questo oggetto per aggiungerne altri; lascia l'array vuoto [] se non vuoi casi studio.",
+      "progetto": "",
+      "_nota_progetto": "Deve coincidere con un 'titolo' in progetti",
+      "problema": "",
+      "vincoli": "",
+      "specifica": "",
+      "_nota_specifica": "Cosa è stato scritto nelle specifiche .md prima del codice (regole, definizione di fatto)",
+      "ruoloAI": "",
+      "_nota_ruoloAI": "Cosa hanno prodotto gli agenti AI e cosa è stato corretto o scartato in validazione",
+      "risultato": "",
+      "metriche": [],
+      "_esempio_metriche": [
+        {
+          "valore": "-40%",
+          "descrizione": "tempo medio di rilascio"
+        }
+      ],
+      "citazione": {
+        "testo": "",
+        "autore": "",
+        "ruolo": ""
+      },
+      "_nota_citazione": "Solo se reale e con permesso di pubblicarla"
+    }
+  ],
+  "competenze": {
+    "_nota": "Le 4 aree sono già sul sito con il testo attuale. Per ognuna: se vuoi, aggiungi il risultato per il cliente in parole semplici; correggi titoli e strumenti se serve.",
+    "aree": [
+      {
+        "titolo": "AI nel backend JVM",
+        "risultatoPerIlCliente": "",
+        "strumenti": [
+          "Kotlin",
+          "Java",
+          "Spring",
+          "Spring Boot",
+          "PostgreSQL",
+          "Spring AI",
+          "LangChain4j",
+          "Koog"
+        ]
+      },
+      {
+        "titolo": "Mobile e multipiattaforma",
+        "risultatoPerIlCliente": "",
+        "strumenti": [
+          "Android",
+          "Kotlin",
+          "Java",
+          "MVVM",
+          "Kotlin Multiplatform",
+          "Flutter"
+        ]
+      },
+      {
+        "titolo": "AI on-device",
+        "risultatoPerIlCliente": "",
+        "strumenti": [
+          "MediaPipe",
+          "Gemini Nano",
+          "CoreML"
+        ]
+      },
+      {
+        "titolo": "Governance del codice generato",
+        "risultatoPerIlCliente": "",
+        "strumenti": [
+          "JUnit",
+          "Mockito",
+          "Espresso",
+          "TDD",
+          "Docker",
+          "CI/CD",
+          "Claude Code",
+          "Orca"
+        ]
+      }
+    ]
+  }
+}
