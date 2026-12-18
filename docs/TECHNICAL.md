@@ -13,7 +13,9 @@ file della build. Non occorre un processo Node in produzione.
 2. [App](../src/app/app.ts) compone i [componenti standalone](../src/app/sections/) con template
    inline e strategia `OnPush`. I componenti leggono i dati direttamente dal modulo dei contenuti.
    Gli stili e le variabili CSS sono in [styles.scss](../src/styles.scss). Immagini, icone e font
-   locali provengono da [public/](../public/).
+   locali provengono da [public/](../public/). Il logo di header e footer è scritto nella pagina
+   dal componente [Logo](../src/app/logo.ts), con i colori presi dalle variabili `--logo-*`;
+   `public/logo.svg` resta il file per la 404 e le icone.
 3. La [configurazione di build](../angular.json) usa `outputMode: "static"`.
    [main.server.ts](../src/main.server.ts) carica la [configurazione server](../src/app/app.config.server.ts)
    che applica [RenderMode.Prerender](../src/app/app.routes.server.ts). Durante il rendering,
@@ -32,14 +34,30 @@ file della build. Non occorre un processo Node in produzione.
 |---|---|
 | [Header](../src/app/sections/header.ts) | Link ad ancore, senza router applicativo. I signal gestiscono menu, scorrimento e sezione attiva. Con `max-width: 960px` il menu si apre a pulsante. |
 | [Hero](../src/app/sections/hero.ts) e [Contatti](../src/app/sections/contact.ts) | Condividono [ContactActions](../src/app/sections/contact-actions.ts). I link usano `mailto:`, WhatsApp e LinkedIn. Il sito non raccoglie i messaggi. |
-| [Metodo](../src/app/sections/method.ts) e [Servizi](../src/app/sections/services.ts) | `method.steps` alimenta i passi e le relative consegne. Seguono i principi di `method.principles`. Ogni servizio indica destinatario, titolo e descrizione. Un unico link chiude l'elenco e porta ai contatti. |
-| [Progetti](../src/app/sections/projects.ts) | `featuredProjects` separa i primi quattro progetti da quelli compatti. I campi facoltativi sono condizionali. |
+| [Metodo](../src/app/sections/method.ts) | `method.review` alimenta l'esempio di revisione: specifica, righe della modifica (`ctx`, `del`, `add`) con i commenti e il loro esito, correzione e approvazione. `method.names` e `method.verdicts` danno i nomi di chi agisce e degli esiti. |
+| [Servizi](../src/app/sections/services.ts) | Ogni voce di `services` ha destinatario, titolo, descrizione e `art`, che sceglie l'illustrazione in HTML e CSS (`stack`, `migrate`, `launch`, `docs`, `team`) con le sue scritte di esempio. I simboli a tratto vengono da [Glyph](../src/app/sections/glyph.ts). `servicesBand` e `servicesCta` compongono la fascia finale con l'unico link a `#contatti`. |
+| [Progetti](../src/app/sections/projects.ts) | Mostra tutti i `projects` come schede ARIA: il signal `active` indica il progetto scelto, frecce, Inizio e Fine spostano scelta e focus. L'illustrazione (`aria-hidden`) mette l'icona del progetto al centro di due anelli con le tecnologie di `stack` che hanno un'icona, metà per anello. `color` del progetto dà le tinte dell'illustrazione e delle schede. I campi facoltativi sono condizionali. |
 | [Percorso](../src/app/sections/career.ts) | `career.items.length` governa sezione e voce di menu. Ogni esperienza può avere un singolo `role` oppure un elenco `roles[]` con i periodi dei singoli incarichi. |
 | [Competenze](../src/app/sections/competences.ts) | Il grafico usa `stackTimeline`. Senza anno di fine la tecnologia è in uso e la barra arriva all'anno corrente calcolato al rendering. |
 
+Le icone delle tecnologie (stack dei progetti, competenze, grafico) sono file in `public/tech/`
+abbinati al nome in `techIcons` di `content.ts` e disegnati come maschere CSS nel colore del testo.
+
 [reveal.ts](../src/app/reveal.ts) mantiene visibili i contenuti di base. Attiva le animazioni
 all'ingresso nell'area visibile solo se esiste `IntersectionObserver` e il browser indica
-`prefers-reduced-motion: no-preference`.
+`prefers-reduced-motion: no-preference`: aggiunge `motion` a `<html>` e `in` alla revisione del
+Metodo, al bento dei Servizi, alla sezione Progetti, al percorso e al grafico. Le illustrazioni di
+Servizi e Progetti girano in ciclo solo dopo `in`; nei Progetti si muove solo quella del progetto
+scelto. Senza animazioni ogni illustrazione mostra la sua scena finale, ferma.
+
+## Prova delle palette
+
+[palette.ts](../src/app/palette.ts) elenca le cinque palette e decide quando la prova è attiva:
+in locale o con `?colori` nell'indirizzo. La [barra](../src/app/sections/palette-bar.ts) compare
+dopo il primo rendering nel browser, quindi non è nell'HTML prerenderizzato. La scelta imposta
+`data-colore` su `<html>` e resta in `localStorage` (`ai-colore`); uno script in
+[index.html](../src/index.html) la riapplica prima che la pagina compaia. I valori sono i blocchi
+`html[data-colore]` di `styles.scss`, che sovrascrivono le variabili di `:root`.
 
 ## Sviluppo e pubblicazione
 
@@ -64,12 +82,14 @@ della distribuzione pubblica.
 
 ## Verifiche
 
-- [app.spec.ts](../src/app/app.spec.ts) copre titolo, foto, contatti, ancore, passi e principi
-  del metodo, percorso, grafico, clienti, dati strutturati e parti di `llms.txt`.
+- [app.spec.ts](../src/app/app.spec.ts) copre titolo, foto, contatti, ancore, la revisione del
+  Metodo, percorso e grafico, le schede e l'orbita dei Progetti, i clienti, la presenza di
+  un'icona per ogni tecnologia, i dati strutturati e parti di `llms.txt`.
 - Verificare che la build termini senza avvisi di budget. Controllare in `dist/sito/browser/`
   l'HTML completo, un solo JSON-LD `Person`, il riepilogo testuale e l'assenza di `index.csr.html`.
 - Provare su desktop e mobile le ancore, il focus all'apertura e alla chiusura del menu con
-  Esc, i collegamenti di contatto e la preferenza di movimento ridotto.
+  Esc, le schede dei Progetti da tastiera, i collegamenti di contatto e la preferenza di
+  movimento ridotto.
 
 ## Limiti verificati
 

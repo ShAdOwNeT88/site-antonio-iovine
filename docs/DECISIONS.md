@@ -39,7 +39,7 @@ Fonti commit `d51606f`, [configurazione del Worker](../wrangler.toml) e
 
 ## DEC-03 · Rendere esplicite le responsabilità in ogni passo del metodo
 
-**2026-12-18 · Accettata**
+**2026-12-18 · Superata da [DEC-05](#dec-05--mostrare-il-metodo-come-la-revisione-di-una-modifica)**
 
 Chi valuta un collaboratore deve capire quali decisioni restano ad Antonio anche senza
 conoscenze tecniche. Gli estratti delle specifiche richiedevano familiarità con il codice.
@@ -53,3 +53,71 @@ distinguere i colori. Se cambia la sequenza, l'elenco delle consegne deve seguir
 
 Fonti [Metodo](../DESIGN.md#metodo), [principi di prodotto](../PRODUCT.md#product-principles)
 e commit `33feb35`.
+
+## DEC-04 · Dare a ogni sezione una composizione propria
+
+**2026-12-19 · Accettata**
+
+Le sezioni usavano lo stesso registro a due colonne e alternavano solo fondo bianco e grigio:
+la pagina risultava monotona e si leggeva come un muro di testo.
+
+Ogni sezione ha ora una composizione sua: fascia scura per il Metodo, bento con illustrazioni
+animate per i Servizi, una scheda con schede di scelta per i Progetti, linea del tempo per il
+Percorso, fascia scura per i Contatti. Le illustrazioni usano solo i colori della palette; i colori
+dei clienti compaiono solo dentro la scheda dei Progetti.
+
+Le illustrazioni sono decorative e devono avere uno stato fermo completo per il movimento ridotto.
+Se cambia una sezione, la sua composizione va descritta in [DESIGN.md](../DESIGN.md#layout).
+
+Fonti [PR #10](https://github.com/ShAdOwNeT88/site-antonio-iovine/pull/10), commit `3fce713` e
+[panoramica del design](../DESIGN.md#overview).
+
+## DEC-05 · Mostrare il metodo come la revisione di una modifica
+
+**2026-12-19 · Accettata** · Sostituisce [DEC-03](#dec-03--rendere-esplicite-le-responsabilità-in-ogni-passo-del-metodo)
+
+I quattro passi con le consegne e i principi spiegavano le responsabilità, ma con molto testo e
+senza far vedere la verifica.
+
+Il Metodo mostra un esempio di revisione nello stile di una pull request: Antonio scrive la
+specifica, l'AI propone le righe, Antonio ne approva una e ne scarta un'altra con un commento,
+l'AI toglie la riga scartata e Antonio approva. Resta lo scopo di DEC-03: si vede chi decide.
+
+L'esempio è illustrativo e il testo va confermato con Antonio (v.
+[questioni aperte](REQUIREMENTS.md#questioni-aperte)). Gli esiti restano leggibili senza i colori.
+
+Fonti [PR #10](https://github.com/ShAdOwNeT88/site-antonio-iovine/pull/10), commit `3fce713` e
+[Metodo](../DESIGN.md#metodo).
+
+## DEC-06 · Presentare i progetti in una scheda con lo stack in orbita
+
+**2026-12-19 · Accettata**
+
+La sezione Progetti non era in linea con il bento dei Servizi. Sono state provate sul sito tre
+composizioni (fisarmonica, schede di scelta, bento) e tre illustrazioni (orbita, foglio della
+specifica, mosaico dell'icona).
+
+Scelte le schede di scelta e l'orbita: un progetto alla volta in grande, con l'icona dell'app al
+centro e le tecnologie dello stack che le girano attorno. I progetti precedenti, prima elencati in
+breve, sono tolti dalla pagina e da `content.ts`, quindi anche da `llms.txt`.
+
+Per aggiungere un progetto servono icona, colore e stack con le icone delle tecnologie, perché
+l'illustrazione si ricava da questi dati.
+
+Fonti richiesta di Matteo Nista nella sessione di lavoro del 2026-12-19, commit `552824b` e
+[Progetti](../DESIGN.md#progetti).
+
+## DEC-07 · Provare le palette sul sito con una barra temporanea
+
+**2026-12-19 · Accettata, temporanea**
+
+La palette va scelta guardando il sito vero, non campioni isolati.
+
+Una barra in basso, attiva solo in locale o con `?colori`, applica cinque palette tramite blocchi
+`html[data-colore]`. Logo e illustrazioni seguono le variabili della palette.
+
+Scelta la palette, i suoi valori vanno in `:root` e si tolgono barra, blocchi e script in
+`index.html`; vanno rigenerate anche 404, favicon e immagine social se il colore cambia.
+
+Fonti [PR #10](https://github.com/ShAdOwNeT88/site-antonio-iovine/pull/10), commit `3fce713` e
+[prova delle palette](../DESIGN.md#logo).
