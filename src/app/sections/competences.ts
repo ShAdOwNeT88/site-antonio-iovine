@@ -17,9 +17,11 @@ import { career, competences, stackTimeline } from '../content';
             <li class="area">
               <h3>{{ c.title }}</h3>
               <p>{{ c.text }}</p>
-              <ul class="tools" [attr.aria-label]="'Strumenti per ' + c.title">
-                @for (t of c.tools; track t) { <li>{{ t }}</li> }
-              </ul>
+              @if (c.tools.length) {
+                <ul class="tools" [attr.aria-label]="'Strumenti per ' + c.title">
+                  @for (t of c.tools; track t) { <li>{{ t }}</li> }
+                </ul>
+              }
             </li>
           }
         </ul>

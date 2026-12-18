@@ -21,7 +21,7 @@ export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encod
 export const hero = {
   title: 'L\'AI genera codice.',
   highlight: 'L\'esperienza decide cosa arriva agli utenti.',
-  text: 'Progetto software e soluzioni potenziate dall\'AI, dove le decisioni restano mie. Dal 2015 sviluppo app Android; negli ultimi anni anche backend in Kotlin e Java, per aziende, startup e software house: app native, modernizzazione di app Java, MVP con backend e integrazione dell\'AI su stack JVM.',
+  text: 'Dal 2015 sviluppo app Android e negli ultimi anni anche backend in Kotlin e Java. Per aziende, startup e software house realizzo nuove app, aggiorno quelle esistenti e integro l\'AI nei sistemi che usano già.',
   // Foto piccola accanto al nome, non in primo piano (public/antonio.webp, 320×320).
   photo: 'antonio.webp',
 };
@@ -67,6 +67,8 @@ export type CareerEntry = {
   roles?: { title: string; years: string }[];
   text?: string;
 };
+const safehireDescription = 'Piattaforma per valutare il rischio digitale nella selezione del personale. L\'AI segnala i possibili rischi e ne spiega i motivi. Gli analisti verificano ogni rapporto prima della consegna.';
+
 export const career = {
   title: 'Percorso',
   text: 'Dal 2015 sviluppo app Android; negli anni si sono aggiunti il backend, la guida dei team e la formazione.',
@@ -76,7 +78,7 @@ export const career = {
       years: '2025 – oggi',
       place: 'Da remoto',
       role: 'Backend Engineer, freelance',
-      text: 'Backend della piattaforma di screening del rischio digitale nella selezione del personale, con un\'AI spiegabile per decisioni più eque e trasparenti: API REST e microservizi in Kotlin e Spring Boot, poi manutenzione e nuove funzionalità.',
+      text: safehireDescription,
     },
     {
       company: 'Aton',
@@ -166,8 +168,8 @@ export const projects: Project[] = [
     title: 'Safehire.ai',
     years: 'dal 2025 · in corso',
     area: 'Analisi del rischio digitale',
-    text: 'Piattaforma di screening del rischio digitale nella selezione del personale: un\'AI spiegabile individua segnali che i controlli tradizionali non raggiungono, e gli analisti rivedono ogni report prima della consegna.',
-    role: 'Backend Engineer, architettura e sviluppo dei servizi Kotlin',
+    text: safehireDescription,
+    role: 'Backend Engineer, architettura e sviluppo di API REST e microservizi in Kotlin e Spring Boot',
     stack: ['Kotlin', 'Spring', 'Spring Boot', 'MySQL'],
     topics: ['Piattaforma', 'Dati sensibili', 'Revisione umana'],
   },
@@ -230,55 +232,55 @@ export const projects: Project[] = [
 // Competenze e stack in un'unica sezione: ogni area ha il suo testo e i suoi strumenti.
 export const competences = [
   {
-    title: 'AI nel backend JVM',
-    text: 'Integrazione di LLM, RAG e agenti in stack Kotlin/Java con Spring AI, LangChain4j e Koog (il framework di JetBrains per agenti in Kotlin), senza riscrivere l\'infrastruttura.',
-    tools: ['Kotlin', 'Java', 'Spring', 'Spring Boot', 'PostgreSQL', 'Spring AI', 'LangChain4j', 'Koog'],
+    title: 'Backend in Kotlin e Java',
+    text: 'Per Safehire.ai sviluppo i servizi in Kotlin che supportano il lavoro degli analisti. Per Uniwhere lavoro anche sul backend in Java.',
+    tools: ['Kotlin', 'Java', 'Spring', 'Spring Boot', 'MySQL', 'PostgreSQL', 'Docker'],
   },
   {
-    title: 'Mobile e multipiattaforma',
-    text: 'App Android native in Kotlin con MVVM, modernizzazione di codebase Java legacy e cross-platform con Kotlin Multiplatform e Flutter.',
-    tools: ['Android', 'Kotlin', 'Java', 'MVVM', 'Kotlin Multiplatform', 'Flutter'],
+    title: 'App Android e iOS',
+    text: 'Per Uniwhere sviluppo l\'app Android in Kotlin. Per il Comune di Agrigento ho realizzato Agreengento in Flutter, condividendo il codice tra Android e iOS.',
+    tools: ['Android', 'Kotlin', 'Jetpack Compose', 'Coroutines', 'Flutter', 'Dart'],
   },
   {
-    title: 'AI on-device',
-    text: 'Modelli eseguiti sul dispositivo (MediaPipe, Gemini Nano, CoreML) per contesti con dati sensibili: sanità, legale, industria.',
-    tools: ['MediaPipe', 'Gemini Nano', 'CoreML'],
+    title: 'Qualità e guida tecnica',
+    text: 'In Develhope ho guidato il team Android, dalla definizione dei requisiti alla revisione del codice e ai rilasci. In PwC ho scritto test automatici per le app Android.',
+    tools: ['JUnit', 'Mockito', 'Espresso', 'TDD', 'CI/CD', 'Claude Code'],
   },
   {
-    title: 'Qualità e test',
-    text: 'Test automatici e TDD, pipeline CI/CD e container; review e controlli di sicurezza anche sul codice scritto dagli agenti AI.',
-    tools: ['JUnit', 'Mockito', 'Espresso', 'TDD', 'Docker', 'CI/CD', 'Claude Code'],
+    title: 'Prototipi su richiesta',
+    text: 'Su richiesta confronto Spring AI, LangChain4j e Koog per integrare l\'AI nei servizi aziendali. Se i dati devono restare sul telefono, valuto MediaPipe, Gemini Nano o Core ML. Per condividere codice tra Android e iOS propongo una prova con Kotlin Multiplatform.',
+    tools: [],
   },
 ];
 
-// Vista per area usata dai dati strutturati e da llms.txt.
-export const stack = competences.map((c) => ({ area: c.title, items: c.tools }));
+// I prototipi proposti restano fuori dallo stack di esperienza in JSON-LD e llms.txt.
+export const stack = competences.filter((c) => c.tools.length).map((c) => ({ area: c.title, items: c.tools }));
 
 export const services = [
   {
-    title: 'App Android native in Kotlin',
+    title: 'Sviluppo di app Android',
     for: 'Aziende e startup',
-    text: 'Un\'app Android solida e facile da far crescere. Progettazione e sviluppo in Kotlin con architettura MVVM, Jetpack Compose e test automatici.',
+    text: 'Progetto le schermate e sviluppo l\'app in Kotlin. Prima di ogni rilascio, i test automatici controllano che le ultime modifiche non abbiano introdotto errori.',
   },
   {
-    title: 'Modernizzazione di app Android legacy',
+    title: 'Aggiornamento di app Android',
     for: 'Aziende con app Android in Java',
-    text: 'L\'app esistente continua a funzionare mentre diventa più moderna e manutenibile. Migrazione progressiva da Java a Kotlin, test automatici (TDD) e pattern MVVM, con l\'aiuto dell\'AI e senza fermare i rilasci.',
+    text: 'Trasferisco il codice da Java a Kotlin una parte alla volta. Verifico a ogni passaggio che l\'app mantenga le sue funzioni, così il team può continuare a pubblicare aggiornamenti.',
   },
   {
-    title: 'MVP Mobile + Backend con AI',
+    title: 'Prima versione di un\'app per Android e iOS',
     for: 'Startup e PMI',
-    text: 'Dall\'idea a un\'app in produzione, con perimetro e milestone concordati prima di iniziare. App multipiattaforma (Kotlin Multiplatform o Flutter), backend in Kotlin e funzionalità AI integrate.',
+    text: 'Concordiamo quali funzioni far provare ai primi utenti e quando pubblicarle. Sviluppo l\'app e i servizi che gestiscono i dati, integrando l\'AI dove serve.',
   },
   {
-    title: 'Integrazione AI su stack JVM',
-    for: 'Aziende con backend Java o Kotlin',
-    text: 'Funzionalità AI nei sistemi che l\'azienda usa già, senza rifarli da capo. Prototipi portati in produzione nell\'infrastruttura esistente: ricerca sui documenti aziendali (RAG), agenti e modelli linguistici, con controlli di sicurezza e monitoraggio.',
+    title: 'AI nei sistemi aziendali',
+    for: 'Aziende che usano Java o Kotlin',
+    text: 'Integro l\'AI nei programmi già in uso, per esempio per trovare risposte nei documenti aziendali. Parto da un prototipo e verifico chi può accedere ai dati e come controllare le risposte.',
   },
   {
-    title: 'Team AI-ready',
-    for: 'Software house e team mobile',
-    text: 'Un team che usa l\'AI senza perdere qualità. Repository, regole e workflow per adottare gli agenti AI, con affiancamento fino alla piena autonomia.',
+    title: 'Affiancamento per sviluppare con l\'AI',
+    for: 'Software house e team di sviluppo',
+    text: 'Lavoro con il team sul codice del progetto. Definiamo quali attività affidare all\'AI, quali istruzioni darle e come verificare le modifiche prima di pubblicarle.',
   },
 ];
 
