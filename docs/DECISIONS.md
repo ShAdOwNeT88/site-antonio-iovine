@@ -109,7 +109,7 @@ Fonti richiesta di Matteo Nista nella sessione di lavoro del 2026-12-19, commit 
 
 ## DEC-07 · Provare le palette sul sito con una barra temporanea
 
-**2026-12-19 · Accettata, temporanea**
+**2026-12-19 · Superata da [DEC-08](#dec-08--adottare-carta-e-nero-e-tenere-la-barra-delle-palette-in-sviluppo)**
 
 La palette va scelta guardando il sito vero, non campioni isolati.
 
@@ -121,3 +121,23 @@ Scelta la palette, i suoi valori vanno in `:root` e si tolgono barra, blocchi e 
 
 Fonti [PR #10](https://github.com/ShAdOwNeT88/site-antonio-iovine/pull/10), commit `3fce713` e
 [prova delle palette](../DESIGN.md#logo).
+
+## DEC-08 · Adottare Carta e nero e tenere la barra delle palette in sviluppo
+
+**2026-12-19 · Accettata** · Sostituisce [DEC-07](#dec-07--provare-le-palette-sul-sito-con-una-barra-temporanea)
+
+Provate le cinque palette sul sito, Antonio ha scelto Carta e nero: carta bianca, inchiostro
+quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle
+illustrazioni dei Servizi e dagli esiti della revisione.
+
+I valori di Carta e nero sono passati in `:root`; logo, favicon, icona Apple, immagine social e
+pagina 404 sono stati ridisegnati in bianco e nero, con la diagonale del logo grigia. Il blu
+originale resta come palette alternativa. La barra non si toglie: resta come strumento di
+sviluppo, visibile solo in locale o con `?colori`, per provare varianti sul sito vero.
+
+Le azioni hanno lo stesso nero del testo, quindi si riconoscono dalla forma (pulsante pieno,
+contorno, sottolineatura): link e voce corrente devono restare sottolineati. Se la palette
+cambia di nuovo, vanno aggiornati insieme `:root`, i file in `public/` e `DESIGN.md`.
+
+Fonti scelta di Antonio Iovine riferita da Matteo Nista il 2026-12-19 e
+[Colori](../DESIGN.md#colors).

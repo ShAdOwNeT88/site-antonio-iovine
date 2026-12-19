@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T16:34:07.000Z",
+  "generatedAt": "2026-12-18T23:59:11.000Z",
   "title": "Design System: Antonio Iovine",
   "extensions": {
     "colorMeta": {
@@ -9,183 +9,271 @@
         "displayName": "Carta",
         "canonical": "#ffffff",
         "cssVar": "--paper",
-        "oklch": "oklch(100.0% 0.000 90)",
+        "oklch": "oklch(100.0% 0.000 0)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a4a4a4",
-          "#cacaca",
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
           "#eeeeee"
         ]
       },
       "tint": {
         "role": "neutral",
-        "displayName": "Indaco sezione",
-        "canonical": "#f7f6fb",
+        "displayName": "Grigio caldo",
+        "canonical": "#f3f1ed",
         "cssVar": "--tint",
-        "oklch": "oklch(97.5% 0.007 295)",
+        "oklch": "oklch(95.9% 0.006 85)",
         "tonalRamp": [
-          "#0b0b0d",
-          "#222124",
-          "#3b3a3d",
-          "#555558",
-          "#77777b",
-          "#9b9b9e",
-          "#c4c3c7",
-          "#eeeef1"
+          "#070604",
+          "#1c1a18",
+          "#343330",
+          "#4e4d4a",
+          "#73716e",
+          "#9a9894",
+          "#c6c4c0",
+          "#f0eeea"
         ]
       },
       "ink": {
         "role": "primary",
-        "displayName": "Inchiostro indaco",
-        "canonical": "#181335",
+        "displayName": "Inchiostro",
+        "canonical": "#141414",
         "cssVar": "--ink",
-        "oklch": "oklch(21.5% 0.064 286)",
+        "oklch": "oklch(19.1% 0.000 0)",
         "tonalRamp": [
-          "#0a0819",
-          "#201e35",
-          "#383754",
-          "#535174",
-          "#74729b",
-          "#9897bc",
-          "#c1c0e1",
-          "#edecfe"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
       "ink-2": {
         "role": "neutral",
         "displayName": "Inchiostro secondario",
-        "canonical": "#575170",
+        "canonical": "#4f4f4f",
         "cssVar": "--ink-2",
-        "oklch": "oklch(45.3% 0.050 293)",
+        "oklch": "oklch(42.8% 0.000 0)",
         "tonalRamp": [
-          "#0c0916",
-          "#221f30",
-          "#3b374d",
-          "#56516c",
-          "#787292",
-          "#9c97b4",
-          "#c4c0da",
-          "#efecfe"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Viola azione (dal logo)",
-        "canonical": "#6035ff",
+        "displayName": "Nero azione",
+        "canonical": "#141414",
         "cssVar": "--accent",
-        "oklch": "oklch(52.8% 0.272 281)",
+        "oklch": "oklch(19.1% 0.000 0)",
         "tonalRamp": [
-          "#09002f",
-          "#1e0065",
-          "#3602a0",
-          "#4d23d4",
-          "#6953fe",
-          "#8c8bfe",
-          "#babefe",
-          "#ebedff"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
       "accent-hover": {
         "role": "primary",
-        "displayName": "Viola in hover",
-        "canonical": "#4a22e0",
+        "displayName": "Nero in hover",
+        "canonical": "#3a3a3a",
         "cssVar": "--accent-hover",
-        "oklch": "oklch(46.1% 0.256 279)",
+        "oklch": "oklch(34.8% 0.000 0)",
         "tonalRamp": [
-          "#080030",
-          "#1c0167",
-          "#31109d",
-          "#462ece",
-          "#6356ff",
-          "#878dfe",
-          "#b7bffe",
-          "#ebedfe"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
       "rule": {
         "role": "neutral",
         "displayName": "Filo",
-        "canonical": "#e1dfec",
+        "canonical": "#e2e0dc",
         "cssVar": "--rule",
-        "oklch": "oklch(90.9% 0.018 293)",
+        "oklch": "oklch(90.7% 0.006 85)",
         "tonalRamp": [
-          "#0b0a0f",
-          "#222127",
-          "#3b3941",
-          "#55545d",
-          "#777681",
-          "#9b9aa4",
-          "#c4c3cc",
-          "#eeedf5"
+          "#070604",
+          "#1c1a18",
+          "#343330",
+          "#4e4d4a",
+          "#73716e",
+          "#9a9894",
+          "#c6c4c0",
+          "#f0eeea"
         ]
       },
       "chip": {
         "role": "neutral",
         "displayName": "Gettone",
-        "canonical": "#efeef7",
+        "canonical": "#eceae6",
         "cssVar": "--chip",
-        "oklch": "oklch(95.2% 0.012 291)",
+        "oklch": "oklch(93.7% 0.006 85)",
         "tonalRamp": [
-          "#0b0b0e",
-          "#212125",
-          "#3a3a3f",
-          "#55545b",
-          "#77767e",
-          "#9b9aa1",
-          "#c4c3c9",
-          "#eeeef3"
+          "#070604",
+          "#1c1a18",
+          "#343330",
+          "#4e4d4a",
+          "#73716e",
+          "#9a9894",
+          "#c6c4c0",
+          "#f0eeea"
         ]
       },
       "selection": {
         "role": "neutral",
         "displayName": "Selezione",
-        "canonical": "#ded8fd",
-        "oklch": "oklch(89.9% 0.051 293)",
+        "canonical": "#e6e3dd",
+        "cssVar": "--selection",
+        "oklch": "oklch(91.6% 0.009 85)",
         "tonalRamp": [
-          "#0c0916",
-          "#221f31",
-          "#3b374e",
-          "#56516c",
-          "#787293",
-          "#9c97b4",
-          "#c4c0da",
-          "#efecfe"
+          "#070603",
+          "#1c1a16",
+          "#35332e",
+          "#4f4d48",
+          "#74716c",
+          "#9b9892",
+          "#c7c4be",
+          "#f1eee8"
         ]
       },
-      "logo-indigo": {
-        "role": "brand",
-        "displayName": "Indaco del logo (solo nel logo)",
-        "canonical": "#30189f",
-        "oklch": "oklch(35.8% 0.196 278)",
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Su inchiostro",
+        "canonical": "#ffffff",
+        "cssVar": "--on-ink",
+        "oklch": "oklch(100.0% 0.000 0)",
         "tonalRamp": [
-          "#080030",
-          "#190d5e",
-          "#2e2787",
-          "#4441b3",
-          "#6263e5",
-          "#858eff",
-          "#b6bffe",
-          "#ebedfe"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
-      "logo-cyan": {
-        "role": "brand",
-        "displayName": "Ciano del logo (solo nel logo)",
-        "canonical": "#18b6ff",
-        "oklch": "oklch(73.6% 0.157 237)",
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "Su inchiostro, secondario",
+        "canonical": "#c8c8c8",
+        "cssVar": "--on-ink-2",
+        "oklch": "oklch(83.3% 0.000 0)",
         "tonalRamp": [
-          "#000d17",
-          "#002538",
-          "#003f5d",
-          "#025c84",
-          "#0680b6",
-          "#35a6e3",
-          "#81cefe",
-          "#dff2fe"
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "rule-ink": {
+        "role": "neutral",
+        "displayName": "Filo su inchiostro",
+        "canonical": "#3a3a3a",
+        "cssVar": "--rule-ink",
+        "oklch": "oklch(34.8% 0.000 0)",
+        "tonalRamp": [
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "on-accent-2": {
+        "role": "neutral",
+        "displayName": "Su azione, secondario",
+        "canonical": "#d4d4d4",
+        "cssVar": "--on-accent-2",
+        "oklch": "oklch(87.0% 0.000 0)",
+        "tonalRamp": [
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "logo-ink": {
+        "role": "brand",
+        "displayName": "Nastro (solo nel logo)",
+        "canonical": "#141414",
+        "cssVar": "--logo-ink",
+        "oklch": "oklch(19.1% 0.000 0)",
+        "tonalRamp": [
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "logo-fold": {
+        "role": "brand",
+        "displayName": "Piega del nastro (solo nel logo)",
+        "canonical": "#000000",
+        "cssVar": "--logo-fold",
+        "oklch": "oklch(0.0% 0.000 0)",
+        "tonalRamp": [
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "logo-accent": {
+        "role": "brand",
+        "displayName": "Diagonale grigia (solo nel logo)",
+        "canonical": "#7a7a7a",
+        "cssVar": "--logo-accent",
+        "oklch": "oklch(58.0% 0.000 0)",
+        "tonalRamp": [
+          "#060606",
+          "#1b1b1b",
+          "#333333",
+          "#4d4d4d",
+          "#717171",
+          "#989898",
+          "#c4c4c4",
+          "#eeeeee"
         ]
       },
       "ok": {
@@ -195,14 +283,14 @@
         "cssVar": "--ok",
         "oklch": "oklch(52.1% 0.118 159)",
         "tonalRamp": [
-          "#001005",
-          "#003012",
-          "#004f2a",
-          "#007045",
-          "#3b9467",
-          "#6db78e",
-          "#9bdcb6",
-          "#dbf6e6"
+          "#000803",
+          "#012112",
+          "#003e24",
+          "#035c39",
+          "#1c8657",
+          "#4eae7d",
+          "#7cdca8",
+          "#c5fedc"
         ]
       },
       "ok-wash": {
@@ -212,14 +300,14 @@
         "cssVar": "--ok-wash",
         "oklch": "oklch(95.2% 0.017 163)",
         "tonalRamp": [
-          "#0a0b0b",
-          "#212523",
-          "#3c413e",
-          "#595f5c",
-          "#7a827e",
-          "#9ea7a2",
-          "#c2cec8",
-          "#eaf0ed"
+          "#020704",
+          "#141d18",
+          "#2b3630",
+          "#45504a",
+          "#69756f",
+          "#909c95",
+          "#bbc8c1",
+          "#e5f2eb"
         ]
       },
       "ok-line": {
@@ -229,14 +317,14 @@
         "cssVar": "--ok-line",
         "oklch": "oklch(83.1% 0.054 162)",
         "tonalRamp": [
-          "#070d0a",
-          "#182820",
-          "#31453b",
-          "#4b6457",
-          "#6a8978",
-          "#8aaf9b",
-          "#acd6c0",
-          "#e1f4ea"
+          "#000804",
+          "#002114",
+          "#153b2a",
+          "#305644",
+          "#547c68",
+          "#7ba38e",
+          "#a6d0ba",
+          "#cffae4"
         ]
       },
       "no": {
@@ -246,14 +334,14 @@
         "cssVar": "--no",
         "oklch": "oklch(53.9% 0.194 27)",
         "tonalRamp": [
-          "#1f0000",
-          "#570000",
-          "#810000",
-          "#ae161b",
-          "#d84640",
-          "#fa776c",
-          "#ffa599",
-          "#ffe0d9"
+          "#140000",
+          "#3a0002",
+          "#650207",
+          "#930811",
+          "#ca2d2c",
+          "#f95c53",
+          "#feaba2",
+          "#ffe9e6"
         ]
       },
       "no-wash": {
@@ -263,14 +351,14 @@
         "cssVar": "--no-wash",
         "oklch": "oklch(95.5% 0.016 22)",
         "tonalRamp": [
-          "#0c0b0b",
-          "#272323",
-          "#443e3e",
-          "#635c5b",
-          "#877e7d",
-          "#ada2a1",
-          "#d4c7c6",
-          "#f4ecec"
+          "#0b0404",
+          "#221817",
+          "#3b302f",
+          "#564a49",
+          "#7b6e6d",
+          "#a29594",
+          "#cfc0bf",
+          "#f9eae9"
         ]
       },
       "no-line": {
@@ -280,14 +368,82 @@
         "cssVar": "--no-line",
         "oklch": "oklch(83.3% 0.062 22)",
         "tonalRamp": [
-          "#100909",
-          "#311e1d",
-          "#513837",
-          "#745453",
-          "#9c7573",
-          "#c59795",
-          "#f0bbb8",
-          "#ffe8e6"
+          "#140001",
+          "#320c0d",
+          "#4e2524",
+          "#6b3f3e",
+          "#926361",
+          "#bc8a87",
+          "#eab5b2",
+          "#ffe8e7"
+        ]
+      },
+      "art-1": {
+        "role": "illustration",
+        "displayName": "Marrone (illustrazioni dei Servizi)",
+        "canonical": "#7a5634",
+        "cssVar": "--art-1",
+        "oklch": "oklch(48.4% 0.068 63)",
+        "tonalRamp": [
+          "#0d0400",
+          "#2a1400",
+          "#4b2a05",
+          "#674422",
+          "#8e6947",
+          "#b7906c",
+          "#e4bb96",
+          "#feebd9"
+        ]
+      },
+      "art-2": {
+        "role": "illustration",
+        "displayName": "Petrolio spento (illustrazioni dei Servizi)",
+        "canonical": "#3d6670",
+        "cssVar": "--art-2",
+        "oklch": "oklch(48.4% 0.049 215)",
+        "tonalRamp": [
+          "#00070b",
+          "#011f25",
+          "#0e3942",
+          "#2b545e",
+          "#507983",
+          "#76a0ab",
+          "#a1cdd8",
+          "#d3f6fe"
+        ]
+      },
+      "art-3": {
+        "role": "illustration",
+        "displayName": "Prugna (illustrazioni dei Servizi)",
+        "canonical": "#6b4f80",
+        "cssVar": "--art-3",
+        "oklch": "oklch(47.7% 0.083 310)",
+        "tonalRamp": [
+          "#0c0017",
+          "#260b37",
+          "#402552",
+          "#5b3f6f",
+          "#806496",
+          "#a88abf",
+          "#d4b6ed",
+          "#f5e9ff"
+        ]
+      },
+      "art-4": {
+        "role": "illustration",
+        "displayName": "Mattone (illustrazioni dei Servizi)",
+        "canonical": "#8a4646",
+        "cssVar": "--art-4",
+        "oklch": "oklch(47.9% 0.093 21)",
+        "tonalRamp": [
+          "#140001",
+          "#3a0007",
+          "#591a1d",
+          "#783636",
+          "#a15a5a",
+          "#cb817f",
+          "#fbacaa",
+          "#ffe8e7"
         ]
       }
     },
@@ -445,7 +601,7 @@
       "refersTo": "button-primary",
       "description": "Email: l'unica azione piena, sempre prima delle altre.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Email</a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #6035ff; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #6035ff; color: #ffffff; } .ds-btn-primary:hover { background: #4a22e0; border-color: #4a22e0; } .ds-btn-primary:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #141414; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #141414; color: #ffffff; } .ds-btn-primary:hover { background: #3a3a3a; border-color: #3a3a3a; } .ds-btn-primary:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "Secondary Button",
@@ -453,7 +609,7 @@
       "refersTo": "button-secondary",
       "description": "WhatsApp e LinkedIn alla pari, con freccia per il link esterno.",
       "html": "<div class=\"ds-actions\"><a class=\"ds-btn\" href=\"#\">WhatsApp <svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3.5 2.5h6v6M9.5 2.5l-7 7\"/></svg></a><a class=\"ds-btn\" href=\"#\">LinkedIn <svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3.5 2.5h6v6M9.5 2.5l-7 7\"/></svg></a></div>",
-      "css": ".ds-actions { display: flex; flex-wrap: wrap; gap: .625rem; } .ds-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #181335; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #ffffff; color: #181335; } .ds-btn:hover { background: #181335; color: #ffffff; } .ds-btn:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-btn:active { transform: translateY(1px); }"
+      "css": ".ds-actions { display: flex; flex-wrap: wrap; gap: .625rem; } .ds-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #141414; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #ffffff; color: #141414; } .ds-btn:hover { background: #141414; color: #ffffff; } .ds-btn:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-btn:active { transform: translateY(1px); }"
     },
     {
       "name": "Hero Identity",
@@ -461,7 +617,7 @@
       "refersTo": "hero-photo",
       "description": "Foto piccola e tonda accanto a nome e ruolo, sotto il titolo dell'hero: accompagna il nome, non è in primo piano.",
       "html": "<div class=\"ds-id\"><span class=\"ds-photo\"></span><p class=\"ds-name\">Antonio Iovine <span>Software Engineer freelance · Backend &amp; Mobile</span></p></div>",
-      "css": ".ds-id { display: flex; align-items: center; gap: 1rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; } .ds-photo { width: 64px; height: 64px; border-radius: 50%; background: #efeef7; flex: none; } .ds-name { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .ds-name span { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #575170; }"
+      "css": ".ds-id { display: flex; align-items: center; gap: 1rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; } .ds-photo { width: 64px; height: 64px; border-radius: 50%; background: #eceae6; flex: none; } .ds-name { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .ds-name span { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #4f4f4f; }"
     },
     {
       "name": "Method Step",
@@ -469,7 +625,7 @@
       "refersTo": "owner-chip",
       "description": "Una card per passo (paper, bordo rule, raggio 12px), chi se ne occupa in fondo con un pallino pieno (io) o vuoto (AI); la card dell'AI è tratteggiata e senza fondo. Sotto, la catena di cosa consegna ogni passo.",
       "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>2. Specifica</h3><p>Regole scritte prima di iniziare.</p><p class=\"ds-owner\"><span class=\"ds-dot\"></span>Decido io</p></li><li class=\"ds-step ds-ai\"><h3>3. Sviluppo</h3><p>Gli agenti AI scrivono codice e test.</p><p class=\"ds-owner\"><span class=\"ds-dot\"></span>Propone l'AI</p></li></ol>",
-      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 1rem; background: #f7f6fb; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #181335; line-height: 1.6; } .ds-step { display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.25rem; background: #fff; border: 1px solid #e1dfec; border-radius: 12px; } .ds-step h3 { margin: 0 0 .5rem; font-size: 1.25rem; } .ds-step p { margin: 0; color: #575170; } .ds-step .ds-owner { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.5rem; font-size: .8125rem; font-weight: 700; color: #181335; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; background: #181335; } .ds-ai { background: transparent; border: 1.5px dashed #575170; } .ds-ai .ds-owner { color: #575170; } .ds-ai .ds-dot { background: transparent; border: 1.5px solid #575170; }"
+      "css": ".ds-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 1rem; background: #f3f1ed; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #141414; line-height: 1.6; } .ds-step { display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.25rem; background: #fff; border: 1px solid #e2e0dc; border-radius: 12px; } .ds-step h3 { margin: 0 0 .5rem; font-size: 1.25rem; } .ds-step p { margin: 0; color: #4f4f4f; } .ds-step .ds-owner { display: flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.5rem; font-size: .8125rem; font-weight: 700; color: #141414; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; background: #141414; } .ds-ai { background: transparent; border: 1.5px dashed #4f4f4f; } .ds-ai .ds-owner { color: #4f4f4f; } .ds-ai .ds-dot { background: transparent; border: 1.5px solid #4f4f4f; }"
     },
     {
       "name": "Validation Verdicts",
@@ -485,7 +641,7 @@
       "refersTo": "tool-chip",
       "description": "Riga del registro: cartellino a sinistra, contenuto e tag dello stack a destra.",
       "html": "<div class=\"ds-ledger\"><dl class=\"ds-label\"><dd class=\"ds-years\">2022 - 2023</dd><dd>Università e istruzione</dd></dl><div><h3>Uniwhere</h3><p>App per tenere traccia del percorso universitario.</p><ul class=\"ds-tools\"><li>Android</li><li>RxJava</li></ul></div></div>",
-      "css": ".ds-ledger { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid #e1dfec; border-bottom: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; line-height: 1.6; } .ds-label { margin: 0; font-size: .9375rem; color: #575170; } .ds-label dd { margin: 0; } .ds-years { font-weight: 700; color: #181335; font-variant-numeric: tabular-nums; } .ds-ledger h3 { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; } .ds-ledger p { margin: 0 0 .75rem; color: #575170; } .ds-tools { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; } .ds-tools li { padding: .15rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; background: #ffffff; border: 1px solid #e1dfec; border-radius: 3px; }"
+      "css": ".ds-ledger { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid #e2e0dc; border-bottom: 1px solid #e2e0dc; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; line-height: 1.6; } .ds-label { margin: 0; font-size: .9375rem; color: #4f4f4f; } .ds-label dd { margin: 0; } .ds-years { font-weight: 700; color: #141414; font-variant-numeric: tabular-nums; } .ds-ledger h3 { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; } .ds-ledger p { margin: 0 0 .75rem; color: #4f4f4f; } .ds-tools { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; } .ds-tools li { padding: .15rem .5rem; font-family: var(--mono, \"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace); font-size: .8125rem; background: #ffffff; border: 1px solid #e2e0dc; border-radius: 3px; }"
     },
     {
       "name": "Header Navigation",
@@ -493,7 +649,7 @@
       "refersTo": "nav-link",
       "description": "Header bianco pieno con sezione corrente (aria-current) e pulsante Contatti a contorno.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\"><img src=\"/logo.svg\" alt=\"\" width=\"37\" height=\"24\" style=\"display:inline-block;vertical-align:middle;margin-right:.6rem\">Antonio Iovine</a><ul><li><a href=\"#\">Principi</a></li><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e1dfec; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #181335; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #181335; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #575170; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #181335; } .ds-nav ul a[aria-current] { color: #181335; text-decoration: underline; text-decoration-color: #6035ff; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: #6035ff; text-decoration: none; padding: .45rem .9rem; border: 2px solid #6035ff; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #6035ff; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #181335; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e2e0dc; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #141414; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #4f4f4f; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #141414; } .ds-nav ul a[aria-current] { color: #141414; text-decoration: underline; text-decoration-color: #141414; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: #141414; text-decoration: none; padding: .45rem .9rem; border: 2px solid #141414; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #141414; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
     },
     {
       "name": "Stack Timeline",
@@ -501,41 +657,42 @@
       "refersTo": "tool-chip",
       "description": "Lo stack nel tempo: una riga per tecnologia, barra piena ink se in uso oggi, solo contorno ink-2 se esperienza precedente.",
       "html": "<ul class=\"ds-tl\"><li><span>Kotlin</span><span class=\"ds-track\"><span class=\"ds-bar ds-now\" style=\"left:33%;width:67%\"></span></span><span>2019 – oggi</span></li><li><span>RxJava</span><span class=\"ds-track\"><span class=\"ds-bar\" style=\"left:33%;width:25%\"></span></span><span>2019 – 2021</span></li></ul>",
-      "css": ".ds-tl { list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #181335; } .ds-tl li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 6.5rem; gap: 1rem; align-items: center; padding: .4rem 0; border-top: 1px solid #e1dfec; } .ds-tl li > span:first-child { font-weight: 700; } .ds-tl li > span:last-child { font-size: .875rem; color: #575170; text-align: right; white-space: nowrap; } .ds-track { position: relative; height: .75rem; } .ds-bar { position: absolute; top: 0; bottom: 0; border: 1.5px solid #575170; border-radius: 2px; background: #ffffff; } .ds-bar.ds-now { background: #181335; border-color: #181335; }"
+      "css": ".ds-tl { list-style: none; margin: 0; padding: 0; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, sans-serif); color: #141414; } .ds-tl li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 6.5rem; gap: 1rem; align-items: center; padding: .4rem 0; border-top: 1px solid #e2e0dc; } .ds-tl li > span:first-child { font-weight: 700; } .ds-tl li > span:last-child { font-size: .875rem; color: #4f4f4f; text-align: right; white-space: nowrap; } .ds-track { position: relative; height: .75rem; } .ds-bar { position: absolute; top: 0; bottom: 0; border: 1.5px solid #4f4f4f; border-radius: 2px; background: #ffffff; } .ds-bar.ds-now { background: #141414; border-color: #141414; }"
     }
   ],
   "narrative": {
     "northStar": "Una persona, un metodo",
-    "overview": "Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo racconta chi fa cosa in ogni passo (\"Decido io\" / \"Propone l'AI\"), i Progetti e il Percorso danno la prova.\n\nLa palette viene dal logo (`public/logo.svg`): l'inchiostro e i neutri sono l'indaco del logo, scurito o quasi bianco; il viola del logo è il colore delle azioni (Email, Contatti, link, voce di menu corrente) e non fa altro. Verde significa approvato, rosso significa scartato, e compaiono solo negli esiti della verifica del Metodo. Il gradiente e il ciano vivono solo dentro il logo. La gerarchia la fanno il peso tipografico (Schibsted Grotesk fino a 800) e i filetti, non il colore né la profondità: niente gradienti, aloni, ombre, sezioni scure. Il monospazio (JetBrains Mono) resta solo nei tag dello stack.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito \"troppo tecnico\" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.",
+    "overview": "Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo mostra chi fa cosa con la revisione di una modifica (l'AI propone, Antonio approva o scarta), i Progetti e il Percorso danno la prova.\n\nDal 2026-12-19 la palette è **Carta e nero**, scelta da Antonio dopo averla provata sul sito: carta bianca, inchiostro quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione (verde e rosso). Anche il logo è in bianco e nero, con la diagonale grigia.\n\n**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio \"sezioni monotone, muri di testo, tutte con lo stesso stile\"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia scura (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia scura di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito \"troppo tecnico\" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.",
     "keyCharacteristics": [
-      "Carta bianca (`paper`) e inchiostro indaco notte (`ink`); sezioni alternate appena tinte d'indaco (`tint`), mai scure.",
-      "Viola del logo (`accent`) solo per le azioni; il logo, con il suo gradiente e il ciano, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.",
-      "Verde (`ok`) e rosso (`no`) con funzione unica: gli esiti Approvato e Scartato del passo Verifica.",
+      "Carta bianca (`paper`) e inchiostro quasi nero (`ink`); sezioni in grigio caldo (`tint`) e due fasce piene in nero (Metodo e Contatti), il colore del marchio e non un tema scuro.",
+      "Le azioni usano lo stesso nero (`accent`): le distingue la forma (pulsante pieno, contorno, sottolineatura), non il colore. Il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.",
+      "Verde (`ok`) e rosso (`no`) con funzione unica: la revisione del Metodo (righe aggiunte e tolte, esiti Approvato e Scartato, \"Pronta per il rilascio\").",
       "Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.",
       "Foto piccola (64px, tonda) accanto al nome, mai in primo piano.",
       "Filetti di 1px (`rule`) e di 2px in inchiostro come struttura; angoli quasi vivi (2–4px).",
+      "Nessuna sezione ripete la composizione di un'altra.",
       "Monospazio solo per i tag dello stack."
     ],
     "rules": [
       {
         "name": "La Regola del Giudizio",
         "section": "colors",
-        "body": "Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (oggi solo gli esiti del passo Verifica); un uso decorativo è un errore."
+        "body": "Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (oggi solo la revisione del Metodo); un uso decorativo è un errore."
       },
       {
         "name": "La Regola dell'Azione",
         "section": "colors",
-        "body": "Il viola (`accent`) indica dove si agisce: pulsante principale, \"Contatti\", link, voce corrente. Mai su titoli, fondi di sezione, filetti o decorazioni."
+        "body": "Il colore d'azione (`accent`, in Carta e nero lo stesso nero dell'inchiostro) indica dove si agisce, e con il nero lo si riconosce dalla forma (pieno, contorno, sottolineatura di 2px): pulsante principale, \"Contatti\", link, voce corrente, e la fascia dell'invito in fondo ai Servizi, che è tutta un'azione. Unica eccezione, dal 2026-12-19: le illustrazioni del bento dei Servizi, dove l'azione e le sue tinte disegnano ciò che il servizio fa (l'app, il clic, il team), come nel riferimento scelto da Matteo. Mai su titoli, altri fondi di sezione, filetti o altre decorazioni."
       },
       {
         "name": "La Regola del Logo",
         "section": "colors",
-        "body": "Il gradiente e il ciano esistono solo dentro il logo. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione."
+        "body": "Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione."
       },
       {
         "name": "La Regola della Carta",
         "section": "colors",
-        "body": "Niente gradienti, aloni o sezioni scure nella pagina. L'unica variazione di fondo tra sezioni è `tint`."
+        "body": "Niente gradienti, aloni o temi scuri. Le variazioni di fondo tra sezioni sono `tint` e, solo per Metodo e Contatti, la fascia piena `ink`: il nero del marchio, non uno sfondo scuro qualsiasi. Sulle fasce valgono `on-ink`, `on-ink-2` e `rule-ink`; `accent` non ci va, perché su `ink` non si distingue: lì il pulsante principale è bianco."
       },
       {
         "name": "La Regola del Monospazio",
@@ -550,7 +707,7 @@
       {
         "name": "La Regola del Foglio",
         "section": "elevation",
-        "body": "Niente ombre, gradienti, glow o sezioni scure. Se un elemento deve emergere, lo fanno peso, filetto o un fondo tinto con significato."
+        "body": "Niente ombre, gradienti o glow; le sole sezioni scure sono le due fasce `ink`. Se un elemento deve emergere, lo fanno peso, filetto o un fondo tinto con significato."
       },
       {
         "name": "La Regola del Bordo Pieno",
@@ -559,19 +716,21 @@
       }
     ],
     "dos": [
-      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: gli esiti del passo Verifica.",
-      "Do aprire ogni sezione con l'`h2` (Headline, 800, -0.03em) senza nulla sopra.",
-      "Do spiegare il metodo a parole, per chi non è tecnico: chi fa cosa, e perché. I dettagli tecnici stanno nei tag dello stack dei progetti e delle competenze.",
-      "Do usare il viola `accent` (#6035ff) solo per le azioni: pulsante principale, \"Contatti\", link testuali, voce di menu corrente.",
+      "Do usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: la revisione del Metodo.",
+      "Do aprire ogni sezione con l'`h2` (Headline, 800, -0.035em) senza nulla sopra.",
+      "Do spiegare il metodo per chi non è tecnico: chi fa cosa, e perché; nella revisione il senso sta nei commenti, scritti a parole, e il nome Spec-Driven Development compare solo dopo la spiegazione. I dettagli tecnici stanno nei tag dello stack dei progetti e delle competenze.",
+      "Do usare `accent` (#141414) per le azioni, riconoscibili dalla forma: pulsante principale pieno, \"Contatti\", link testuali sottolineati, voce di menu corrente.",
       "Do tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, senza indirizzo in chiaro né pulsante di copia; ogni invito al contatto porta a `#contatti`.",
-      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza `paper` / `tint` (Metodo tinta, Servizi carta, Progetti tinta, Percorso carta, Competenze tinta; senza Percorso, Competenze torna carta).",
-      "Do usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--accent`, `--accent-hover`, `--ok*`, `--no*`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.",
+      "Do costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza dei fondi (Metodo fascia `ink`, Servizi tinta con la fascia `accent` in fondo, Progetti tinta, Percorso carta, Competenze tinta, Contatti fascia `ink`; senza Percorso, Competenze torna carta).",
+      "Do dare a ogni sezione una composizione sua: se una sezione nuova ripete la forma di un'altra, la pagina torna monotona.",
+      "Do usare le variabili di `:root` (`--paper`, `--tint`, `--ink`, `--ink-2`, `--rule`, `--chip`, `--selection`, `--accent`, `--accent-hover`, `--ok*`, `--no*`, `--on-ink`, `--on-ink-2`, `--rule-ink`, `--on-accent`, `--on-accent-2`, `--accent-text`, `--sans`, `--mono`, `--ease`, `--header-h`) invece di valori scritti a mano.",
       "Do mantenere pulsanti alti almeno 48px, il toggle del menu a 44px, il focus a 3px `ink` e lo stato finale statico con `prefers-reduced-motion`.",
       "Do scrivere in registro impersonale verso il visitatore e in prima persona per Antonio."
     ],
     "donts": [
-      "Don't usare gradienti, aloni, `box-shadow`, `backdrop-filter` o sezioni scure: il gradiente esiste solo dentro il logo.",
-      "Don't usare il ciano del logo fuori dal logo (2,3:1 su bianco), né il viola su titoli, fondi di sezione o decorazioni.",
+      "Don't usare gradienti, aloni, `box-shadow` o `backdrop-filter`, né sezioni scure oltre alle due fasce `ink` (Metodo e Contatti).",
+      "Don't usare `accent` sulle fasce `ink`: lì l'azione principale è bianca.",
+      "Don't dare al sito un colore proprio su titoli, fondi di sezione o decorazioni: il colore viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione.",
       "Don't ricolorare, deformare o ingrandire il logo come decorazione di sezione.",
       "Don't usare il verde o il rosso come decorazione, accento di marca o stato generico.",
       "Don't mettere occhielli, kicker o etichette sopra i titoli.",

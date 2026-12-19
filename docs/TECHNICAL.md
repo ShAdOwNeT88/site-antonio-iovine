@@ -50,14 +50,20 @@ Metodo, al bento dei Servizi, alla sezione Progetti, al percorso e al grafico. L
 Servizi e Progetti girano in ciclo solo dopo `in`; nei Progetti si muove solo quella del progetto
 scelto. Senza animazioni ogni illustrazione mostra la sua scena finale, ferma.
 
-## Prova delle palette
+## Palette e barra di prova
 
-[palette.ts](../src/app/palette.ts) elenca le cinque palette e decide quando la prova è attiva:
-in locale o con `?colori` nell'indirizzo. La [barra](../src/app/sections/palette-bar.ts) compare
+Le variabili di `:root` in `styles.scss` sono la palette del sito, Carta e nero. Gli stessi valori
+sono scritti a mano in [404.html](../public/404.html), nel [logo](../public/logo.svg) e nel
+[favicon](../public/favicon.svg); `favicon.ico`, `apple-touch-icon.png` e `og-image.png` sono
+immagini ricavate da questi file e vanno rigenerate se cambiano.
+
+[palette.ts](../src/app/palette.ts) elenca le cinque palette (la prima, `neutro`, è quella del
+sito) e decide quando la prova è attiva: in locale o con `?colori` nell'indirizzo. La [barra](../src/app/sections/palette-bar.ts) compare
 dopo il primo rendering nel browser, quindi non è nell'HTML prerenderizzato. La scelta imposta
 `data-colore` su `<html>` e resta in `localStorage` (`ai-colore`); uno script in
 [index.html](../src/index.html) la riapplica prima che la pagina compaia. I valori sono i blocchi
-`html[data-colore]` di `styles.scss`, che sovrascrivono le variabili di `:root`.
+`html[data-colore]` di `styles.scss`, che sovrascrivono le variabili di `:root`; `neutro` non ha
+un blocco perché coincide con `:root`.
 
 ## Sviluppo e pubblicazione
 

@@ -3,14 +3,14 @@ name: Antonio Iovine
 description: Sito one-page di un Software Engineer Backend & Mobile; una persona e un metodo raccontati in linguaggio semplice, per chi cerca un freelance.
 colors:
   paper: "#ffffff"
-  tint: "#f5f6fa"
-  ink: "#191970"
-  ink-2: "#36454f"
-  rule: "#dbe0e6"
-  chip: "#e8ecf1"
-  selection: "#dce1ff"
-  accent: "#0000ff"
-  accent-hover: "#1919a0"
+  tint: "#f3f1ed"
+  ink: "#141414"
+  ink-2: "#4f4f4f"
+  rule: "#e2e0dc"
+  chip: "#eceae6"
+  selection: "#e6e3dd"
+  accent: "#141414"
+  accent-hover: "#3a3a3a"
   ok: "#0a7d4f"
   ok-wash: "#e6f3ec"
   ok-line: "#a9d3bd"
@@ -18,11 +18,11 @@ colors:
   no-wash: "#fbeceb"
   no-line: "#eeb9b6"
   on-ink: "#ffffff"
-  on-ink-2: "#c3c7ea"
-  rule-ink: "#3d3d92"
-  on-accent-2: "#d6d9ff"
+  on-ink-2: "#c8c8c8"
+  rule-ink: "#3a3a3a"
+  on-accent-2: "#d4d4d4"
   on-accent: "#ffffff"
-  accent-text: "#0000ff"
+  accent-text: "#141414"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
@@ -217,15 +217,15 @@ components:
 
 Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo mostra chi fa cosa con la revisione di una modifica (l'AI propone, Antonio approva o scarta), i Progetti e il Percorso danno la prova.
 
-Il nastro originale usa blu notte, piega scura e barra blu puro. Verde e rosso distinguono gli esiti della verifica.
+Dal 2026-12-19 la palette è **Carta e nero**, scelta da Antonio dopo averla provata sul sito: carta bianca, inchiostro quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione (verde e rosso). Anche il logo è in bianco e nero, con la diagonale grigia.
 
-**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio "sezioni monotone, muri di testo, tutte con lo stesso stile"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia blu notte (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.
+**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio "sezioni monotone, muri di testo, tutte con lo stesso stile"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia scura (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia scura di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.
 
 Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito "troppo tecnico" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.
 
 **Key Characteristics:**
-- Carta bianca (`paper`) e inchiostro blu notte (`ink`); sezioni alternate grigio freddo (`tint`) e due fasce piene in blu notte (Metodo e Contatti), il colore del marchio e non un tema scuro.
-- Blu puro (`accent`) solo per le azioni; il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.
+- Carta bianca (`paper`) e inchiostro quasi nero (`ink`); sezioni in grigio caldo (`tint`) e due fasce piene in nero (Metodo e Contatti), il colore del marchio e non un tema scuro.
+- Le azioni usano lo stesso nero (`accent`): le distingue la forma (pulsante pieno, contorno, sottolineatura), non il colore. Il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.
 - Verde (`ok`) e rosso (`no`) con funzione unica: la revisione del Metodo (righe aggiunte e tolte, esiti Approvato e Scartato, "Pronta per il rilascio").
 - Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.
 - Foto piccola (64px, tonda) accanto al nome, mai in primo piano.
@@ -235,14 +235,14 @@ Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro s
 
 ## Colors
 
-Carta bianca, carbone e blu puro.
+Carta bianca e nero. Il colore viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione.
 
 ### Primary
-- **Inchiostro blu notte** (#191970, `ink`): testo principale, titoli (la seconda riga dell'`h1`), contorni dei pulsanti secondari e loro hover pieno, filetti di 2px sopra aree e contatti, anello di focus.
-- **Due ruoli per il colore d'azione.** `accent` è il colore dei fondi pieni (pulsante principale, "Contatti" in hover e quando è la sezione corrente, fascia dell'invito) e sopra ci va `on-accent`; `accent-text` è lo stesso colore quando fa da testo, contorno o sottolineatura sulla carta (link, "Contatti", voce corrente). Con il blu coincidono; servono separati perché un colore d'azione chiaro (un giallo) non si legge come testo sulla carta.
-- **Blu azione** (#0000ff, `accent`): il blu puro. Pulsante principale pieno (Email, anche nella 404), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`), sottolineatura della voce di menu corrente. Testo bianco.
-- **Blu in hover** (#1919a0, `accent-hover`): solo l'hover del pulsante principale.
-- **Nastro** blu notte con piega scura e diagonale blu puro.
+- **Inchiostro** (#141414, `ink`): testo principale, titoli (la seconda riga dell'`h1`), contorni dei pulsanti secondari e loro hover pieno, filetti di 2px sopra aree e contatti, anello di focus.
+- **Due ruoli per il colore d'azione.** `accent` è il colore dei fondi pieni (pulsante principale, "Contatti" in hover e quando è la sezione corrente, fascia dell'invito) e sopra ci va `on-accent`; `accent-text` è lo stesso colore quando fa da testo, contorno o sottolineatura sulla carta (link, "Contatti", voce corrente). In Carta e nero coincidono; servono separati perché nella barra delle palette (vedi Logo) un colore d'azione chiaro (un giallo) non si legge come testo sulla carta.
+- **Nero azione** (#141414, `accent`): lo stesso nero dell'inchiostro. Pulsante principale pieno (Email, anche nella 404), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`, sempre sottolineati), sottolineatura della voce di menu corrente. Testo bianco.
+- **Nero in hover** (#3a3a3a, `accent-hover`): solo l'hover del pulsante principale.
+- **Nastro** nero con piega #000000 e diagonale grigia #7a7a7a.
 
 ### Secondary
 - **Approvato** (#0a7d4f, `ok`): testo e segno di spunta dell'esito "Approvato" e righe aggiunte nella revisione del Metodo, su **Velo approvato** (#e6f3ec, `ok-wash`) con bordo **Filo approvato** (#a9d3bd, `ok-line`).
@@ -252,26 +252,26 @@ Carta bianca, carbone e blu puro.
 
 ### Neutral
 - **Carta** (#ffffff, `paper`): sfondo della pagina, dell'header, dei pulsanti secondari, dei cartellini "Decido io" e dei tag dello stack. È anche il `theme-color`.
-- **Grigio chiaro** (#f5f6fa, `tint`): sezioni alternate (Metodo, Progetti e, quando c'è il Percorso, Competenze).
-- **Inchiostro secondario** (#36454f, `ink-2`): prima riga dell'`h1`, paragrafi, didascalie, cerchio tratteggiato dell'agente AI e numeri di riga della revisione, link di navigazione a riposo, cartellini del registro, footer, colore della scrollbar. Saturazione bassa: sul testo lungo un blu-viola più saturo affatica e somiglia a un link.
-- **Filo** (#dbe0e6, `rule`): filetti tra righe, bordi della scheda della revisione, bordo dell'header dopo lo scroll, bordi dei tag dello stack.
-- **Gettone** (#e8ecf1, `chip`): fondo del cartellino "Propone l'AI" e segnaposto della foto mentre carica.
-- **Selezione** (#dce1ff, `selection`): `::selection` e hover del pulsante principale sulle fasce blu notte.
+- **Grigio caldo** (#f3f1ed, `tint`): fondo di Servizi, Progetti e, quando c'è il Percorso, Competenze.
+- **Inchiostro secondario** (#4f4f4f, `ink-2`): prima riga dell'`h1`, paragrafi, didascalie, cerchio tratteggiato dell'agente AI e numeri di riga della revisione, link di navigazione a riposo, cartellini del registro, footer, colore della scrollbar. Grigio neutro (8:1 sulla carta, 7:1 su `tint`): stacca la prima riga dell'`h1` e i paragrafi dal nero dei titoli.
+- **Filo** (#e2e0dc, `rule`): filetti tra righe, bordi della scheda della revisione, bordo dell'header dopo lo scroll, bordi dei tag dello stack.
+- **Gettone** (#eceae6, `chip`): fondo del cartellino "Propone l'AI" e segnaposto della foto mentre carica.
+- **Selezione** (#e6e3dd, `selection`): `::selection` e hover del pulsante principale sulle fasce scure.
 
-### Fasce blu notte
+### Fasce scure
 - **Su inchiostro** (#ffffff, `on-ink`): titoli, testo forte, pulsanti e filetti di 2px sulle fasce `ink`.
-- **Su inchiostro, secondario** (#c3c7ea, `on-ink-2`): paragrafi sulle fasce (contrasto 9:1 su `ink`).
-- **Filo su inchiostro** (#3d3d92, `rule-ink`): filetti sottili sulle fasce.
-- **Su blu azione, secondario** (#d6d9ff, `on-accent-2`): il testo sotto la frase della fascia dell'invito nei Servizi (contrasto 6:1 su `accent`).
+- **Su inchiostro, secondario** (#c8c8c8, `on-ink-2`): paragrafi sulle fasce (contrasto 11:1 su `ink`).
+- **Filo su inchiostro** (#3a3a3a, `rule-ink`): filetti sottili sulle fasce.
+- **Su azione, secondario** (#d4d4d4, `on-accent-2`): il testo sotto la frase della fascia dell'invito nei Servizi (contrasto 12:1 su `accent`).
 
 ### Named Rules
 **La Regola del Giudizio.** Verde vuol dire approvato, rosso vuol dire scartato, e nient'altro. Ogni uso di `ok` o `no` deve commentare una decisione di revisione (oggi solo la revisione del Metodo); un uso decorativo è un errore.
 
-**La Regola dell'Azione.** Il blu (`accent`) indica dove si agisce: pulsante principale, "Contatti", link, voce corrente, e la fascia dell'invito in fondo ai Servizi, che è tutta un'azione. Unica eccezione, dal 2026-12-19: le illustrazioni del bento dei Servizi, dove l'azione e le sue tinte disegnano ciò che il servizio fa (l'app, il clic, il team), come nel riferimento scelto da Matteo. Mai su titoli, altri fondi di sezione, filetti o altre decorazioni.
+**La Regola dell'Azione.** Il colore d'azione (`accent`, in Carta e nero lo stesso nero dell'inchiostro) indica dove si agisce, e con il nero lo si riconosce dalla forma (pieno, contorno, sottolineatura di 2px): pulsante principale, "Contatti", link, voce corrente, e la fascia dell'invito in fondo ai Servizi, che è tutta un'azione. Unica eccezione, dal 2026-12-19: le illustrazioni del bento dei Servizi, dove l'azione e le sue tinte disegnano ciò che il servizio fa (l'app, il clic, il team), come nel riferimento scelto da Matteo. Mai su titoli, altri fondi di sezione, filetti o altre decorazioni.
 
 **La Regola del Logo.** Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione.
 
-**La Regola della Carta.** Niente gradienti, aloni o temi scuri. Le variazioni di fondo tra sezioni sono `tint` e, solo per Metodo e Contatti, la fascia piena `ink`: il colore del marchio, non uno sfondo scuro qualsiasi. Sulle fasce valgono `on-ink`, `on-ink-2` e `rule-ink`; il blu `accent` non ci va, perché su `ink` non si legge: lì il pulsante principale è bianco.
+**La Regola della Carta.** Niente gradienti, aloni o temi scuri. Le variazioni di fondo tra sezioni sono `tint` e, solo per Metodo e Contatti, la fascia piena `ink`: il nero del marchio, non uno sfondo scuro qualsiasi. Sulle fasce valgono `on-ink`, `on-ink-2` e `rule-ink`; `accent` non ci va, perché su `ink` non si distingue: lì il pulsante principale è bianco.
 
 ## Typography
 
@@ -333,12 +333,12 @@ Angoli quasi vivi e coerenti: 12px sulle schede del bento dei Servizi e sulla sc
 ## Components
 
 ### Buttons
-Rettangoli decisi: il blu puro per l'azione principale, inchiostro su carta per le altre.
+Rettangoli decisi: nero pieno per l'azione principale, contorno nero su carta per le altre.
 - **Primary** (`.btn.btn-primary`): fondo `accent`, testo `paper`, peso 700, bordo 2px `accent`, raggio 4px, altezza minima 48px, padding 0.7rem 1.25rem. Hover `accent-hover` (fondo e bordo). È sempre e solo Email.
 - **Secondary** (`.btn`): fondo `paper`, testo e bordo 2px `ink`; hover invertito (fondo `ink`, testo `paper`). WhatsApp e LinkedIn, alla pari, con una freccia SVG di 12px per il link esterno e testo `sr-only` "(si apre in una nuova scheda)".
 - Active: abbassamento di 1px. Focus: anello globale di 3px `ink` con offset 3px. Nessuno stato disabled.
-- **Sulle fasce blu notte** (`.section-ink .btn`): il principale diventa bianco pieno con testo `ink` (hover `selection`), i secondari contorno e testo bianchi (hover pieno bianco, testo `ink`). Il blu `accent` su `ink` non si distinguerebbe dal fondo.
-- **Link testuale** (`.link`): peso 700, testo `accent`, sottolineatura 2px (la sottolineatura resta: blu e inchiostro si distinguono soprattutto per luminosità); per esempio il link a LinkedIn nella testata dei Progetti.
+- **Sulle fasce scure** (`.section-ink .btn`): il principale diventa bianco pieno con testo `ink` (hover `selection`), i secondari contorno e testo bianchi (hover pieno bianco, testo `ink`). `accent` su `ink` non si distinguerebbe dal fondo.
+- **Link testuale** (`.link`): peso 700, testo `accent`, sottolineatura 2px (la sottolineatura resta: con Carta e nero è il segno che distingue il link dal testo); per esempio il link a LinkedIn nella testata dei Progetti.
 
 ### Hero
 - **Titolo** (`.hero-title`): `h1` in due righe (`.hero-premise` in 700 `ink-2`, `.hero-claim` in `ink`), Display.
@@ -355,7 +355,7 @@ Il Metodo sta su una fascia `ink` a tutta larghezza: è il punto più forte dell
 
 ### Servizi
 Dal 2026-12-19 un **bento** come quello di riferimento indicato da Matteo (21st.dev, "animated bento features"): prima i servizi erano un elenco con il titolo fermo a lato, lo stesso effetto allo scorrimento del Metodo. Sezione su `tint`, titolo centrato, schede `paper` con bordo 1px `rule` e raggio 12px (più morbido del resto del sito, come nel riferimento), senza ombre. Ogni scheda (`.bento-card`) apre con un'**illustrazione animata** alta 14rem (`.art`, `aria-hidden`), poi il titolo (`h3` 1.25rem 800), per chi è (0.875rem 700 `ink-2`) e il testo `ink-2`. Le scritte delle illustrazioni sono in `services[].art` di `content.ts`, tutte di esempio.
-- **Colori:** solo dalla palette, così le illustrazioni la seguono: `accent` con `on-accent` per gli elementi pieni (l'app, il pulsante, il team, le etichette kt), `ink` per la domanda, due tinte dell'azione, `--halo` (18% su carta, gli aloni) e `--soft` (8%, l'arco). Dal 2026-12-19, per dare colore come nel riferimento, ogni palette ha anche **quattro colori delle illustrazioni** (`--art-1…4`, usati solo qui e assegnati a giro): tessere delle tecnologie piene con il simbolo bianco; documenti, riferimenti, store e voci del team come pillole con la tinta chiara del colore (12%), bordo al 30% e testo scuro dello stesso colore; i fili del team percorsi dal colore della loro voce. Niente verde né rosso, che restano ad Approvato e Scartato; ogni colore regge il testo sulla sua tinta e il bianco sopra oltre 4.5:1 in tutte e cinque le palette. Blu notte: viola #6a3fd0, petrolio #0e7490, ambra #b45309, magenta #be185d. Simboli a tratto da Lucide (`sections/glyph.ts`), icone delle tecnologie come maschere (anche Apple per iOS, da Simple Icons).
+- **Colori:** solo dalla palette, così le illustrazioni la seguono: `accent` con `on-accent` per gli elementi pieni (l'app, il pulsante, il team, le etichette kt), `ink` per la domanda, due tinte dell'azione, `--halo` (18% su carta, gli aloni) e `--soft` (8%, l'arco). Dal 2026-12-19, per dare colore come nel riferimento, ogni palette ha anche **quattro colori delle illustrazioni** (`--art-1…4`, usati solo qui e assegnati a giro): tessere delle tecnologie piene con il simbolo bianco; documenti, riferimenti, store e voci del team come pillole con la tinta chiara del colore (12%), bordo al 30% e testo scuro dello stesso colore; i fili del team percorsi dal colore della loro voce. Niente verde né rosso, che restano ad Approvato e Scartato; ogni colore regge il testo sulla sua tinta e il bianco sopra oltre 4.5:1 in tutte e cinque le palette. Carta e nero: marrone #7a5634, petrolio spento #3d6670, prugna #6b4f80, mattone #8a4646. Simboli a tratto da Lucide (`sections/glyph.ts`), icone delle tecnologie come maschere (anche Apple per iOS, da Simple Icons).
 - **Sviluppo di app Android** (`stack`): l'app Android al centro, piena `accent` con alone `--halo`, e dietro un nastro di tessere `ink` con le tecnologie che scorre e sfuma ai lati (unica sfumatura del sito: è una maschera, non un colore).
 - **Aggiornamento** (`migrate`): "L'app resta pubblicabile" con un punto `accent`, e quattro parti dell'app che passano da `java` (grigio) a `kt` (pieno `accent`) una alla volta, ognuna con la sua spunta.
 - **Prima versione** (`launch`): il cursore arriva sul pulsante "Pubblica la prima versione" e clicca; compaiono Android e iOS con la spunta.
@@ -385,12 +385,12 @@ Aree (`.area`) con filetto superiore di 2px `ink`, titolo, testo (60ch) e tag de
 **Lo stack nel tempo** (`.timeline`), sotto le aree: sottotitolo `h3` Title, legenda (campioni 1.5rem × 0.625rem) e una riga per tecnologia (`.tl-row`, filetto `rule`, hover su `chip`): icona della tecnologia (16px; uno spazio vuoto della stessa misura se non c'è, così i nomi restano allineati) e nome in 700, binario con la barra (alta 0.75rem, raggio 2px) e anni in Small `ink-2` con cifre tabulari, allineati a destra e mai a capo. Una colonna per anno, dal primo anno di `stackTimeline` all'anno della build. **In uso oggi**: barra piena `ink`; **esperienza precedente**: solo contorno 1.5px `ink-2` su `paper`. La differenza sta nel riempimento e non nel colore, quindi si legge anche senza distinguere i colori e in stampa. Righe verticali `rule` a ogni etichetta dell'asse (ogni due anni; sotto i 600px solo una ogni quattro anni ha il testo). Il nome dei progetti dove ho usato la tecnologia è nel `title` della riga e nel testo per i lettori di schermo. Colonne: 11.5rem / 1fr / 7rem, sotto i 600px 7.25rem / 1fr / 5.25rem.
 
 ### Logo
-`public/logo.svg` (436 x 280) conserva il nastro originale con piega #101044 e diagonale #0000ff.
+`public/logo.svg` (436 x 280) è il nastro in bianco e nero: corpo #141414, piega #000000 e diagonale grigia #7a7a7a, gli stessi valori di `--logo-ink`, `--logo-fold` e `--logo-accent`. Il disegno originale in blu (#191970, #101044, #0000ff) resta come palette "Blu notte e blu" nella barra.
 - **Header:** prima del nome, alto 24px, gap 0.6rem, decorativo (il nome scritto accanto fa da testo del link).
 - **Footer:** marchio di 18px prima delle voci.
 - Nell'header e nel footer il logo è scritto nella pagina (`src/app/logo.ts`, `<svg appLogo>`, `aria-hidden`), con i colori presi da `--logo-ink`, `--logo-fold` e `--logo-accent`: gli stessi di `public/logo.svg`, che resta il file per la 404 e le icone.
 
-**Prova delle palette (temporanea, dal 2026-12-19).** Una barra in basso (`src/app/sections/palette-bar.ts`, come nella demo di Benedetto Auto) prova cinque palette sul sito vero: il blu di oggi, vermiglio, grafite e giallo, bosco e arancio, carta e nero. Compare solo in locale o con `?colori` nell'indirizzo; i valori sono i blocchi `html[data-colore]` di `styles.scss`. Scelta la palette, i suoi valori vanno in `:root` (e in questo file), e barra, blocchi e script in `index.html` si tolgono.
+**Barra delle palette (strumento di sviluppo, dal 2026-12-19).** Una barra in basso (`src/app/sections/palette-bar.ts`) prova cinque palette sul sito vero: Carta e nero (quella del sito), blu notte e blu (il logo originale), vermiglio, grafite e giallo, bosco e arancio. Compare solo in locale o con `?colori` nell'indirizzo; i valori sono i blocchi `html[data-colore]` di `styles.scss`, che sovrascrivono `:root`. Se la palette del sito cambia, i nuovi valori vanno in `:root` e in questo file, e vanno ridisegnati logo, 404, icone e immagine social.
 - **404:** sopra il titolo, 36px. Sotto il testo due pulsanti: "Pagina iniziale" pieno `accent` e "Contatti" (`/#contatti`) a contorno `ink`, per chi arriva da un link vecchio e vuole scrivere.
 - **Icone:** `favicon.svg` (stesso disegno su un riquadro bianco arrotondato, che lo tiene leggibile anche sulle barre delle schede scure), `favicon.ico` (16/32/48 px, di riserva) e `apple-touch-icon.png` (180px su bianco), tutte generate dal logo.
 - **Immagine social** — `og-image.png` (1200×630) riprende il titolo dell’hero su bianco. Logo e nome in alto, prima frase in `ink-2` e seconda in `ink`. Un filetto di 2px separa il titolo dal ruolo e da “Kotlin · Android · AI”.
@@ -423,7 +423,7 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 - **Do** usare `ok` (#0a7d4f) e `no` (#c62828), con i loro `-wash` e `-line`, solo per commentare una decisione approvata o scartata: la revisione del Metodo.
 - **Do** aprire ogni sezione con l'`h2` (Headline, 800, -0.035em) senza nulla sopra.
 - **Do** spiegare il metodo per chi non è tecnico: chi fa cosa, e perché; nella revisione il senso sta nei commenti, scritti a parole, e il nome Spec-Driven Development compare solo dopo la spiegazione. I dettagli tecnici stanno nei tag dello stack dei progetti e delle competenze.
-- **Do** usare il blu `accent` (#0000ff) solo per le azioni: pulsante principale, "Contatti", link testuali, voce di menu corrente.
+- **Do** usare `accent` (#141414) per le azioni, riconoscibili dalla forma: pulsante principale pieno, "Contatti", link testuali sottolineati, voce di menu corrente.
 - **Do** tenere Email come pulsante pieno `accent` delle azioni di contatto e WhatsApp e LinkedIn come pulsanti secondari alla pari, senza indirizzo in chiaro né pulsante di copia; ogni invito al contatto porta a `#contatti`.
 - **Do** costruire la struttura con filetti (1px `rule`, 2px `ink`) e l'alternanza dei fondi (Metodo fascia `ink`, Servizi tinta con la fascia `accent` in fondo, Progetti tinta, Percorso carta, Competenze tinta, Contatti fascia `ink`; senza Percorso, Competenze torna carta).
 - **Do** dare a ogni sezione una composizione sua: se una sezione nuova ripete la forma di un'altra, la pagina torna monotona.
@@ -433,8 +433,8 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 
 ### Don't:
 - **Don't** usare gradienti, aloni, `box-shadow` o `backdrop-filter`, né sezioni scure oltre alle due fasce `ink` (Metodo e Contatti).
-- **Don't** usare il blu `accent` sulle fasce `ink`: lì l'azione principale è bianca.
-- **Don't** usare il blu su titoli, fondi di sezione o decorazioni.
+- **Don't** usare `accent` sulle fasce `ink`: lì l'azione principale è bianca.
+- **Don't** dare al sito un colore proprio su titoli, fondi di sezione o decorazioni: il colore viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione.
 - **Don't** ricolorare, deformare o ingrandire il logo come decorazione di sezione.
 - **Don't** usare il verde o il rosso come decorazione, accento di marca o stato generico.
 - **Don't** mettere occhielli, kicker o etichette sopra i titoli.
