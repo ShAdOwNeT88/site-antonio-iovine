@@ -85,14 +85,17 @@ Fonti [Contesto d'uso](../PRODUCT.md#operating-context) e
 [Pubblicazione](../README.md#pubblicazione-su-cloudflare-workers). Per i limiti riscontrati
 si veda la [documentazione tecnica](TECHNICAL.md#limiti-verificati).
 
-### REQ-09 · Prova delle palette (temporanea)
+### REQ-09 · Palette del sito e prova delle alternative
 
-- Una barra in basso permette di provare cinque palette sul sito. Compare solo in locale o con
-  `?colori` nell'indirizzo, non fa parte dell'HTML prerenderizzato e non compare in stampa.
-- La palette scelta resta salvata nel browser e viene applicata prima che la pagina compaia.
-- Scelta la palette definitiva, i suoi valori diventano quelli di base e la barra si toglie.
+- Il sito pubblicato usa la palette Carta e nero: carta bianca, inchiostro quasi nero, azioni
+  nere riconoscibili dalla forma. Logo, pagina 404, icone e immagine social sono in bianco e nero.
+- In sviluppo una barra in basso permette di provare sul sito cinque palette, Carta e nero
+  compresa. Compare solo in locale o con `?colori` nell'indirizzo, non fa parte dell'HTML
+  prerenderizzato e non compare in stampa.
+- La palette provata resta salvata nel browser e viene applicata prima che la pagina compaia.
+  Fuori dalla prova la scelta salvata non ha effetto.
 
-Fonti [Logo e prova delle palette](../DESIGN.md#logo).
+Fonti [Colori](../DESIGN.md#colors) e [Logo e barra delle palette](../DESIGN.md#logo).
 
 ## Qualità e vincoli
 
@@ -119,7 +122,5 @@ Fonti [Impegni editoriali](../PRODUCT.md#brand-commitments) e [Regole](../CLAUDE
 - Qual è il dominio definitivo da usare per gli indirizzi pubblici e i metadati?
 - L'[immagine social esistente](../public/og-image.png) è quella definitiva?
   [PRODUCT.md](../PRODUCT.md#capabilities-and-constraints) indica ancora la scelta come aperta.
-- Quale palette diventa definitiva? Pagina 404, favicon e immagine social restano blu
-  finché la scelta non è fatta.
 - I testi scritti per l'esempio di revisione del Metodo, per la fascia dei Servizi e per le
   scritte delle illustrazioni sono da confermare con Antonio.

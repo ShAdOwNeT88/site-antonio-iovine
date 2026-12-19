@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { PALETTES, PaletteStore, paletteDemoEnabled } from '../palette';
 
-// Barra in basso per provare le palette sul sito vero, come nella demo di Benedetto Auto. Solo anteprima: non fa parte
-// del sito proposto, non compare nel prerendering e online solo con ?colori. Da togliere quando la palette è scelta.
+// Barra in basso per provare le palette sul sito vero. Strumento di sviluppo: non fa parte del sito, non compare nel
+// prerendering e online solo con ?colori nell'indirizzo.
 @Component({
   selector: 'app-palette-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (enabled()) {
-      <aside class="demo-bar" aria-label="Prova dei colori (solo anteprima)">
+      <aside class="demo-bar" aria-label="Prova dei colori (solo in sviluppo)">
         <span class="demo-label">Colori</span>
         <span class="demo-colors" role="group" aria-label="Palette">
           @for (p of palettes; track p.key) {

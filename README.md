@@ -29,7 +29,7 @@ Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e con
 - **Foto:** `public/antonio.webp` (320×320), indicata da `hero.photo`.
 - **Stack nel tempo:** `stackTimeline.items` (tecnologia, anno di inizio, anno di fine se non è più in uso, dove); il grafico arriva fino all'anno della build.
 - **Registro:** forma impersonale verso il visitatore (né "tu" né "Lei").
-- **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito viene dal logo (vedi `DESIGN.md`).
+- **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito è Carta e nero (vedi `DESIGN.md`); in locale, o con `?colori` nell'indirizzo, una barra in basso prova le alternative.
 - **SEO e anteprima social:** `<title>` e meta tag in `src/index.html` (`og:image` è ancora relativo: va reso assoluto quando il dominio è definitivo); dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
 
 ## Design

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 280" role="img" aria-labelledby="title">
   <title id="title">Antonio Iovine</title>
-  <path fill="#101044" d="M286 0 336 86H310L270 159 226 86Z"/>
-  <path fill="#191970" d="M0 280 162 0H286L124 280Z"/>
-  <path fill="#191970" d="M364 155 436 280H338L315 240Z"/>
-  <path fill="#101044" d="M364 155 338 280 315 240Z"/>
-  <path fill="#0000ff" d="M213 280 316 93H388L285 280Z"/>
+  <path fill="#000000" d="M286 0 336 86H310L270 159 226 86Z"/>
+  <path fill="#141414" d="M0 280 162 0H286L124 280Z"/>
+  <path fill="#141414" d="M364 155 436 280H338L315 240Z"/>
+  <path fill="#000000" d="M364 155 338 280 315 240Z"/>
+  <path fill="#7a7a7a" d="M213 280 316 93H388L285 280Z"/>
 </svg>

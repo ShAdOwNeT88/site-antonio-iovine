@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { contact } from '../content';
 import { ContactActions } from './contact-actions';
 
-// Chiusura su fascia blu notte, come il Metodo: titolo grande, due righe e le stesse tre vie di contatto dell'hero.
+// Chiusura su fascia scura, come il Metodo: titolo grande, due righe e le stesse tre vie di contatto dell'hero.
 @Component({
   selector: 'app-contact',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -34,49 +34,74 @@
 
 /* Carta e inchiostro; verde = approvato, rosso = scartato, solo negli esiti della verifica del Metodo. */
 :root {
+  /* Carta e nero, la palette scelta da Antonio: carta bianca, inchiostro quasi nero, nessun colore proprio.
+     Il colore sulla pagina viene dai progetti (le loro tinte) e dalle illustrazioni dei Servizi (--art-*). */
   --paper: #ffffff;
-  /* Carta bianca, inchiostro blu notte e blu per le azioni. */
-  --tint: #f5f6fa;
-  --ink: #191970;
-  --ink-2: #36454f;
-  --rule: #dbe0e6;
-  --chip: #e8ecf1;
+  --tint: #f3f1ed;
+  --ink: #141414;
+  --ink-2: #4f4f4f;
+  --rule: #e2e0dc;
+  --chip: #eceae6;
   /* Azione: --accent per i fondi pieni (pulsante principale, fascia dell'invito) con sopra --on-accent;
      --accent-text quando il colore dell'azione è testo o contorno sulla carta (link, "Contatti", voce corrente). */
-  --accent: #0000ff;
-  --accent-hover: #1919a0;
+  --accent: #141414;
+  --accent-hover: #3a3a3a;
   --on-accent: #ffffff;
-  --accent-text: #0000ff;
+  --accent-text: #141414;
   --ok: #0a7d4f;
   --ok-wash: #e6f3ec;
   --ok-line: #a9d3bd;
   --no: #c62828;
   --no-wash: #fbeceb;
   --no-line: #eeb9b6;
-  /* Fasce blu notte (Metodo e Contatti): testo bianco, testo secondario e filetti tinti dall'inchiostro. */
+  /* Fasce scure (Metodo e Contatti): testo bianco, testo secondario e filetti tinti dall'inchiostro. */
   --on-ink: #ffffff;
-  --on-ink-2: #c3c7ea;
-  --on-accent-2: #d6d9ff;
-  --rule-ink: #3d3d92;
-  --selection: #dce1ff;
+  --on-ink-2: #c8c8c8;
+  --on-accent-2: #d4d4d4;
+  --rule-ink: #3a3a3a;
+  --selection: #e6e3dd;
   /* Colori del logo (src/app/logo.ts): gli stessi di public/logo.svg. */
-  --logo-ink: #191970;
-  --logo-fold: #101044;
-  --logo-accent: #0000ff;
+  --logo-ink: #141414;
+  --logo-fold: #000000;
+  --logo-accent: #7a7a7a;
   /* Quattro colori solo per le illustrazioni dei Servizi: niente verde né rosso, riservati ad Approvato e Scartato.
      Scuri abbastanza da reggere testo su una loro tinta chiara e il bianco sopra (oltre 4.5:1 in ogni palette). */
-  --art-1: #6a3fd0;
-  --art-2: #0e7490;
-  --art-3: #b45309;
-  --art-4: #be185d;
+  --art-1: #7a5634;
+  --art-2: #3d6670;
+  --art-3: #6b4f80;
+  --art-4: #8a4646;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: 64px;
 }
 
-/* Palette da provare con la barra in basso (src/app/palette.ts), solo in anteprima: da togliere quando la palette è scelta.
-   Ogni blocco sovrascrive le variabili di :root; "blu" è il sito com'è oggi e non ha blocco. */
+/* Palette alternative da provare con la barra in basso (src/app/palette.ts), strumento di sviluppo: online non si vedono.
+   Ogni blocco sovrascrive le variabili di :root; "neutro" (Carta e nero) è la palette del sito e non ha blocco. */
+html[data-colore='blu'] { /* Blu notte e blu, la palette del logo originale */
+  --paper: #ffffff;
+  --tint: #f5f6fa;
+  --ink: #191970;
+  --ink-2: #36454f;
+  --rule: #dbe0e6;
+  --chip: #e8ecf1;
+  --accent: #0000ff;
+  --accent-hover: #1919a0;
+  --on-accent: #ffffff;
+  --accent-text: #0000ff;
+  --on-ink: #ffffff;
+  --on-ink-2: #c3c7ea;
+  --rule-ink: #3d3d92;
+  --on-accent-2: #d6d9ff;
+  --selection: #dce1ff;
+  --logo-ink: #191970;
+  --logo-fold: #101044;
+  --logo-accent: #0000ff;
+  --art-1: #6a3fd0;
+  --art-2: #0e7490;
+  --art-3: #b45309;
+  --art-4: #be185d;
+}
 html[data-colore='vermiglio'] { /* Vermiglio */
   --paper: #fcfbf8;
   --tint: #f4f0ea;
@@ -148,30 +173,6 @@ html[data-colore='bosco'] { /* Bosco e arancio */
   --art-2: #0e6f8c;
   --art-3: #9d174d;
   --art-4: #5b4b9a;
-}
-html[data-colore='neutro'] { /* Carta e nero */
-  --paper: #ffffff;
-  --tint: #f3f1ed;
-  --ink: #141414;
-  --ink-2: #4f4f4f;
-  --rule: #e2e0dc;
-  --chip: #eceae6;
-  --accent: #141414;
-  --accent-hover: #3a3a3a;
-  --on-accent: #ffffff;
-  --accent-text: #141414;
-  --on-ink: #ffffff;
-  --on-ink-2: #c8c8c8;
-  --rule-ink: #3a3a3a;
-  --on-accent-2: #d4d4d4;
-  --selection: #e6e3dd;
-  --logo-ink: #141414;
-  --logo-fold: #000000;
-  --logo-accent: #7a7a7a;
-  --art-1: #7a5634;
-  --art-2: #3d6670;
-  --art-3: #6b4f80;
-  --art-4: #8a4646;
 }
 
 * { box-sizing: border-box; }
@@ -269,8 +270,8 @@ app-header.scrolled { border-bottom-color: var(--rule); }
 .clients li:hover { background: var(--tint); }
 .clients li:hover img { filter: none; opacity: 1; }
 
-/* Sezioni. Ogni sezione ha una composizione sua: fascia blu notte (Metodo), titolo fermo a lato (Servizi),
-   progetti in fisarmonica, switcher o bento (Progetti, in prova), linea del tempo (Percorso), aree e grafico (Competenze), fascia blu notte di chiusura (Contatti). */
+/* Sezioni. Ogni sezione ha una composizione sua: fascia scura (Metodo), bento con illustrazioni (Servizi), un progetto
+   alla volta con lo stack in orbita (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia scura di chiusura (Contatti). */
 .section { padding: 7rem 0 6rem; }
 .section-tint { background: var(--tint); }
 .section h2 { margin: 0; font-size: clamp(2.25rem, 4.4vw, 3.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
@@ -282,7 +283,7 @@ app-header.scrolled { border-bottom-color: var(--rule); }
 .section-head-split h2 { margin: 0; }
 h3 { font-size: 1.25rem; font-weight: 700; }
 
-/* Fascia blu notte */
+/* Fascia scura */
 .section-ink { background: var(--ink); color: var(--on-ink); }
 .section-ink .section-head p { color: var(--on-ink-2); }
 .section-ink ::selection { background: var(--on-ink); color: var(--ink); }
@@ -569,7 +570,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .tl-years { white-space: nowrap; font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: right; }
 .tl-row:hover { background: var(--chip); }
 
-/* Contatti: fascia blu notte di chiusura, titolo grande. */
+/* Contatti: fascia scura di chiusura, titolo grande. */
 .contact { padding: 7.5rem 0 8rem; }
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "text actions"; align-items: end; gap: 2rem 4rem; }
 .contact h2 { grid-area: title; max-width: 14ch; font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: .98; letter-spacing: -.04em; }
