@@ -18,18 +18,21 @@ npm test           # test (Vitest)
 npm run build      # build di produzione in dist/sito/browser
 ```
 
+In locale la barra in basso permette di confrontare le hero **Base**, **Di spalle** e **Frontale** insieme alle cinque palette. Per riaprire una variante si può usare `?hero=base`, `?hero=spalle` o `?hero=frontale`. La freccia riduce la barra.
+
 ## Modificare i contenuti
 
-Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (titolo in due righe, testo e foto), metodo (l'esempio di revisione), servizi, progetti, percorso, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
+Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (nome, ruolo, ritratto, azioni e presentazione), metodo (l'esempio di revisione), servizi, progetti, percorso, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
 
 - **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`, con `aspect` (larghezza / altezza del logo) per dargli lo stesso peso degli altri. Ogni cliente è un riquadro con il solo logo; senza logo nel riquadro viene mostrato il nome.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
 - **Progetti:** campi `role`, `results` e `url` facoltativi, mostrati solo se compilati. Tutti i progetti sono mostrati, uno alla volta con le schede; l'illustrazione si ricava da icona, colore e stack. I dati da raccogliere stanno in `dati-da-compilare.json`, poi vanno riportati in `content.ts`.
 - **Percorso:** `career.items` (azienda, ruolo, anni, luogo e una riga facoltativi), dal più recente; dati da LinkedIn. Con l'elenco vuoto la sezione e la voce di menu non compaiono.
-- **Foto:** `public/antonio.webp` (320×320), indicata da `hero.photo`.
+- **Foto** — Il campo `hero.photo` indica [il ritratto in bianco e nero](public/antonio-hero.webp) (1122×1402) usato anche per l’avatar del Metodo. Deriva da `public/antonio.webp` (320×320) tramite [ImageGen](docs/assets/antonio-hero.webp.json).
+  Se si cambia la foto, aggiornare anche [la posa di spalle](public/antonio-spalle.webp) e la maschera `public/antonio-maschera.webp` usate nelle [due prove](docs/assets/antonio-varianti.json).
 - **Stack nel tempo:** `stackTimeline.items` (tecnologia, anno di inizio, anno di fine se non è più in uso, dove); il grafico arriva fino all'anno della build.
 - **Registro:** forma impersonale verso il visitatore (né "tu" né "Lei").
-- **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito è Carta e nero (vedi `DESIGN.md`); in locale, o con `?colori` nell'indirizzo, una barra in basso prova le alternative.
+- **Logo e icone:** il logo è `public/logo.svg`; da lui derivano `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` e l'immagine social `og-image.png` (1200×630). Se il logo cambia vanno rigenerati anche questi file. La palette del sito è Carta e nero (vedi `DESIGN.md`); in locale la barra delle alternative appare allo scorrimento. Con `?colori` è visibile anche in cima alla pagina.
 - **SEO e anteprima social:** `<title>` e meta tag in `src/index.html` (`og:image` è ancora relativo: va reso assoluto quando il dominio è definitivo); dati strutturati (JSON-LD `Person`) in `personSchema` dentro `content.ts`; `robots.txt` e pagina `404.html` in `public/`; `llms.txt` generato a ogni build da `content.ts` (`src/app/llms-txt.ts`).
 
 ## Design

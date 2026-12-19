@@ -13,8 +13,8 @@ import { career, competences, stackTimeline, techIcon } from '../content';
           <h2 id="cp-title">Competenze e stack</h2>
         </header>
         <ul class="areas">
-          @for (c of competences; track c.title) {
-            <li class="area">
+          @for (c of competences; track c.id) {
+            <li class="area" [id]="c.id">
               <h3>{{ c.title }}</h3>
               <p>{{ c.text }}</p>
               @if (c.tools.length) {

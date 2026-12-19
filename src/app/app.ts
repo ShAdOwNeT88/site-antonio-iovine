@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Header } from './sections/header';
 import { Hero } from './sections/hero';
 import { Method } from './sections/method';
@@ -12,6 +12,7 @@ import { PaletteBar } from './sections/palette-bar';
 import { addStructuredData } from './structured-data';
 import { revealOnScroll } from './reveal';
 import { career } from './content';
+import type { HeroVariant } from './palette';
 
 @Component({
   selector: 'app-root',
@@ -21,7 +22,7 @@ import { career } from './content';
     <a class="skip-link" href="#main">Vai al contenuto</a>
     <app-header />
     <main id="main">
-      <app-hero />
+      <app-hero [variant]="heroVariant()" />
       <app-method />
       <app-services />
       <app-projects />
@@ -30,11 +31,12 @@ import { career } from './content';
       <app-contact />
     </main>
     <app-footer />
-    <app-palette-bar />
+    <app-palette-bar [(variant)]="heroVariant" />
   `,
 })
 export class App {
   protected readonly hasCareer = career.items.length > 0;
+  protected readonly heroVariant = signal<HeroVariant>('base');
   constructor() {
     addStructuredData();
     revealOnScroll();

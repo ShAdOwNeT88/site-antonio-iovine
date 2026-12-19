@@ -23,6 +23,13 @@ export const PALETTES: readonly Palette[] = [
 export const DEFAULT_PALETTE = 'neutro';
 export const PALETTE_STORAGE_KEY = 'ai-colore';
 
+export const HERO_VARIANTS = [
+  { key: 'base', label: 'Base' },
+  { key: 'spalle', label: 'Di spalle' },
+  { key: 'frontale', label: 'Frontale' },
+] as const;
+export type HeroVariant = typeof HERO_VARIANTS[number]['key'];
+
 // La barra compare solo in sviluppo: in locale (anche dal telefono sulla rete di casa) o con ?colori nell'indirizzo.
 // Va chiamata solo nel browser. La stessa regola è ripetuta nello script di index.html.
 export function paletteDemoEnabled(): boolean {

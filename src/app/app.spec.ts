@@ -10,7 +10,9 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('h1')?.textContent).toContain('esperienza');
+    expect(el.querySelector('nav a[href="#contatti"]')).toBeTruthy();
+    expect(el.querySelector('#top a[href="#progetti"]')).toBeTruthy();
+    expect(el.querySelector('#top a[href="#metodo"]')).toBeTruthy();
     expect(whatsappUrl).toMatch(/^https:\/\/wa\.me\/39\d{9,10}\?text=/);
     expect(el.querySelector(`a[href="mailto:${profile.email}"]`)).toBeTruthy();
     expect(el.querySelector(`a[href="${whatsappUrl}"]`)).toBeTruthy();
@@ -19,17 +21,46 @@ describe('App', () => {
 });
 
 describe('Page structure', () => {
-  it('keeps one h1 with the whole message, and a small photo that adds nothing to read', async () => {
+  const originalUrl = location.href;
+  afterEach(() => history.replaceState(null, '', originalUrl));
+
+  it('shows Antonio, his role and method, with the same portrait in the review', async () => {
+    history.replaceState(null, '', '?colori&hero=base');
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelectorAll('h1').length).toBe(1);
     const h1 = el.querySelector('h1')!.textContent!.replace(/\s+/g, ' ').trim();
-    expect(h1).toBe(`${content.hero.title} ${content.hero.highlight}`);
+    expect(h1).toBe(profile.name);
+    expect(el.querySelector('.hero-role')?.textContent?.trim()).toBe(profile.role.replace(' · ', ' '));
+    expect(el.querySelector('.hero-message')?.textContent).toBe(`${content.hero.title} ${content.hero.highlight}`);
     const photo = el.querySelector<HTMLImageElement>('.hero-photo')!;
     expect(photo.getAttribute('alt')).toBe('');
     expect(photo.getAttribute('src')).toBe(content.hero.photo);
+    expect(el.querySelector('#metodo .avatar img')?.getAttribute('src')).toBe(content.hero.photo);
+  });
+
+  it.each([
+    ['spalle', content.hero.backPhoto, 'Di spalle'],
+    ['frontale', content.hero.photo, 'Frontale'],
+  ])('previews the %s hero and keeps the front portrait in the review', async (key, photo, label) => {
+    history.replaceState(null, '', '?colori&hero=' + key);
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('.demo-heroes [aria-pressed="true"]')?.textContent?.trim()).toBe(label);
+    expect(el.querySelectorAll('h1')).toHaveLength(1);
+    expect(el.querySelector('h1')?.textContent).toBe(profile.name);
+    expect(el.querySelector('.hero-cutout img')?.getAttribute('src')).toBe(photo);
+    expect(el.querySelector('.hero-role')?.textContent?.trim()).toBe(content.hero.introduction);
+    expect(el.querySelectorAll('.hero-areas a')).toHaveLength(content.competences.length);
+    for (const area of content.competences) {
+      expect(el.querySelector(`.hero-areas a[href="#${area.id}"]`)?.textContent).toBe(area.title);
+      expect(el.querySelector(`#competenze #${area.id} h3`)?.textContent).toBe(area.title);
+    }
+    expect(el.querySelector('#metodo .avatar img')?.getAttribute('src')).toBe(content.hero.photo);
   });
 
   it('points every in-page link at an existing section, with contacts inside main', async () => {

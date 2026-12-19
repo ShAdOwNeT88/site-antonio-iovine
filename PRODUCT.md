@@ -39,7 +39,7 @@ Il codice del sito segue lo stesso metodo (piccolo, leggibile, testato, governat
 
 ## Capabilities and Constraints
 
-- Una sola pagina con navigazione ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (titolo, chi sono con foto piccola, contatti, clienti), metodo (la revisione di una modifica), servizi, progetti, percorso, competenze (con stack), contatti; footer fuori da `<main>`.
+- Una sola pagina con navigazione ad ancore (`#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze`, `#contatti`), senza router. Sezioni in quest'ordine: header, hero (nome, ruolo, ritratto, metodo di lavoro, clienti, presentazione e contatti), metodo (la revisione di una modifica), servizi, progetti, percorso, competenze (con stack), contatti; footer fuori da `<main>`.
 - `src/app/content.ts` è l'unica fonte dei contenuti. I componenti non contengono testi propri oltre ai titoli di sezione.
 - Angular 22 (standalone, signals, zoneless), build statica con prerendering, hosting su Cloudflare Workers con static assets. Nessun server Node in produzione.
 - Nessuna nuova dipendenza npm senza motivazione esplicita; niente librerie UI o framework CSS.
@@ -58,7 +58,7 @@ Il codice del sito segue lo stesso metodo (piccolo, leggibile, testato, governat
 - **Clienti** con logo in `public/clients/`: Aton, Develhope, Safehire.ai, Stadeo, Uniwhere, Urbnx.
 - **Progetti** (dal profilo LinkedIn, in `content.ts`): Safehire.ai, Agreengento (Comune di Agrigento), Stadeo, Migreat, Sensitive File Detector, Urbnx, Uniwhere.
 - **Stack** per area (Backend, Mobile, Testing, AI, DevOps) e "10+ anni di sviluppo software".
-- **Foto ritratto:** `public/antonio.webp` (ritaglio 320×320), mostrata piccola accanto al nome nell'hero, mai in primo piano.
+- **Ritratto** — La hero e la revisione del Metodo mostrano `public/antonio-hero.webp`, rielaborazione in bianco e nero dell’avatar originale `public/antonio.webp`.
 - **Percorso professionale:** da LinkedIn (fornito da Antonio il 2026-12-18), in `career` dentro `content.ts`: Safehire.ai, Aton, Develhope (quattro ruoli), PwC Italy, Alter Ego Mobile Solutions. Esclusi l'assistenza PC part-time e il servizio civile.
 - **Stack nel tempo:** `stackTimeline` in `content.ts`, anni ricavati dal percorso e dai progetti; ogni riga dice dove.
 - **Regole da specifiche di clienti** (`regoleDaClienti` in `dati-da-compilare.json`): raccolte, ma non più mostrate nella pagina, perché parlano a chi scrive codice e non a chi cerca un freelance.
