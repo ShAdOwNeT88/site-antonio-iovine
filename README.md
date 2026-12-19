@@ -22,7 +22,7 @@ npm run build      # build di produzione in dist/sito/browser
 
 Tutti i testi, i link e i dati stanno in **`src/app/content.ts`**: profilo e contatti, hero (titolo in due righe, testo e foto), metodo (l'esempio di revisione), servizi, progetti, percorso, competenze con stack e clienti. Per aggiornare il sito di norma basta modificare solo quel file.
 
-- **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`. Senza logo viene mostrato il nome; `showName: true` affianca il nome a un'icona.
+- **Loghi clienti:** file in `public/clients/` (SVG o PNG trasparente), referenziati dal campo `logo` in `clients`, con `aspect` (larghezza / altezza del logo) per dargli lo stesso peso degli altri. Ogni cliente è un riquadro con il solo logo; senza logo nel riquadro viene mostrato il nome.
 - **Partita IVA, WhatsApp, email:** oggetto `profile`.
 - **Progetti:** campi `role`, `results` e `url` facoltativi, mostrati solo se compilati. Tutti i progetti sono mostrati, uno alla volta con le schede; l'illustrazione si ricava da icona, colore e stack. I dati da raccogliere stanno in `dati-da-compilare.json`, poi vanno riportati in `content.ts`.
 - **Percorso:** `career.items` (azienda, ruolo, anni, luogo e una riga facoltativi), dal più recente; dati da LinkedIn. Con l'elenco vuoto la sezione e la voce di menu non compaiono.

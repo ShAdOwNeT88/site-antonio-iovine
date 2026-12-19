@@ -129,6 +129,19 @@ describe('Clients band', () => {
     for (const c of ['Aton', 'Develhope', 'Safehire.ai']) expect(names).toContain(c);
     expect(names).not.toContain('Migreat');
   });
+
+  it('shows one tile per client, with only the logo and the name in its alt text', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const band = (fixture.nativeElement as HTMLElement).querySelector('.clients')!;
+    expect(band.querySelector('ul')!.getAttribute('aria-label')).toBe('Hanno lavorato con me');
+    const tiles = band.querySelectorAll('li');
+    expect(tiles.length).toBe(content.clients.length);
+    tiles.forEach((li, i) => {
+      expect(li.querySelector('img')!.alt).toBe(content.clients[i].name);
+      expect(li.textContent!.trim()).toBe('');
+    });
+  });
 });
 
 describe('SEO', () => {

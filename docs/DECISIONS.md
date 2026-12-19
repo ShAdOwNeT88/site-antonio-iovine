@@ -109,7 +109,7 @@ Fonti richiesta di Matteo Nista nella sessione di lavoro del 2026-12-19, commit 
 
 ## DEC-07 · Provare le palette sul sito con una barra temporanea
 
-**2026-12-19 · Superata da [DEC-08](#dec-08--adottare-carta-e-nero-e-tenere-la-barra-delle-palette-in-sviluppo)**
+**2026-12-19 · Superata da [DEC-09](#dec-09--adottare-carta-e-nero-e-tenere-la-barra-delle-palette-in-sviluppo)**
 
 La palette va scelta guardando il sito vero, non campioni isolati.
 
@@ -122,7 +122,25 @@ Scelta la palette, i suoi valori vanno in `:root` e si tolgono barra, blocchi e 
 Fonti [PR #10](https://github.com/ShAdOwNeT88/site-antonio-iovine/pull/10), commit `3fce713` e
 [prova delle palette](../DESIGN.md#logo).
 
-## DEC-08 · Adottare Carta e nero e tenere la barra delle palette in sviluppo
+## DEC-08 · Mostrare i clienti come riquadri con il solo logo
+
+**2026-12-19 · Accettata**
+
+La fascia dei clienti sotto l'hero aveva l'etichetta "Hanno lavorato con me" e loghi di altezze
+diverse, con il nome scritto accanto alle icone di Stadeo e Uniwhere.
+
+Scelta una fila di riquadri sul modello della fila dei marchi del sito di Benedetto Auto: un
+riquadro per cliente con il solo logo, filetti sottili tra i riquadri, logo in grigio che prende
+i suoi colori in hover. L'etichetta resta solo per i lettori di schermo e i nomi solo nel testo
+alternativo. Per dare ai loghi un peso simile ogni cliente in `content.ts` porta il rapporto
+larghezza / altezza del proprio logo (`aspect`).
+
+Conseguenza: Stadeo e Uniwhere si riconoscono solo dall'icona.
+
+Fonti richiesta di Matteo Nista nella sessione di lavoro del 2026-12-19 e
+[Fascia clienti](../DESIGN.md#fascia-clienti).
+
+## DEC-09 · Adottare Carta e nero e tenere la barra delle palette in sviluppo
 
 **2026-12-19 · Accettata** · Sostituisce [DEC-07](#dec-07--provare-le-palette-sul-sito-con-una-barra-temporanea)
 

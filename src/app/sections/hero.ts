@@ -3,6 +3,8 @@ import { clients, hero, profile } from '../content';
 import { ContactActions } from './contact-actions';
 
 // Il messaggio in due righe, poi chi sono (con una foto piccola, non in primo piano), le azioni di contatto e i clienti.
+// Loghi dei clienti di peso simile: --lw e --lh vengono dal rapporto larghezza / altezza (aspect).
+// Con la stessa area le scritte larghe diventerebbero troppo basse: l'altezza scende solo con aspect^0.35.
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,12 +26,12 @@ import { ContactActions } from './contact-actions';
         </div>
         <app-contact-actions />
       </div>
+      <!-- Un riquadro per cliente, solo il logo: il nome resta nel testo alternativo. -->
       <div class="container clients">
-        <p id="clients-title">Hanno lavorato con me</p>
-        <ul aria-labelledby="clients-title">
-          @for (c of clients; track c.name) {
-            <li>
-              @if (c.logo) { <img [src]="c.logo" [alt]="c.showName ? '' : c.name" height="32" loading="lazy" />@if (c.showName) { <span>{{ c.name }}</span> } }
+        <ul aria-label="Hanno lavorato con me">
+          @for (c of logos; track c.name) {
+            <li [style.--lw]="c.w" [style.--lh]="c.h">
+              @if (c.logo) { <img [src]="c.logo" [alt]="c.name" [attr.width]="c.width" [attr.height]="c.height" loading="lazy" /> }
               @else { {{ c.name }} }
             </li>
           }
@@ -41,7 +43,12 @@ import { ContactActions } from './contact-actions';
 export class Hero {
   protected readonly hero = hero;
   protected readonly profile = profile;
-  protected readonly clients = clients;
+  protected readonly logos = clients.map((c) => {
+    const a = c.aspect ?? 1;
+    const w = a ** 0.65;
+    const h = a ** -0.35;
+    return { ...c, w, h, width: Math.round(40 * w), height: Math.round(40 * h) };
+  });
   // Il ruolo va a capo solo tra le sue parti ("Backend & Mobile" resta unito).
   protected readonly roleParts = profile.role.split(' · ');
 }
