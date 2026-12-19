@@ -12,12 +12,13 @@ Per pubblico e priorità si veda [PRODUCT.md](../PRODUCT.md#product-purpose).
 
 ### REQ-01 · Presentazione
 
-- L'apertura presenta nome, ruolo, foto piccola, attività, contatti e clienti. Il titolo comunica
-  che l'AI genera codice e che Antonio decide cosa arriva agli utenti.
+- Il titolo presenta Antonio Iovine. Il ritratto in bianco e nero è accompagnato dal ruolo
+  e dal messaggio sul valore dell'esperienza nell'uso dell'AI. Due collegamenti portano
+  a Progetti e Metodo. La descrizione dell'attività e i canali di contatto seguono i loghi.
 - I clienti compaiono in una fila di riquadri con il solo logo, senza etichetta né nomi scritti.
   Il nome di ciascun cliente è nel testo alternativo del logo, ed è scritto nel riquadro se il
-  logo manca; l'elenco si annuncia ai lettori di schermo come "Hanno lavorato con me". La foto
-  accanto al nome evita di ripetere l'identità di Antonio ai lettori di schermo.
+  logo manca. I lettori di schermo annunciano l'elenco come "Hanno lavorato con me".
+  Il ritratto è decorativo perché il titolo identifica già Antonio.
 
 Fonti [Posizionamento](../PRODUCT.md#positioning), [Hero](../DESIGN.md#hero) e
 [Fascia clienti](../DESIGN.md#fascia-clienti).
@@ -26,7 +27,7 @@ Fonti [Posizionamento](../PRODUCT.md#positioning), [Hero](../DESIGN.md#hero) e
 
 - Dopo la presentazione si incontrano, nell'ordine, Metodo, Servizi, Progetti, Percorso,
   Competenze e Contatti. Il piè di pagina segue il contenuto principale.
-- Le voci puntano a `#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze` e
+- Le voci puntano a `#top`, `#metodo`, `#servizi`, `#progetti`, `#percorso`, `#competenze` e
   `#contatti`. Se mancano le esperienze professionali, sia Percorso sia la sua voce sono assenti.
 - La navigazione indica la sezione corrente. Nel menu a scomparsa il focus passa al primo link
   all'apertura. Esc chiude il menu e riporta il focus sul pulsante. Anche la scelta di una voce,
@@ -41,6 +42,8 @@ Fonti [Vincoli del sito](../PRODUCT.md#capabilities-and-constraints),
   specifica, l'AI propone le modifiche, Antonio approva o scarta le singole righe con un commento,
   l'AI toglie la riga scartata e Antonio approva la modifica. Gli esiti "Approvato" e "Scartato"
   sono scritti e marcati da un segno, quindi si leggono anche senza distinguere i colori.
+- Gli avatar di Antonio hanno un bordo circolare continuo anche nei commenti. Il bordo
+  dell'agente AI è tratteggiato.
 - Per ciascun servizio sono riconoscibili il destinatario, il titolo e il lavoro offerto.
   L'illustrazione animata di ogni servizio è decorativa e non porta informazioni necessarie.
 - La sezione Servizi si chiude con un unico invito al contatto, che porta alla sezione Contatti.
@@ -89,9 +92,9 @@ si veda la [documentazione tecnica](TECHNICAL.md#limiti-verificati).
 
 - Il sito pubblicato usa la palette Carta e nero: carta bianca, inchiostro quasi nero, azioni
   nere riconoscibili dalla forma. Logo, pagina 404, icone e immagine social sono in bianco e nero.
-- In sviluppo una barra in basso permette di provare sul sito cinque palette, Carta e nero
-  compresa. Compare solo in locale o con `?colori` nell'indirizzo, non fa parte dell'HTML
-  prerenderizzato e non compare in stampa.
+- La barra di prova è visibile fin dall'apertura in locale o con `?colori`. Si può ridurre
+  e permette di confrontare cinque palette e tre hero. Di spalle e Frontale sovrappongono
+  il ritratto al nome anche su telefono. La barra è assente dal prerender e dalla stampa.
 - La palette provata resta salvata nel browser e viene applicata prima che la pagina compaia.
   Fuori dalla prova la scelta salvata non ha effetto.
 

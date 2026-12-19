@@ -32,8 +32,9 @@ file della build. Non occorre un processo Node in produzione.
 
 | Componente | Dati e comportamento |
 |---|---|
-| [Header](../src/app/sections/header.ts) | Link ad ancore, senza router applicativo. I signal gestiscono menu, scorrimento e sezione attiva. Con `max-width: 960px` il menu si apre a pulsante. |
-| [Hero](../src/app/sections/hero.ts) e [Contatti](../src/app/sections/contact.ts) | Condividono [ContactActions](../src/app/sections/contact-actions.ts). I link usano `mailto:`, WhatsApp e LinkedIn. Il sito non raccoglie i messaggi. |
+| [Header](../src/app/sections/header.ts) | Il logo riporta a `#top`. I signal gestiscono menu, scorrimento e sezione attiva. Fino a 960px il menu si apre a pulsante. |
+| [Hero](../src/app/sections/hero.ts) | L'unico `h1` mostra `profile.name`. Il ruolo e il messaggio sull’AI affiancano il ritratto e introducono i link a `#progetti` e `#metodo`. La foto `hero.photo` è condivisa con l’avatar del Metodo. |
+| [Contatti](../src/app/sections/contact.ts) | [ContactActions](../src/app/sections/contact-actions.ts) mostra i link email, WhatsApp e LinkedIn dopo i clienti e nella sezione finale. Il sito non raccoglie i messaggi. |
 | [Metodo](../src/app/sections/method.ts) | `method.review` alimenta l'esempio di revisione: specifica, righe della modifica (`ctx`, `del`, `add`) con i commenti e il loro esito, correzione e approvazione. `method.names` e `method.verdicts` danno i nomi di chi agisce e degli esiti. |
 | [Servizi](../src/app/sections/services.ts) | Ogni voce di `services` ha destinatario, titolo, descrizione e `art`, che sceglie l'illustrazione in HTML e CSS (`stack`, `migrate`, `launch`, `docs`, `team`) con le sue scritte di esempio. I simboli a tratto vengono da [Glyph](../src/app/sections/glyph.ts). `servicesBand` e `servicesCta` compongono la fascia finale con l'unico link a `#contatti`. |
 | [Progetti](../src/app/sections/projects.ts) | Mostra tutti i `projects` come schede ARIA: il signal `active` indica il progetto scelto, frecce, Inizio e Fine spostano scelta e focus. L'illustrazione (`aria-hidden`) mette l'icona del progetto al centro di due anelli con le tecnologie di `stack` che hanno un'icona, metà per anello. `color` del progetto dà le tinte dell'illustrazione e delle schede. I campi facoltativi sono condizionali. |
@@ -59,11 +60,16 @@ immagini ricavate da questi file e vanno rigenerate se cambiano.
 
 [palette.ts](../src/app/palette.ts) elenca le cinque palette (la prima, `neutro`, è quella del
 sito) e decide quando la prova è attiva: in locale o con `?colori` nell'indirizzo. La [barra](../src/app/sections/palette-bar.ts) compare
-dopo il primo rendering nel browser, quindi non è nell'HTML prerenderizzato. La scelta imposta
-`data-colore` su `<html>` e resta in `localStorage` (`ai-colore`); uno script in
+dopo il primo rendering nel browser. La scelta della palette imposta
+`data-colore` su `<html>` e resta in `localStorage` (`ai-colore`). Uno script in
 [index.html](../src/index.html) la riapplica prima che la pagina compaia. I valori sono i blocchi
 `html[data-colore]` di `styles.scss`, che sovrascrivono le variabili di `:root`; `neutro` non ha
 un blocco perché coincide con `:root`.
+
+La stessa barra aggiorna il segnale `heroVariant` di `App` e il parametro `hero` nell'URL
+con `base`, `spalle` o `frontale`. La prova si apre su `spalle` in assenza di una scelta valida.
+Il prerender e la navigazione pubblica ordinaria usano `base`. Solo `frontale` usa il canale
+alfa di `antonio-maschera.webp` come maschera CSS sulla foto di base.
 
 ## Sviluppo e pubblicazione
 

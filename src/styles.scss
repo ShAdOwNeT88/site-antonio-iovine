@@ -73,7 +73,7 @@
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --header-h: 64px;
+  --header-h: 80px;
 }
 
 /* Palette alternative da provare con la barra in basso (src/app/palette.ts), strumento di sviluppo: online non si vedono.
@@ -243,25 +243,48 @@ app-header.scrolled { border-bottom-color: var(--rule); }
 .nav-contact:hover, .nav-contact[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
 
-/* Hero: il messaggio in due righe, poi chi sono */
-.hero { padding: calc(var(--header-h) + 4.5rem) 0 3.5rem; }
-.hero-title { max-width: 20ch; margin: 0; font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.038em; }
-.hero-premise { display: block; color: var(--ink-2); font-weight: 700; }
-.hero-claim { display: block; margin-top: .12em; }
-.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name ." "lead actions"; align-items: end; gap: 0 3rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
-.hero-id { grid-area: name; display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.hero-photo { display: block; flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--chip); }
-.hero-foot .actions { grid-area: actions; }
-.hero-name { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.hero-name .hero-role { display: block; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin-top: .2rem; }
-.lead { grid-area: lead; max-width: 36rem; color: var(--ink-2); }
-.lead p { margin-bottom: .6rem; }
+@media (min-width: 961px) {
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .nav-contact { justify-self: end; }
+  app-header:not(.scrolled) .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.nav-contact { gap: .75rem; }
 
+/* Copertina: il nome usa la larghezza del contenitore. Il ritratto separa ruolo e metodo. */
+.hero { padding-top: calc(var(--header-h) + clamp(1.75rem, 5svh, 4.5rem)); }
+.hero-head { container-type: inline-size; }
+.hero-title {
+  margin: 0; text-align: center; color: var(--ink);
+  font-size: 14.45cqw; font-weight: 800; letter-spacing: -.043em; word-spacing: .04em; line-height: .96;
+}
+.hero-intro {
+  display: grid; grid-template-columns: 1fr 38% 1fr; gap: 2.5%;
+  align-items: center; margin-top: 1.75cqw;
+}
+.hero-photo {
+  display: block; justify-self: center; width: min(100%, max(31cqw, 43svh)); height: auto;
+  filter: contrast(1.05); mix-blend-mode: multiply;
+}
+.hero-work, .hero-approach { margin-bottom: 5cqw; }
+.hero-approach { justify-self: end; }
+.hero-role, .hero-message { font-size: 2.3cqw; font-weight: 700; line-height: 1.17; letter-spacing: -.03em; text-wrap: balance; }
+.hero-message { max-width: 11.2em; }
+.hero-role span, .hero-message span { display: block; }
+.hero-role span + span, .hero-message span { color: var(--ink-2); }
+.hero-intro p { margin: 0 0 1.5rem; }
+.hero-intro a { gap: 1rem; }
+.hero-intro svg, .nav-contact svg { flex: none; width: 1.1em; height: 1.1em; }
+.hero-foot {
+  display: flex; justify-content: space-between; gap: 2.5rem; align-items: center;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.hero-foot p { margin: 0; max-width: 35rem; color: var(--ink-2); }
+.hero-foot .actions { width: 100%; }
 
 /* Fascia clienti: una fila di riquadri divisi da filetti, un logo per riquadro, senza etichetta né nomi.
    --logo è il lato di un logo quadrato; --lw e --lh (da hero.ts) adattano gli altri al loro rapporto larghezza / altezza.
    A riposo in scala di grigi, a colori pieni in hover, con il riquadro che prende il fondo tint. */
-.clients { margin-top: 3rem; }
+.clients { border-block: 1px solid var(--rule); }
 .clients ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .clients li { --logo: clamp(32px, 3.3vw, 44px); display: grid; place-items: center; height: clamp(84px, 7.6vw, 110px); padding: 0 .75rem; font-weight: 700; color: var(--ink-2); text-align: center; transition: background-color .35s var(--ease); }
 .clients li + li { border-left: 1px solid var(--rule); }
@@ -310,8 +333,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .event-text { margin: .2rem 0 0; color: var(--ink-2); }
 .event-text strong, .diff-comment-head strong { font-weight: 700; color: var(--ink); }
 .spec { margin: .6rem 0 0; padding: .7rem .9rem; font-weight: 600; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; }
-.avatar { position: relative; z-index: 1; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; overflow: hidden; border-radius: 50%; background: var(--paper); }
-.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.avatar { position: relative; z-index: 1; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; overflow: hidden; border: 1px solid var(--ink-2); border-radius: 50%; background: var(--paper); }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.95); transform-origin: 48% top; }
 .avatar-ai { border: 1.5px dashed var(--ink-2); font: 700 .625rem/1 var(--mono); color: var(--ink-2); }
 .diff-file { margin: 0 1.5rem; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; }
 .diff-head { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .6rem .9rem; font: 600 .8125rem/1.3 var(--mono); background: var(--tint); border-bottom: 1px solid var(--rule); }
@@ -543,6 +566,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
 .area { border-top: 2px solid var(--ink); padding-top: 1rem; }
 .area h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
+.area:target h3 { text-decoration: underline; text-underline-offset: .2em; }
 .area p { color: var(--ink-2); max-width: 60ch; }
 .tools { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tools li { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .5rem; font-family: var(--mono); font-size: .8125rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; }
@@ -581,7 +605,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .footer .container { display: flex; align-items: center; gap: .9rem; }
 .footer-mark { display: block; flex: none; height: 18px; width: auto; }
 
-/* Movimento. Al caricamento: le due righe del titolo, poi persona, testo, contatti e clienti in sequenza.
+/* Movimento. Al caricamento: il nome, poi il ruolo e il messaggio sul metodo.
    Allo scorrimento (classe "motion" su <html>, messa da reveal.ts, e "in" sugli elementi che entrano):
    - Metodo, il momento principale: la revisione si svolge in ordine (specifica, proposta, file, commenti con i loro
      esiti), poi la riga scartata viene barrata e arriva l'approvazione;
@@ -595,13 +619,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 /* Solo su schermo: in stampa nulla resta nascosto in attesa di entrare. */
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .hero-premise { animation: token-in .6s var(--ease) backwards .05s; }
-  .hero-claim { animation: token-in .7s var(--ease) backwards .35s; }
-  .hero-id, .hero-foot .lead, .hero-foot .actions, .hero .clients { animation: rise .6s var(--ease) backwards; }
-  .hero-id { animation-delay: .7s; }
-  .hero-foot .lead { animation-delay: .8s; }
-  .hero-foot .actions { animation-delay: .9s; }
-  .hero .clients { animation-delay: 1s; }
+  .hero-title { animation: rise .6s var(--ease); }
+  .hero-work, .hero-approach { animation: rise .6s var(--ease) .12s backwards; }
 
   .motion .review:not(.in) :is(.event, .diff-file, .diff-comment),
   .motion .bento:not(.in) .bento-card, .motion .section-projects:not(.in) .sw, .motion .career-item:not(.in) { opacity: 0; }
@@ -690,17 +709,17 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 @keyframes flow { from { stroke-dashoffset: 112; } to { stroke-dashoffset: 0; } }
 @keyframes hub { 0%, 100% { outline-width: 2.6cqw; } 50% { outline-width: 3.4cqw; } }
 @keyframes strike { from { text-decoration-color: transparent; } }
-@keyframes token-in { from { opacity: 0; transform: translateY(.3em); filter: blur(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero-foot { grid-template-columns: minmax(0, 1fr); }
+  :root { --header-h: 64px; }
+  .hero-foot { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .hero-intro a { font-size: .9375rem; padding-inline: 1rem; }
   .method { grid-template-columns: minmax(0, 1fr); }
   .method-head { position: static; }
-  .hero-foot { grid-template-areas: "name" "lead" "actions"; row-gap: 1.25rem; }
   .section-head-split { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   /* Servizi in una colonna: titolo, poi l'elenco; la fascia dell'invito mette il pulsante sotto il testo. */
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -719,9 +738,9 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .contact-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "text" "actions"; gap: 1.5rem; }
   .contact .actions { margin-top: .75rem; }
   .areas { grid-template-columns: minmax(0, 1fr); }
-  .menu-toggle { display: grid; }
+  .menu-toggle { display: grid; order: 1; flex: none; }
   .brand { margin-right: 0; }
-  .nav-current { display: block; margin-right: auto; }
+  .nav-current { display: block; margin-right: auto; overflow: hidden; text-overflow: ellipsis; }
   app-header:not(.has-current) .brand { margin-right: auto; }
   .footer .container { align-items: flex-start; }
   .footer-mark { margin-top: .2rem; }
@@ -730,16 +749,24 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .nav { gap: .75rem; }
   .links {
     display: none; position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    max-height: calc(100svh - var(--header-h)); overflow-y: auto;
     padding: .5rem 1.5rem 1rem; background: var(--paper); border-bottom: 2px solid var(--ink);
   }
   .links.open { display: flex; }
   .links a { display: block; padding: .8rem 0; font-size: 1.0625rem; border-bottom: 1px solid var(--rule); }
   .links li:last-child a { border-bottom: 0; }
 }
-/* Riquadri dei clienti su due righe da quattro: filetti verticali tra le colonne, orizzontali tra le righe. */
 @media (max-width: 760px) {
-  .clients ul { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .clients li { height: 76px; padding: 0 .5rem; }
+  .hero-intro { display: flex; flex-direction: column; text-align: center; margin-top: 1.5rem; }
+  .hero-work { margin-bottom: 1.25rem; }
+  .hero-role { font-size: clamp(1.125rem, 4.75vw, 1.5rem); }
+  .hero-intro p { margin-bottom: 1rem; }
+  .hero-photo { width: min(80%, 21rem); }
+  .hero-approach { width: 100%; padding: 1.75rem 0; border-top: 1px solid var(--rule); margin: 0; }
+  .hero-message { font-size: clamp(1.375rem, 5vw, 1.75rem); max-width: none; }
+  /* L'ultima riga di loghi occupa l'intera larghezza anche se ha meno di quattro elementi. */
+  .clients ul { display: flex; flex-wrap: wrap; }
+  .clients li { flex: 1 0 25%; min-width: 0; height: 76px; padding: 0 .5rem; }
   .clients li:nth-child(4n + 1) { border-left: 0; }
   .clients li:nth-child(n + 5) { border-top: 1px solid var(--rule); }
 }
@@ -751,12 +778,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .diff-line { grid-template-columns: 1.75rem 1.75rem 1.1rem minmax(0, 1fr); }
   .diff-ln { padding-right: .35rem; }
   .diff-comment { margin-inline: .5rem; }
-  .hero { display: flex; flex-direction: column; padding-top: calc(var(--header-h) + 2rem); }
-  /* Su telefono i clienti salgono subito dopo il titolo: la prova più rapida arriva prima di testo e azioni. */
-  .hero .hero-head { order: 1; }
-  .hero .clients { order: 2; margin-top: 2rem; }
-  .hero .hero-foot { order: 3; }
-  .hero-foot { margin-top: 2rem; padding-top: 1.5rem; }
   .section .services-title { margin-bottom: 2.5rem; text-align: left; }
   .bento { grid-template-columns: minmax(0, 1fr); }
   .bento-card:last-child { grid-column: auto; }
@@ -777,8 +798,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .timeline { --tl-name: 7.25rem; --tl-years: 5.25rem; --tl-gap: .5rem; }
   .tl-tick:nth-child(even) { color: transparent; }
   .tl-name, .tl-years { font-size: .8125rem; }
-  .hero-photo { width: 56px; height: 56px; }
-  .hero-name { font-size: 1.25rem; }
   .section { padding: 4.5rem 0 4rem; }
   .section-services { padding-bottom: 0; }
   .cta-band { margin-top: 4rem; padding: 3.5rem 0; }
@@ -789,21 +808,100 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .actions .btn-primary { grid-column: 1 / -1; }
   .footer .piece { display: block; }
   .footer .piece-sep { display: none; }
-  /* Su telefono, quando una sezione è attiva, il logo basta a riconoscere il sito e lo spazio va alla sezione. */
-  app-header.has-current .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-contact { padding-inline: .75rem; gap: .375rem; }
+  .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* Barra per provare le palette (src/app/sections/palette-bar.ts), strumento di sviluppo: non fa parte del sito,
-   quindi ha colori suoi che non cambiano con la palette. */
+@media (max-width: 375px) {
+  .nav { gap: .5rem; }
+  .nav-contact svg, .nav-current::before { display: none; }
+  .nav-current { font-size: .8125rem; }
+}
+
+/* Copertine in prova: il ritratto entra nel margine inferiore del nome. */
+app-root:has(.hero-overlap) app-header:not(.scrolled) { background: transparent; }
+.hero-overlap {
+  position: relative; isolation: isolate; overflow: clip;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 16svh - 4.5rem, 7rem));
+}
+.hero-echo {
+  position: absolute; z-index: -1; inset: 0 0 auto; user-select: none; pointer-events: none;
+  font: 800 min(21vw, 23rem)/.68 var(--sans); text-transform: uppercase; text-align: center; letter-spacing: -.055em;
+  opacity: .035; mask-image: linear-gradient(black, transparent);
+}
+.hero-overlap .hero-title { font-size: 11.45cqw; letter-spacing: -.022em; word-spacing: .06em; text-transform: uppercase; }
+.hero-overlap .hero-intro { grid-template-columns: 1fr 44% 1fr; gap: 0; margin-top: -4cqw; }
+.hero-cutout {
+  justify-self: center; width: min(100%, max(35cqw, 85svh - 15rem)); aspect-ratio: 1;
+  position: relative; isolation: isolate;
+  mask-image: linear-gradient(black 73%, rgb(0 0 0 / .15) 93%, transparent 99%),
+    radial-gradient(ellipse 50% 108% at 50% 58%, black 84%, transparent);
+  mask-composite: intersect;
+}
+.hero-cutout::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(circle, var(--ink) 1.3px, transparent 1.6px) center / 7px 7px;
+  mask-image: radial-gradient(closest-side, black 42%, transparent); opacity: .2;
+}
+.hero-cutout img { display: block; position: absolute; width: 100%; height: auto; }
+.hero-cutout .hero-front {
+  max-width: none; width: 112%; left: -6%;
+  mask: url("/antonio-maschera.webp") center / 100% 100% no-repeat;
+}
+.hero-overlap .hero-work { margin: 0 0 1.5cqw; }
+.hero-overlap .hero-role {
+  max-width: 16em; margin-bottom: 8cqw; text-wrap: pretty;
+  font-size: max(1rem, 1.85cqw); letter-spacing: -.02em; line-height: 1.45;
+}
+.hero-overlap .hero-work a {
+  background: transparent; border: 0; color: var(--ink); padding: 0; gap: .4em;
+  font-size: max(.9375rem, 1.6cqw); font-weight: 800; text-transform: uppercase;
+}
+.hero-overlap .hero-work a::before { content: "//"; }
+.hero-overlap .hero-work svg { margin-left: .35em; transform: rotate(-45deg); }
+.hero-overlap .hero-work a:hover { text-decoration: underline; }
+.hero-areas { justify-self: end; margin-top: 9cqw; font-size: max(1rem, 1.75cqw); letter-spacing: -.025em; }
+.hero-areas a { display: block; line-height: 1.3; padding: .36em 0; text-decoration: none; color: color-mix(in srgb, var(--ink) 64%, var(--paper)); }
+.hero-areas:not(:hover, :focus-within) li:nth-child(2) a, .hero-areas a:is(:hover, :focus-visible) { color: var(--ink); -webkit-text-stroke: .025em; }
+.hero-areas a:hover { text-decoration: underline; }
+.hero-overlap .clients { position: relative; margin-top: max(-3.5vw, -3rem); border: 0; }
+.hero-overlap .clients li { border: 0; background: transparent; }
+.hero-overlap .hero-summary { margin-top: 1rem; color: var(--ink); }
+.hero-summary a { white-space: nowrap; }
+@media (max-width: 760px) {
+  .hero-overlap { padding-top: calc(var(--header-h) + 2.25rem); }
+  .hero-overlap .hero-intro { margin-top: -4.8cqw; }
+  .hero-cutout { order: -1; width: min(94%, 23rem); }
+  .hero-overlap .hero-work { margin: 1rem 0 0; }
+  .hero-overlap .hero-role { font-size: clamp(1.125rem, 5cqw, 1.375rem); max-width: 21em; margin: 0 auto .5rem; text-wrap: balance; }
+  .hero-areas { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: .25rem .5rem; margin-top: 1rem; font-size: .9375rem; }
+  .hero-areas a { display: grid; place-items: center; min-height: 44px; height: 100%; text-wrap: balance; }
+  .hero-overlap .clients { margin-top: 1.5rem; }
+}
+
+/* La barra di confronto (src/app/sections/palette-bar.ts) è disponibile in locale e con ?colori.
+   Come strumento di sviluppo mantiene i propri colori quando cambia la palette del sito. */
 .demo-bar {
-  position: fixed; z-index: 1000; left: 50%; bottom: 16px; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 16px); padding: 4px 6px 4px 4px;
+  position: fixed; z-index: 1000; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 16px); padding: 6px;
   border-radius: 999px; background: rgb(20 20 22 / .88); backdrop-filter: blur(12px);
   box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 10px 30px rgb(0 0 0 / .3);
-  font: 500 13px/1 system-ui, sans-serif; white-space: nowrap;
+  font: 600 13px/1 var(--sans); white-space: nowrap;
 }
-.demo-label { padding: 9px 8px 9px 12px; color: rgb(255 255 255 / .5); }
-.demo-colors { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px 0 4px; }
+.demo-bar.collapsed { left: auto; right: 16px; transform: none; }
+.demo-options:not([hidden]), .demo-heroes, .demo-colors { display: flex; align-items: center; }
+.demo-options { gap: 12px; }
+.demo-heroes { gap: 2px; }
+.demo-heroes button, .demo-toggle {
+  display: grid; place-items: center; padding: 0 12px; height: 36px; border: 0; border-radius: 999px;
+  color: #fff; background: transparent; font: inherit; cursor: pointer;
+}
+.demo-toggle { width: 36px; padding: 0; }
+.demo-heroes button:hover, .demo-toggle:hover { background: rgb(255 255 255 / .14); }
+.demo-heroes button[aria-pressed="true"] { color: #141414; background: #fff; }
+.demo-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.demo-label { padding: 0 8px 0 12px; color: rgb(255 255 255 / .7); }
+.demo-colors { gap: 9px; border-left: 1px solid rgb(255 255 255 / .24); }
 .demo-swatch {
   width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   background: linear-gradient(135deg, var(--s1) 0 50%, var(--s2) 50% 100%);
@@ -811,11 +909,15 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 }
 .demo-swatch:hover { transform: scale(1.1); }
 .demo-swatch.on { box-shadow: 0 0 0 2px rgb(20 20 22), 0 0 0 3.5px #fff; }
-.demo-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.demo-name { min-width: 9.5em; padding-left: 6px; color: rgb(255 255 255 / .72); }
-@media (max-width: 480px) {
-  .demo-label { display: none; }
-  .demo-name { min-width: 0; }
+.demo-name { min-width: 8em; padding-left: 6px; color: rgb(255 255 255 / .8); }
+@media (max-width: 740px) {
+  .demo-label, .demo-name { display: none; }
+  .demo-colors { padding-inline: 12px 4px; }
+}
+@media (max-width: 510px) {
+  .demo-bar:not(.collapsed) { border-radius: 24px; }
+  .demo-options { flex-direction: column; gap: 10px; padding-bottom: 6px; }
+  .demo-colors { border: 0; padding: 0; gap: 16px; }
 }
 @media print {
   .demo-bar { display: none; }

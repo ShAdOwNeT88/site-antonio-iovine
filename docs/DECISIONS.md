@@ -159,3 +159,20 @@ cambia di nuovo, vanno aggiornati insieme `:root`, i file in `public/` e `DESIGN
 
 Fonti scelta di Antonio Iovine riferita da Matteo Nista il 2026-12-19 e
 [Colori](../DESIGN.md#colors).
+
+## DEC-10 · Aprire con il ritratto di Antonio
+
+**2026-12-19 · Variante in prova** · Riprende [DEC-09](#dec-09--adottare-carta-e-nero-e-tenere-la-barra-delle-palette-in-sviluppo)
+
+Il nome di Antonio apre la pagina in Schibsted Grotesk, lo stesso carattere delle altre
+sezioni. Il ritratto frontale in bianco e nero è una rielaborazione dell'avatar originale
+e compare anche nel Metodo. Il ruolo e il messaggio sull'AI introducono i collegamenti
+ai progetti e al metodo.
+
+La barra di prova consente di confrontare questa versione con due composizioni in cui
+il ritratto si sovrappone al margine inferiore del nome. In locale si apre Di spalle.
+La versione Frontale mantiene la foto attuale. Finché dura il confronto, il prerender
+mantiene la versione Base e gli avatar del Metodo mantengono il volto di Antonio.
+
+Si vedano [Hero](../DESIGN.md#hero), [prompt del ritratto](assets/antonio-hero.webp.json)
+e [prompt delle varianti](assets/antonio-varianti.json).

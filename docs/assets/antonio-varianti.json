@@ -1,0 +1,15 @@
+{
+  "tool": "ImageGen",
+  "source": "public/antonio-hero.webp",
+  "images": [
+    {
+      "output": "public/antonio-spalle.webp",
+      "prompt": "Use case: identity-preserve. Create an isolated black-and-white photographic CUTOUT with genuinely transparent background. Image 1 is the subject Antonio, the exact man to photograph again, including his completely bald, clean shaven head, short dark beard, build and the same black cotton crewneck t-shirt. Image 2 is ONLY the reference for the camera angle and tight cropping, not the person, color, clothing or website. Rotate the camera behind Antonio. See the back of his bald head, nape, the back of his neck and shoulders. His head is turned slightly toward the right side of the frame like the person in the second image: his right ear and a narrow sliver of his right cheek and beard are visible, gaze level, facing away, no eye contact. Portrait for an editorial software engineer portfolio. Professional high key studio portrait, beautiful soft directional light from upper left, natural pores on the back of his shaved scalp, detailed ear, soft shadows and crisp fabric texture. Entire smooth bald head visible with no hair, no stubble on scalp. No earrings, jewelry, visible logos, tattoos or illustrations. Centered tight portrait, from just 2% above his crown to upper back, with his shoulders spreading to fill the bottom edge of the frame. Camera at his eye level. Square framing, head takes around 48% of frame width. Black, white, and neutral grey only. No hair, no female features. Only the single isolated man on a completely transparent background. No text, graphics, interface, fade, vignette, halos, dots or shadows outside his own body."
+    },
+    {
+      "output": "public/antonio-maschera.webp",
+      "usage": "Solo il canale alpha. I pixel del ritratto vengono dall'immagine originale.",
+      "prompt": "Use case: background-extraction. Exact pixel-preserving background removal of the given black and white studio portrait of Antonio. Make ONLY the plain white area outside the person transparent. The original photograph is approved. Preserve the person's exact position, scale, edges, bald head shape, exact expression, eyes, nose, face, beard, shape, clothes, black t-shirt, arms, hand, pose, original lighting, all the same grey values. Keep the 4:5 canvas, original framing, original margins and same detail. Return a clean photographic cutout with a genuinely transparent alpha background and no white matte halo, no added text or design. Do not redraw or restyle the person."
+    }
+  ]
+}

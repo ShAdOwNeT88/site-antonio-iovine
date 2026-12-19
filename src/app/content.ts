@@ -16,14 +16,17 @@ export const profile = {
 
 export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`;
 
-// Hero: il messaggio centrale in due righe (la prima in secondo piano), poi chi sono e i contatti.
-// `title` + `highlight` formano l'h1.
+// Il nome e il ruolo in apertura vengono da profile.
 export const hero = {
+  projectsLabel: 'I miei progetti',
+  methodLabel: 'Il mio metodo',
   title: 'L\'AI genera codice.',
   highlight: 'L\'esperienza decide cosa arriva agli utenti.',
   text: 'Dal 2015 sviluppo app Android e negli ultimi anni anche backend in Kotlin e Java. Per aziende, startup e software house realizzo nuove app, aggiorno quelle esistenti e integro l\'AI nei sistemi che usano già.',
-  // Foto piccola accanto al nome, non in primo piano (public/antonio.webp, 320×320).
-  photo: 'antonio.webp',
+  // Ritratto di studio ricavato dall'avatar originale, anche per la revisione del Metodo.
+  photo: 'antonio-hero.webp',
+  backPhoto: 'antonio-spalle.webp',
+  introduction: 'Sono un Software Engineer freelance specializzato in backend e app mobile.',
 };
 
 // Il metodo raccontato come la revisione di una modifica (una pull request): io scrivo la specifica, l'AI propone il codice,
@@ -275,21 +278,25 @@ export const projects: Project[] = [
 // Competenze e stack in un'unica sezione: ogni area ha il suo testo e i suoi strumenti.
 export const competences = [
   {
+    id: 'backend',
     title: 'Backend in Kotlin e Java',
     text: 'Per Amony sviluppo backend in Kotlin con Spring. Per Safehire.ai realizzo i servizi in Kotlin che supportano il lavoro degli analisti. Per Uniwhere lavoro anche sul backend in Java. Su un primo progetto, ancora in sviluppo, uso TypeScript con NestJS, Drizzle ORM e PostgreSQL.',
     tools: ['Kotlin', 'Java', 'Spring', 'Spring Boot', 'MySQL', 'PostgreSQL', 'Docker'],
   },
   {
+    id: 'mobile',
     title: 'App Android e iOS',
     text: 'Per Uniwhere sviluppo l\'app Android in Kotlin. Per il Comune di Agrigento ho realizzato Agreengento in Flutter, condividendo il codice tra Android e iOS.',
     tools: ['Android', 'Kotlin', 'Jetpack Compose', 'Coroutines', 'Flutter', 'Dart'],
   },
   {
+    id: 'qualita',
     title: 'Qualità e guida tecnica',
     text: 'In Develhope ho guidato il team Android, dalla definizione dei requisiti alla revisione del codice e ai rilasci. In PwC ho scritto test automatici per le app Android.',
     tools: ['JUnit', 'Mockito', 'Espresso', 'TDD', 'CI/CD', 'Claude Code'],
   },
   {
+    id: 'prototipi',
     title: 'Prototipi su richiesta',
     text: 'Su richiesta confronto Spring AI, LangChain4j e Koog per integrare l\'AI nei servizi aziendali. Se i dati devono restare sul telefono, valuto MediaPipe, Gemini Nano o Core ML. Per condividere codice tra Android e iOS propongo una prova con Kotlin Multiplatform.',
     tools: [],

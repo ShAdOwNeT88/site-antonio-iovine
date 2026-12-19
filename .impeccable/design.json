@@ -450,7 +450,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Righe di token dell'hero; la riga approvata è l'h1."
+        "purpose": "Nome di Antonio nell’unico h1."
       },
       "display-compact": {
         "displayName": "Display compatto",
@@ -462,7 +462,7 @@
       },
       "name": {
         "displayName": "Name",
-        "purpose": "Nome sotto il titolo nell'hero."
+        "purpose": "Ruolo e messaggio sul metodo accanto al ritratto."
       },
       "title": {
         "displayName": "Title",
@@ -478,7 +478,7 @@
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "Ruolo sotto il nome nell'hero."
+        "purpose": "Sottotitoli di supporto."
       },
       "label": {
         "displayName": "Label",
@@ -514,8 +514,8 @@
       },
       {
         "name": "hero-in",
-        "value": "token-in .6s/.7s a 50ms/350ms; poi rise .6s a .7s, .8s, .9s, 1s",
-        "purpose": "Al caricamento: le due righe del titolo (opacità, salita, sfocatura), poi persona, testo, contatti e clienti."
+        "value": "rise .6s var(--ease)",
+        "purpose": "Al caricamento entrano il nome e, dopo 120ms, le due colonne di testo. Il ritratto è visibile da subito."
       },
       {
         "name": "rise",
@@ -557,7 +557,12 @@
       {
         "name": "tablet",
         "value": "960px",
-        "purpose": "Griglie a una colonna, note dell'hero affiancate sotto l'h1, menu a scomparsa."
+        "purpose": "Menu a scomparsa e presentazione in una colonna."
+      },
+      {
+        "name": "hero",
+        "value": "760px",
+        "purpose": "Ruolo e messaggio sul metodo sopra e sotto il ritratto. Fino a quattro loghi per riga."
       },
       {
         "name": "mobile",
@@ -567,7 +572,7 @@
     ],
     "layout": {
       "container": "min(1200px, 100% - 3rem)",
-      "headerHeight": "64px",
+      "headerHeight": "80px (64px fino a 960px)",
       "section": "6.5rem 0 5.5rem (4.5rem 0 4rem sotto 600px)",
       "reviewGrid": "minmax(0, 1fr) 19rem",
       "methodGrid": "minmax(0, 1fr) minmax(0, 27rem)",
@@ -599,7 +604,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Email: l'unica azione piena, sempre prima delle altre.",
+      "description": "I miei progetti nella hero ed Email nelle azioni di contatto.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Email</a>",
       "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .7rem 1.25rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); font-size: 1.0625rem; font-weight: 700; border: 2px solid #141414; border-radius: 4px; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; background: #141414; color: #ffffff; } .ds-btn-primary:hover { background: #3a3a3a; border-color: #3a3a3a; } .ds-btn-primary:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
     },
@@ -615,9 +620,9 @@
       "name": "Hero Identity",
       "kind": "custom",
       "refersTo": "hero-photo",
-      "description": "Foto piccola e tonda accanto a nome e ruolo, sotto il titolo dell'hero: accompagna il nome, non è in primo piano.",
-      "html": "<div class=\"ds-id\"><span class=\"ds-photo\"></span><p class=\"ds-name\">Antonio Iovine <span>Software Engineer freelance · Backend &amp; Mobile</span></p></div>",
-      "css": ".ds-id { display: flex; align-items: center; gap: 1rem; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; } .ds-photo { width: 64px; height: 64px; border-radius: 50%; background: #eceae6; flex: none; } .ds-name { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; } .ds-name span { display: block; margin-top: .2rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #4f4f4f; }"
+      "description": "Ritratto di studio in bianco e nero tra il ruolo e il messaggio sul metodo.",
+      "html": "<div class=\"ds-id\"><p>Antonio Iovine</p><img src=\"/antonio-hero.webp\" alt=\"\" width=\"1122\" height=\"1402\"></div>",
+      "css": ".ds-id { container-type:inline-size; text-align:center; background:#fff; color:#141414; } .ds-id p { margin:0; font:800 14.45cqw/.96 var(--sans, \"Schibsted Grotesk\", sans-serif); letter-spacing:-.043em; word-spacing:.04em; } .ds-id img { display:block; margin:1.75cqw auto 0; width:38%; height:auto; }"
     },
     {
       "name": "Method Step",
@@ -648,8 +653,8 @@
       "kind": "nav",
       "refersTo": "nav-link",
       "description": "Header bianco pieno con sezione corrente (aria-current) e pulsante Contatti a contorno.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" href=\"#\"><img src=\"/logo.svg\" alt=\"\" width=\"37\" height=\"24\" style=\"display:inline-block;vertical-align:middle;margin-right:.6rem\">Antonio Iovine</a><ul><li><a href=\"#\">Principi</a></li><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e2e0dc; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #141414; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #4f4f4f; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #141414; } .ds-nav ul a[aria-current] { color: #141414; text-decoration: underline; text-decoration-color: #141414; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: #141414; text-decoration: none; padding: .45rem .9rem; border: 2px solid #141414; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #141414; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principale\"><a class=\"ds-brand\" aria-label=\"Antonio Iovine\" href=\"#\"><img src=\"/logo.svg\" alt=\"\" width=\"37\" height=\"24\" style=\"display:inline-block;vertical-align:middle;margin-right:.6rem\"></a><ul><li><a href=\"#\" aria-current=\"location\">Metodo</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-contact\" href=\"#\">Contatti</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 80px; padding: 0 1.5rem; background: #ffffff; border-bottom: 1px solid #e2e0dc; font-family: var(--sans, \"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif); color: #141414; } .ds-brand { margin-right: auto; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; color: #141414; text-decoration: none; } .ds-nav ul { display: flex; margin-inline: auto; gap: 1.5rem; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: #4f4f4f; font-weight: 600; font-size: .9375rem; text-decoration: none; padding: .5rem 0; } .ds-nav ul a:hover { color: #141414; } .ds-nav ul a[aria-current] { color: #141414; text-decoration: underline; text-decoration-color: #141414; text-decoration-thickness: 2px; text-underline-offset: .45em; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: #141414; text-decoration: none; padding: .45rem .9rem; border: 2px solid #141414; border-radius: 4px; } .ds-nav-contact:hover, .ds-nav-contact[aria-current] { background: #141414; color: #ffffff; } .ds-nav a:focus-visible { outline: 3px solid #141414; outline-offset: 3px; border-radius: 2px; } .ds-nav a:active { transform: translateY(1px); }"
     },
     {
       "name": "Stack Timeline",
@@ -662,13 +667,15 @@
   ],
   "narrative": {
     "northStar": "Una persona, un metodo",
-    "overview": "Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo mostra chi fa cosa con la revisione di una modifica (l'AI propone, Antonio approva o scarta), i Progetti e il Percorso danno la prova.\n\nDal 2026-12-19 la palette è **Carta e nero**, scelta da Antonio dopo averla provata sul sito: carta bianca, inchiostro quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione (verde e rosso). Anche il logo è in bianco e nero, con la diagonale grigia.\n\n**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio \"sezioni monotone, muri di testo, tutte con lo stesso stile\"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia scura (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia scura di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito \"troppo tecnico\" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.",
+    "overview": "La presentazione di Antonio Iovine si apre con il suo nome in Schibsted Grotesk. Un ritratto su bianco separa il ruolo dal messaggio sul valore dell’esperienza nella revisione del codice generato dall’AI. Chi valuta una collaborazione può passare subito ai progetti o al metodo, oppure proseguire con i clienti e la presentazione.\n\nDal 2026-12-19 la palette è **Carta e nero**, scelta da Antonio dopo averla provata sul sito: carta bianca, inchiostro quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione (verde e rosso). Anche il logo è in bianco e nero, con la diagonale grigia.\n\n**Ogni sezione ha una composizione sua** (round del 2026-12-19, dopo il giudizio \"sezioni monotone, muri di testo, tutte con lo stesso stile\"). Prima Servizi, Progetti e Percorso erano lo stesso registro a due colonne, e tutte le sezioni si aprivano con lo stesso titolo e alternavano solo bianco e grigio: niente spiccava. Ora il ritmo è carta (hero), fascia scura (Metodo), bento con illustrazioni animate (Servizi), una scheda con il progetto scelto in grande e le tecnologie in orbita attorno alla sua icona (Progetti), linea del tempo (Percorso), aree e grafico (Competenze), fascia scura di chiusura (Contatti). Riferimento di linea: i siti fatti da Amony per i clienti (La Rusticana su tutti), dove fasce a pieno colore e composizioni diverse danno il passo alla pagina.\n\nAnti-riferimenti confermati: il kit landing \"AI-SaaS\" (gradiente viola-azzurro steso sulla pagina, alone, statistiche gonfiate, card fluttuanti), il costume da IDE (finestre di editor scure, terminali finti) e, dal primo redesign, il sito \"troppo tecnico\" che mostrava file di regole a chi cerca un professionista. Riferimento di linea (non di aspetto): siti personali che mettono al centro la persona, il percorso e un metodo spiegato a parole. Il tono è quello di un professionista che si presenta: chiaro, sobrio, verificabile.",
     "keyCharacteristics": [
       "Carta bianca (`paper`) e inchiostro quasi nero (`ink`); sezioni in grigio caldo (`tint`) e due fasce piene in nero (Metodo e Contatti), il colore del marchio e non un tema scuro.",
       "Le azioni usano lo stesso nero (`accent`): le distingue la forma (pulsante pieno, contorno, sottolineatura), non il colore. Il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.",
       "Verde (`ok`) e rosso (`no`) con funzione unica: la revisione del Metodo (righe aggiunte e tolte, esiti Approvato e Scartato, \"Pronta per il rilascio\").",
-      "Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.",
-      "Foto piccola (64px, tonda) accanto al nome, mai in primo piano.",
+      "Unico titolo principale con il nome a tutta larghezza.",
+      "Ritratto di studio in bianco e nero tra il ruolo e il messaggio sul metodo.",
+      "Nelle prove Di spalle e Frontale il ritratto si sovrappone al margine inferiore del nome.",
+      "Bordo continuo di 1px in ink-2 per gli avatar di Antonio e tratteggiato per l’agente AI.",
       "Filetti di 1px (`rule`) e di 2px in inchiostro come struttura; angoli quasi vivi (2–4px).",
       "Nessuna sezione ripete la composizione di un'altra.",
       "Monospazio solo per i tag dello stack."
@@ -687,7 +694,7 @@
       {
         "name": "La Regola del Logo",
         "section": "colors",
-        "body": "Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione."
+        "body": "Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, con il nome nel testo accessibile del link), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione."
       },
       {
         "name": "La Regola della Carta",
@@ -702,7 +709,7 @@
       {
         "name": "La Regola senza Occhiello",
         "section": "typography",
-        "body": "Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Un solo `h1`: le due righe del titolo dell'hero."
+        "body": "Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Il nome di Antonio è l’unico `h1`."
       },
       {
         "name": "La Regola del Foglio",
@@ -737,7 +744,7 @@
       "Don't dare a un elemento tinto una barra colorata su un solo lato: il bordo è sempre pieno.",
       "Don't usare JetBrains Mono fuori dai tag dello stack.",
       "Don't mostrare file di regole, estratti di specifiche o gergo da sviluppatore nel racconto del metodo.",
-      "Don't mettere la foto in primo piano (apertura, grande formato, sfondo di sezione).",
+      "Don't deformare il ritratto o sovrapporre testo al volto.",
       "Don't riprodurre il costume da IDE (finestra scura, tre pallini, terminali o chat finte) né il kit landing AI (statistiche, card fluttuanti, pillole).",
       "Don't superare 4px di raggio su controlli e superfici."
     ]

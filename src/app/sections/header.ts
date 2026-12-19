@@ -26,15 +26,9 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
   },
   template: `
     <nav class="container nav" aria-label="Principale">
-      <a class="brand" href="#top"><svg appLogo width="37" height="24"></svg><span class="brand-name">{{ profile.name }}</span></a>
+      <a class="brand" href="#top" (click)="close(false)"><svg appLogo width="37" height="24"></svg><span class="brand-name">{{ profile.name }}</span></a>
       <!-- Sotto i 960px, a menu chiuso, la sezione corrente resta visibile accanto al nome. -->
       @if (currentLabel(); as label) { <span class="nav-current" aria-hidden="true">{{ label }}</span> }
-      <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">
-        @for (l of links; track l.id) {
-          <li><a [href]="'#' + l.id" [attr.aria-current]="isCurrent(l) ? 'location' : null">{{ l.label }}</a></li>
-        }
-      </ul>
-      <a class="nav-contact" href="#contatti" [attr.aria-current]="current() === 'contatti' ? 'location' : null">Contatti</a>
       <button #toggle class="menu-toggle" type="button" [attr.aria-expanded]="open()" aria-controls="menu"
               (click)="toggleMenu()">
         <span class="sr-only">{{ open() ? 'Chiudi menu' : 'Apri menu' }}</span>
@@ -43,6 +37,12 @@ const LINKS: { id: string; label: string; also?: string[] }[] = [
           @if (open()) { <path d="M6 6l12 12M18 6L6 18" /> } @else { <path d="M4 7h16M4 12h16M4 17h16" /> }
         </svg>
       </button>
+      <ul #menu id="menu" class="links" [class.open]="open()" (click)="close(false)">
+        @for (l of links; track l.id) {
+          <li><a [href]="'#' + l.id" [attr.aria-current]="isCurrent(l) ? 'location' : null">{{ l.label }}</a></li>
+        }
+      </ul>
+      <a class="nav-contact" href="#contatti" [attr.aria-current]="current() === 'contatti' ? 'location' : null" (click)="close(false)">Contatti<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
     </nav>
   `,
 })

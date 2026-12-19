@@ -26,10 +26,10 @@ colors:
 typography:
   display:
     fontFamily: "Schibsted Grotesk, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 5.5rem)"
+    fontSize: "14.45cqw"
     fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.038em"
+    lineHeight: 0.96
+    letterSpacing: "-0.043em"
   display-compact:
     fontFamily: "Schibsted Grotesk, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(2rem, 6vw, 3rem)"
@@ -56,10 +56,10 @@ typography:
     letterSpacing: "-0.025em"
   name:
     fontFamily: "Schibsted Grotesk, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    fontSize: "2.3cqw"
+    fontWeight: 700
+    lineHeight: 1.17
+    letterSpacing: "-0.03em"
   title:
     fontFamily: "Schibsted Grotesk, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1.25rem"
@@ -119,7 +119,7 @@ spacing:
   section-mobile: "4.5rem"
   section-bottom: "6rem"
   section: "7rem"
-  header: "64px"
+  header: "80px"
   aside: "21rem"
   container: "1200px"
 components:
@@ -169,9 +169,8 @@ components:
     rounded: "{rounded.round}"
     size: "22px"
   hero-photo:
-    backgroundColor: "{colors.chip}"
-    rounded: "{rounded.round}"
-    size: "64px"
+    backgroundColor: "{colors.paper}"
+    width: "min(100%, max(31cqw, 43svh))"
   owner-chip:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -215,7 +214,7 @@ components:
 
 **Creative North Star: "Una persona, un metodo"**
 
-Il sito presenta una persona a chi cerca un freelance, anche senza essere tecnico. Il messaggio centrale resta lo stesso (l'AI genera codice, l'esperienza decide cosa arriva agli utenti), ma si dice a parole e non si mette in scena: niente gettoni, barrature o estratti di file. Il titolo è una frase in due righe, la prima in secondo piano; sotto, chi sono (con una foto piccola, che accompagna il nome senza prendersi la scena), cosa faccio e come contattarmi. Il Metodo mostra chi fa cosa con la revisione di una modifica (l'AI propone, Antonio approva o scarta), i Progetti e il Percorso danno la prova.
+La presentazione di Antonio Iovine si apre con il suo nome in Schibsted Grotesk. Un ritratto su bianco separa il ruolo dal messaggio sul valore dell’esperienza nella revisione del codice generato dall’AI. Chi valuta una collaborazione può passare subito ai progetti o al metodo, oppure proseguire con i clienti e la presentazione.
 
 Dal 2026-12-19 la palette è **Carta e nero**, scelta da Antonio dopo averla provata sul sito: carta bianca, inchiostro quasi nero, nessun colore proprio. Il colore sulla pagina viene dai progetti, dalle illustrazioni dei Servizi e dagli esiti della revisione (verde e rosso). Anche il logo è in bianco e nero, con la diagonale grigia.
 
@@ -227,8 +226,8 @@ Anti-riferimenti confermati: il kit landing "AI-SaaS" (gradiente viola-azzurro s
 - Carta bianca (`paper`) e inchiostro quasi nero (`ink`); sezioni in grigio caldo (`tint`) e due fasce piene in nero (Metodo e Contatti), il colore del marchio e non un tema scuro.
 - Le azioni usano lo stesso nero (`accent`): le distingue la forma (pulsante pieno, contorno, sottolineatura), non il colore. Il logo, in tre tinte piatte, nell'header, nel footer, nella 404, nelle icone e nell'immagine social.
 - Verde (`ok`) e rosso (`no`) con funzione unica: la revisione del Metodo (righe aggiunte e tolte, esiti Approvato e Scartato, "Pronta per il rilascio").
-- Titolo in due righe a scala display, che entra al caricamento seguito da persona, testo, contatti e clienti.
-- Foto piccola (64px, tonda) accanto al nome, mai in primo piano.
+- Unico titolo principale con il nome a tutta larghezza.
+- Ritratto di studio in bianco e nero tra il ruolo e il messaggio sul metodo.
 - Filetti di 1px (`rule`) e di 2px in inchiostro come struttura; angoli quasi vivi (2–4px).
 - Nessuna sezione ripete la composizione di un'altra.
 - Monospazio solo per i tag dello stack.
@@ -240,7 +239,7 @@ Carta bianca e nero. Il colore viene dai progetti, dalle illustrazioni dei Servi
 ### Primary
 - **Inchiostro** (#141414, `ink`): testo principale, titoli (la seconda riga dell'`h1`), contorni dei pulsanti secondari e loro hover pieno, filetti di 2px sopra aree e contatti, anello di focus.
 - **Due ruoli per il colore d'azione.** `accent` è il colore dei fondi pieni (pulsante principale, "Contatti" in hover e quando è la sezione corrente, fascia dell'invito) e sopra ci va `on-accent`; `accent-text` è lo stesso colore quando fa da testo, contorno o sottolineatura sulla carta (link, "Contatti", voce corrente). In Carta e nero coincidono; servono separati perché nella barra delle palette (vedi Logo) un colore d'azione chiaro (un giallo) non si legge come testo sulla carta.
-- **Nero azione** (#141414, `accent`): lo stesso nero dell'inchiostro. Pulsante principale pieno (Email, anche nella 404), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`, sempre sottolineati), sottolineatura della voce di menu corrente. Testo bianco.
+- **Nero azione** (#141414, `accent`): lo stesso nero dell'inchiostro. Pulsante principale pieno (I miei progetti ed Email), "Contatti" nell'header (contorno e testo, pieno in hover e quando è la sezione corrente), link testuali (`.link`, sempre sottolineati), sottolineatura della voce di menu corrente. Testo bianco.
 - **Nero in hover** (#3a3a3a, `accent-hover`): solo l'hover del pulsante principale.
 - **Nastro** nero con piega #000000 e diagonale grigia #7a7a7a.
 
@@ -255,7 +254,7 @@ Carta bianca e nero. Il colore viene dai progetti, dalle illustrazioni dei Servi
 - **Grigio caldo** (#f3f1ed, `tint`): fondo di Servizi, Progetti e, quando c'è il Percorso, Competenze.
 - **Inchiostro secondario** (#4f4f4f, `ink-2`): prima riga dell'`h1`, paragrafi, didascalie, cerchio tratteggiato dell'agente AI e numeri di riga della revisione, link di navigazione a riposo, cartellini del registro, footer, colore della scrollbar. Grigio neutro (8:1 sulla carta, 7:1 su `tint`): stacca la prima riga dell'`h1` e i paragrafi dal nero dei titoli.
 - **Filo** (#e2e0dc, `rule`): filetti tra righe, bordi della scheda della revisione, bordo dell'header dopo lo scroll, bordi dei tag dello stack.
-- **Gettone** (#eceae6, `chip`): fondo del cartellino "Propone l'AI" e segnaposto della foto mentre carica.
+- **Gettone** (#eceae6, `chip`): fondo del cartellino "Propone l'AI".
 - **Selezione** (#e6e3dd, `selection`): `::selection` e hover del pulsante principale sulle fasce scure.
 
 ### Fasce scure
@@ -269,7 +268,7 @@ Carta bianca e nero. Il colore viene dai progetti, dalle illustrazioni dei Servi
 
 **La Regola dell'Azione.** Il colore d'azione (`accent`, in Carta e nero lo stesso nero dell'inchiostro) indica dove si agisce, e con il nero lo si riconosce dalla forma (pieno, contorno, sottolineatura di 2px): pulsante principale, "Contatti", link, voce corrente, e la fascia dell'invito in fondo ai Servizi, che è tutta un'azione. Unica eccezione, dal 2026-12-19: le illustrazioni del bento dei Servizi, dove l'azione e le sue tinte disegnano ciò che il servizio fa (l'app, il clic, il team), come nel riferimento scelto da Matteo. Mai su titoli, altri fondi di sezione, filetti o altre decorazioni.
 
-**La Regola del Logo.** Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, accanto al nome, `alt` vuoto perché il nome è scritto), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione.
+**La Regola del Logo.** Il nastro usa tre tinte piatte. Il logo compare nell'header (24px di altezza, con il nome nel testo accessibile del link), nel footer (18px), nella 404 (36px), nelle icone e nell'immagine social; mai ingrandito come decorazione di sezione.
 
 **La Regola della Carta.** Niente gradienti, aloni o temi scuri. Le variazioni di fondo tra sezioni sono `tint` e, solo per Metodo e Contatti, la fascia piena `ink`: il nero del marchio, non uno sfondo scuro qualsiasi. Sulle fasce valgono `on-ink`, `on-ink-2` e `rule-ink`; `accent` non ci va, perché su `ink` non si distingue: lì il pulsante principale è bianco.
 
@@ -282,12 +281,12 @@ Carta bianca e nero. Il colore viene dai progetti, dalle illustrazioni dei Servi
 Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) con `font-display: swap`; i due file latin sono precaricati in `index.html`.
 
 ### Hierarchy
-- **Display** (800, clamp(2.5rem, 6vw, 5.5rem), 1.02, -0.038em, larghezza massima 20ch): solo l'`h1` dell'hero. La prima riga ("L'AI genera codice.") è a peso 700 in `ink-2`, la seconda in `ink`: la premessa resta in secondo piano, la tesi in primo.
+- **Display** (800, 14.45cqw, 0.96, -0.043em) per il nome nell’unico `h1`. La dimensione segue la larghezza della hero.
 - **Display compatto** (800, clamp(2rem, 6vw, 3rem), 1.1, -0.03em): solo l'`h1` della pagina 404.
 - **Headline** (800, clamp(2.25rem, 4.4vw, 3.75rem), 1.02, -0.035em): `h2` di sezione.
 - **Closing** (800, clamp(2.75rem, 7vw, 5.5rem), 0.98, -0.04em, al massimo 14ch): solo l'`h2` dei Contatti, la chiusura.
 - **Card title** (800, clamp(1.375rem, 2.2vw, 1.75rem), -0.025em): il progetto scelto a clamp(2.25rem, 3.4vw, 2.75rem), le aziende del percorso a clamp(1.5rem, 2.6vw, 2rem) e le aree a 1.375rem.
-- **Name** (800, 1.5rem, 1.2, -0.02em; 1.25rem sotto i 600px): il nome accanto alla foto nell'hero; il ruolo sotto è **Subtitle** (600, 1rem) in `ink-2`.
+- **Name** (700, 2.3cqw, 1.17, -0.03em) per ruolo e messaggio sul metodo. La specializzazione e la frase iniziale sull’AI usano `ink-2`.
 - **Title** (700, 1.25rem, 1.15, -0.02em): `h3` di progetti, percorso e aree; nelle schede dei servizi 800 con 1.2 di interlinea.
 - **Lead** (400, 1.125rem, 1.6): sottotitolo delle testate di sezione.
 - **Body** (400, 1.0625rem, 1.6, misura 36rem nelle righe e nel testo dell'hero): testo corrente; anche brand dell'header (800).
@@ -299,22 +298,22 @@ Entrambi i font sono in `public/fonts` in due sottoinsiemi (latin, latin-ext) co
 ### Named Rules
 **La Regola del Monospazio.** JetBrains Mono compare solo nei tag dello stack. Titoli, cartellini, esiti, testo corrente e pulsanti restano in Schibsted Grotesk: chi non è tecnico non deve leggere "codice".
 
-**La Regola senza Occhiello.** Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Un solo `h1`: le due righe del titolo dell'hero.
+**La Regola senza Occhiello.** Nessuna etichetta, occhiello o kicker sopra i titoli. Ogni sezione si apre direttamente con l'`h2`, al massimo seguito da un paragrafo Lead. Il nome di Antonio è l’unico `h1`.
 
 ## Layout
 
-- Contenitore `min(1200px, 100% - 3rem)`; header fisso alto 64px (`--header-h`) con `scroll-padding-top` di 64px, così dopo un salto non resta visibile la sezione precedente.
+- Contenitore `min(1200px, 100% - 3rem)`. L’header fisso usa 80px su desktop e 64px fino a 960px. La stessa variabile `--header-h` determina lo spazio libero sopra le ancore.
 - Sezioni con padding 7rem sopra e 6rem sotto (4.5rem / 4rem sotto i 600px); testata di sezione larga al massimo 48rem con 3.5rem di distacco. Progetti e Percorso hanno la testata divisa: titolo a sinistra, testo (27rem) a destra allineato in basso.
 - Ordine delle sezioni: hero, Metodo, Servizi, Progetti, Percorso (solo se ci sono dati), Competenze, Contatti.
-- Hero: titolo a tutta larghezza (al massimo 20ch); 3.5rem sotto, filetto `rule` e piede a due colonne (foto e nome, poi testo di 36rem a sinistra; azioni, larghe al massimo 30rem e con i tre pulsanti di pari larghezza, a destra); fascia clienti 3rem più in basso.
+- La hero si apre con il nome. Seguono ruolo, ritratto e messaggio sul metodo affiancati. La fascia dei clienti separa il ritratto dalla descrizione dell’attività e dai tre canali di contatto.
 - Metodo (fascia `ink`): titolo e frase a sinistra, scheda della revisione a destra (41rem, gap 5rem); una colonna sotto i 960px.
 - Servizi (fondo `tint`): titolo centrato, poi il bento su sei colonne (gap 1rem): tre schede da due colonne in alto, due da tre sotto. Sotto i 960px due colonne con l'ultima scheda larga quanto la riga, sotto i 600px una colonna e titolo a sinistra. A 6rem dal bento la fascia dell'invito a tutta larghezza chiude la sezione (che perde il padding inferiore), con la frase e il testo a sinistra e il pulsante a destra. Sotto i 960px una colonna, e nella fascia il pulsante va sotto il testo; sotto i 600px il pulsante è largo quanto la pagina.
 - Progetti: una scheda con l'illustrazione (2fr) a sinistra e i dettagli (3fr) a destra, sotto le quattro schede dei progetti a tutta larghezza (due per riga sotto i 1080px). Sotto i 960px illustrazione (alta 18rem), schede e dettagli in colonna; sotto i 600px le schede mostrano solo l'icona, quattro in una riga.
 - Percorso: linea del tempo larga al massimo 54rem, contenuto rientrato di 3rem (2.25rem sotto i 600px), 3rem tra un'azienda e l'altra.
 - Competenze: due colonne (gap 2.5rem 4rem).
 - Contatti (fascia `ink`, padding 7.5rem / 8rem): titolo grande su tutta la riga, sotto testo a sinistra e azioni a destra allineate in basso; una colonna sotto i 960px.
-- **960px:** le griglie a due colonne passano a una (piede dell'hero, contatti, aree); il Metodo va su una colonna, titolo sopra la scheda; il piede dell'hero diventa nome, testo, azioni (prima la presentazione, poi il contatto; "Contatti" resta sempre visibile nell'header); il footer va una voce per riga; accanto al brand compare la sezione corrente; compare il menu a scomparsa.
-- **600px:** schede dei progetti ridotte all'icona; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; foto a 56px; la fascia clienti sale subito dopo il titolo, prima di nome, testo e azioni (la prova più rapida per chi arriva dal telefono); azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; anche le parti del ruolo nel footer vanno una per riga.
+- Fino a **960px** il menu si apre a pulsante. Presentazione e contatti, Metodo e aree passano a una colonna. Il footer mostra una voce per riga.
+- **600px:** schede dei progetti ridotte all'icona; nella scheda del Metodo numeri di riga più stretti e codice a 0.75rem; nel percorso gli anni salgono sopra il nome dell'azienda; azioni in griglia a due colonne con Email a tutta larghezza sopra WhatsApp e LinkedIn affiancati; anche le parti del ruolo nel footer vanno una per riga.
 
 ## Elevation & Depth
 
@@ -325,7 +324,7 @@ Il sistema è **piatto**: nessuna `box-shadow`, nessun `backdrop-filter`, nessun
 
 ## Shapes
 
-Angoli quasi vivi e coerenti: 12px sulle schede del bento dei Servizi e sulla scheda dei Progetti, più morbide come nel riferimento; 10px sulle schede per scegliere il progetto; 6px sulla scheda della revisione del Metodo; 4px su pulsanti, pulsante Contatti dell'header, file e commenti della revisione; 3px sui piccoli cartellini (esiti, tag dello stack); 2px sull'anello di focus. Le icone delle app dei progetti hanno il raggio delle icone degli store (22%). Le pillole dei Servizi sono a 999px. Il cerchio (50%) è riservato alla foto, ai gettoni delle tecnologie in orbita nei Progetti, agli avatar della revisione, ai segni di revisione, ai punti elenco dei risultati e ai nodi della linea del tempo del Percorso.
+Angoli quasi vivi e coerenti: 12px sulle schede del bento dei Servizi e sulla scheda dei Progetti, più morbide come nel riferimento; 10px sulle schede per scegliere il progetto; 6px sulla scheda della revisione del Metodo; 4px su pulsanti, pulsante Contatti dell'header, file e commenti della revisione; 3px sui piccoli cartellini (esiti, tag dello stack); 2px sull'anello di focus. Le icone delle app dei progetti hanno il raggio delle icone degli store (22%). Le pillole dei Servizi sono a 999px. Il cerchio (50%) è riservato ai gettoni delle tecnologie in orbita nei Progetti, agli avatar della revisione, ai segni di revisione, ai punti elenco dei risultati e ai nodi della linea del tempo del Percorso.
 
 ### Named Rules
 **La Regola del Bordo Pieno.** Gli elementi tinti hanno il bordo su tutti e quattro i lati; mai una barra laterale colorata su un solo lato.
@@ -334,18 +333,21 @@ Angoli quasi vivi e coerenti: 12px sulle schede del bento dei Servizi e sulla sc
 
 ### Buttons
 Rettangoli decisi: nero pieno per l'azione principale, contorno nero su carta per le altre.
-- **Primary** (`.btn.btn-primary`): fondo `accent`, testo `paper`, peso 700, bordo 2px `accent`, raggio 4px, altezza minima 48px, padding 0.7rem 1.25rem. Hover `accent-hover` (fondo e bordo). È sempre e solo Email.
-- **Secondary** (`.btn`): fondo `paper`, testo e bordo 2px `ink`; hover invertito (fondo `ink`, testo `paper`). WhatsApp e LinkedIn, alla pari, con una freccia SVG di 12px per il link esterno e testo `sr-only` "(si apre in una nuova scheda)".
+- **Primary** (`.btn.btn-primary`): fondo `accent`, testo `paper`, peso 700, bordo 2px `accent`, raggio 4px, altezza minima 48px, padding 0.7rem 1.25rem. Hover `accent-hover` (fondo e bordo). Usato per “I miei progetti” ed Email.
+- **Secondary** (`.btn`): fondo `paper`, testo e bordo 2px `ink`; hover invertito (fondo `ink`, testo `paper`). “Il mio metodo” e le azioni WhatsApp e LinkedIn, alla pari, con una freccia SVG di 12px per il link esterno e testo `sr-only` "(si apre in una nuova scheda)".
 - Active: abbassamento di 1px. Focus: anello globale di 3px `ink` con offset 3px. Nessuno stato disabled.
 - **Sulle fasce scure** (`.section-ink .btn`): il principale diventa bianco pieno con testo `ink` (hover `selection`), i secondari contorno e testo bianchi (hover pieno bianco, testo `ink`). `accent` su `ink` non si distinguerebbe dal fondo.
 - **Link testuale** (`.link`): peso 700, testo `accent`, sottolineatura 2px (la sottolineatura resta: con Carta e nero è il segno che distingue il link dal testo); per esempio il link a LinkedIn nella testata dei Progetti.
 
 ### Hero
-- **Titolo** (`.hero-title`): `h1` in due righe (`.hero-premise` in 700 `ink-2`, `.hero-claim` in `ink`), Display.
-- **Identità** (`.hero-id`): foto (`.hero-photo`, `public/antonio.webp` 320×320, mostrata a 64px tonda su fondo `chip`, `alt` vuoto perché il nome è scritto accanto) e nome con ruolo. La foto accompagna il nome e non va ingrandita né spostata in apertura.
-- Testo (36rem) e azioni di contatto; fascia clienti sotto.
+- `.hero-title` mostra il nome di Antonio in Schibsted Grotesk 800, centrato e dimensionato sul contenitore.
+- La foto `public/antonio-hero.webp` mantiene le proporzioni originali e ha `alt` vuoto. Il titolo identifica già la persona. Il Metodo usa un ritaglio del volto nella stessa immagine.
+- Il ruolo introduce “I miei progetti” a sinistra. Il messaggio sull’AI introduce “Il mio metodo” a destra. Fino a 760px i due gruppi si dispongono sopra e sotto il ritratto.
+- Nelle due anteprime il nome in maiuscolo (11.45cqw) passa dietro la sommità del capo. Un retino leggero separa la figura dal foglio. Le spalle sfumano verso i loghi. Le competenze a destra rimandano alle quattro aree della pagina. Su mobile il ritratto resta a contatto con il titolo e precede la presentazione.
 
 ### Metodo
+Gli avatar di Antonio da 28px e 22px hanno un bordo continuo di 1px in `ink-2`. L’agente AI mantiene il bordo tratteggiato.
+
 Il Metodo sta su una fascia `ink` a tutta larghezza: è il punto più forte della pagina. Dal 2026-12-19 non è più una sequenza di passi con catena e principi (giudicata troppo lunga): è **la revisione di una modifica come su GitHub**, perché il metodo è proprio quello, l'AI propone il codice e Antonio lo rivede. È un'eccezione voluta alla regola "niente estratti di file": la scheda è chiara e non un editor scuro, il codice sono sei righe di esempio e il senso sta nei commenti, scritti a parole per chi non legge il codice.
 - **Disposizione** (`.method`): a sinistra, fermi mentre la pagina scorre, titolo e una frase (`.method-head`, testo 1.1875rem `on-ink-2`, 34ch, "Spec-Driven Development" mai spezzato); a destra la scheda (41rem). Sotto i 960px una colonna, titolo sopra.
 - **Scheda** (`.review`): fondo `paper`, testo `ink`, raggio 6px, nessuna ombra; si legge come una schermata appoggiata sulla fascia. Contenuto e codice in `method.review` di `content.ts`.
@@ -386,33 +388,33 @@ Aree (`.area`) con filetto superiore di 2px `ink`, titolo, testo (60ch) e tag de
 
 ### Logo
 `public/logo.svg` (436 x 280) è il nastro in bianco e nero: corpo #141414, piega #000000 e diagonale grigia #7a7a7a, gli stessi valori di `--logo-ink`, `--logo-fold` e `--logo-accent`. Il disegno originale in blu (#191970, #101044, #0000ff) resta come palette "Blu notte e blu" nella barra.
-- **Header:** prima del nome, alto 24px, gap 0.6rem, decorativo (il nome scritto accanto fa da testo del link).
+- **Header** con logo alto 24px. Il nome rimane accessibile anche quando è visibile solo nel titolo.
 - **Footer:** marchio di 18px prima delle voci.
 - Nell'header e nel footer il logo è scritto nella pagina (`src/app/logo.ts`, `<svg appLogo>`, `aria-hidden`), con i colori presi da `--logo-ink`, `--logo-fold` e `--logo-accent`: gli stessi di `public/logo.svg`, che resta il file per la 404 e le icone.
 
-**Barra delle palette (strumento di sviluppo, dal 2026-12-19).** Una barra in basso (`src/app/sections/palette-bar.ts`) prova cinque palette sul sito vero: Carta e nero (quella del sito), blu notte e blu (il logo originale), vermiglio, grafite e giallo, bosco e arancio. Compare solo in locale o con `?colori` nell'indirizzo; i valori sono i blocchi `html[data-colore]` di `styles.scss`, che sovrascrivono `:root`. Se la palette del sito cambia, i nuovi valori vanno in `:root` e in questo file, e vanno ridisegnati logo, 404, icone e immagine social.
+**Barra delle anteprime (strumento di sviluppo, dal 2026-12-19).** La barra in basso (`src/app/sections/palette-bar.ts`) compare subito in locale o con `?colori`. Consente di confrontare le hero Base, Di spalle e Frontale e di ridurre i comandi a un solo pulsante. Fino a 510px i controlli si dispongono su due righe. Le cinque palette disponibili sono Carta e nero (quella del sito), blu notte e blu (il logo originale), vermiglio, grafite e giallo, bosco e arancio. I valori sono i blocchi `html[data-colore]` di `styles.scss`, che sovrascrivono `:root`. Se la palette del sito cambia, i nuovi valori vanno in `:root` e in questo file, e vanno ridisegnati logo, 404, icone e immagine social.
 - **404:** sopra il titolo, 36px. Sotto il testo due pulsanti: "Pagina iniziale" pieno `accent` e "Contatti" (`/#contatti`) a contorno `ink`, per chi arriva da un link vecchio e vuole scrivere.
 - **Icone:** `favicon.svg` (stesso disegno su un riquadro bianco arrotondato, che lo tiene leggibile anche sulle barre delle schede scure), `favicon.ico` (16/32/48 px, di riserva) e `apple-touch-icon.png` (180px su bianco), tutte generate dal logo.
-- **Immagine social** — `og-image.png` (1200×630) riprende il titolo dell’hero su bianco. Logo e nome in alto, prima frase in `ink-2` e seconda in `ink`. Un filetto di 2px separa il titolo dal ruolo e da “Kotlin · Android · AI”.
+- **Immagine social** — `og-image.png` (1200×630) riprende il messaggio sull’AI su bianco. Logo e nome in alto, prima frase in `ink-2` e seconda in `ink`. Un filetto di 2px separa il titolo dal ruolo e da “Kotlin · Android · AI”.
 
 ### Navigation
-Header fisso, bianco pieno, alto 64px; filetto `rule` dopo lo scroll (transizione 0.2s). Brand a sinistra (logo e nome, 800, 1.0625rem); link in Label `ink-2`, hover `ink`; la sezione visibile riceve `aria-current="location"` e si mostra in `ink` con sottolineatura di 2px `accent`. "Contatti" è un pulsante a contorno di 2px `accent` con testo `accent` (raggio 4px, alto almeno 44px), pieno `accent` con testo bianco in hover e quando è la sezione corrente (in fondo alla pagina è sempre la corrente). Ogni voce porta alla sezione con lo stesso nome (Metodo, Servizi, Progetti, Percorso se presente, Competenze), più Contatti; i titoli delle sezioni contengono la parola della voce. Sotto i 960px, a menu chiuso, la sezione corrente compare accanto al brand (`.nav-current`, Label `ink-2` dopo una barra `rule`, `aria-hidden` perché `aria-current` resta sul link); sotto i 600px, quando c'è una sezione corrente, il nome del brand resta solo per i lettori di schermo e lo spazio va alla sezione. I link diventano un pannello a tendina su `paper` con righe separate da filetti e chiuso in basso da un filetto di 2px `ink`, che lo stacca dalla pagina, aperto da un pulsante di 44px con `aria-expanded`: all'apertura il focus va sul primo link; Esc chiude e riporta il focus sul pulsante; il clic su un link, un clic fuori dalla barra o lo scroll chiudono.
+Header fisso bianco con logo a sinistra, collegamenti centrati e Contatti a destra. Dopo 8px di scorrimento appare il filetto inferiore. La voce corrente ha una sottolineatura e `aria-current="location"`. Fino a 960px un pulsante apre il menu e il focus passa alla prima voce. Esc riporta il focus al pulsante. Selezione, clic esterno e scorrimento chiudono il menu.
 
 ### Contatti
 Fascia `ink` di chiusura: `h2` Closing in `on-ink`, testo `on-ink-2` a 1.125rem, e le stesse azioni dell'hero nella variante per le fasce (`app-contact-actions`, sempre Email, WhatsApp, LinkedIn in quest'ordine), senza ripetere l'indirizzo in chiaro: basta il pulsante Email. Sotto i 600px Email occupa tutta la riga, WhatsApp e LinkedIn dividono la seconda a metà.
 
 ### Fascia clienti
-Una fila di riquadri, uno per cliente, con il solo logo al centro: nessuna etichetta e nessun nome scritto (il nome è nel testo alternativo del logo, l'elenco ha `aria-label` "Hanno lavorato con me"). Riquadri di pari larghezza a tutta larghezza del contenitore, alti clamp(84px, 7.6vw, 110px), divisi da filetti verticali di 1px `rule`, senza filetti sopra e sotto.
+Una fila di riquadri, uno per cliente, con il solo logo al centro: nessuna etichetta e nessun nome scritto (il nome è nel testo alternativo del logo, l'elenco ha `aria-label` "Hanno lavorato con me"). Riquadri di pari larghezza a tutta larghezza del contenitore, alti clamp(84px, 7.6vw, 110px), divisi da filetti verticali di 1px `rule`, con filetti anche sopra e sotto.
 - **Logo:** stesso peso visivo per tutti. `--logo` (clamp(32px, 3.3vw, 44px)) è il lato di un logo quadrato; dal rapporto larghezza / altezza (`aspect` in `content.ts`) l'altezza scende con `aspect^0.35` e la larghezza cresce con `aspect^0.65` (con l'area uguale le scritte larghe diventerebbero troppo basse). In scala di grigi all'80% di opacità; l'icona di Stadeo ha gli angoli al 22%. I clienti senza logo mostrano il nome in 700 `ink-2`.
 - **Hover:** logo a colori pieni e riquadro su `tint` (0.35s).
-- **Sotto i 760px:** due righe da quattro riquadri alti 76px, con filetti verticali tra le colonne e orizzontali tra le righe.
+- Fino a 760px i riquadri sono alti 76px, fino a quattro per riga. L’ultima riga occupa l’intera larghezza.
 
 ### Footer
 Fuori da `<main>`, subito sotto la fascia dei Contatti (senza filetto): marchio del logo (18px) e poi, in Small 400 `ink-2`, una riga con anno e nome, ruolo, luogo ed eventuale P.IVA; il ruolo è una voce sola che va a capo solo tra le sue parti, le altre restano intere. Sotto i 960px le voci vanno una per riga senza separatori, così nessun "·" resta isolato; sotto i 600px anche le parti del ruolo vanno una per riga.
 
 ### Motion
 Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con `prefers-reduced-motion: no-preference`. Il movimento racconta il metodo, non decora.
-- **Al caricamento:** la prima riga del titolo entra (0.6s, opacità, 0.3em di salita, sfocatura da 6px) a 50ms, la seconda (0.7s) a 350ms; poi salgono di 14px in sequenza persona (0.7s), testo (0.8s), contatti (0.9s) e clienti (1s).
+- Al caricamento entrano il nome e, dopo 120ms, le due colonne di testo. Il ritratto è visibile da subito.
 - **Momento principale, il Metodo:** quando la scheda entra nello schermo la revisione si svolge in ordine, un pezzo ogni 320ms (0.5s, 14px di salita): specifica, proposta, file, i due commenti con l'esito che compare con una leggera scala, poi la riga scartata si barra, l'AI la toglie e arriva l'approvazione, con "Pronta per il rilascio" che compare per ultimo.
 - **Percorso:** la linea del tempo si disegna dall'alto (`scaleY`, 1.4s) e ogni azienda entra con 14px di salita mentre il suo nodo compare con una scala.
 - **Lo stack nel tempo:** le barre crescono da sinistra (`scaleX`, 0.8s, 70ms tra le righe).
@@ -444,6 +446,6 @@ Tutto con `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease`), solo su schermo e solo con
 - **Don't** dare a un elemento tinto una barra colorata su un solo lato: il bordo è sempre pieno.
 - **Don't** usare JetBrains Mono fuori dai tag dello stack.
 - **Don't** mostrare file di regole, estratti di specifiche o gergo da sviluppatore nel racconto del metodo.
-- **Don't** mettere la foto in primo piano (apertura, grande formato, sfondo di sezione).
+- **Don't** deformare il ritratto o sovrapporre testo al volto.
 - **Don't** riprodurre il costume da IDE (finestra scura, tre pallini, terminali o chat finte) né il kit landing AI (statistiche, card fluttuanti, pillole).
 - **Don't** superare 4px di raggio su controlli e superfici.
