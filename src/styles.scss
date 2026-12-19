@@ -793,8 +793,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   app-header.has-current .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* Barra per provare le palette (src/app/sections/palette-bar.ts), come nella demo di Benedetto Auto. Solo anteprima:
-   non fa parte del sito, quindi ha colori suoi che non cambiano con la palette, e va tolta quando la palette è scelta. */
+/* Barra per provare le palette (src/app/sections/palette-bar.ts), strumento di sviluppo: non fa parte del sito,
+   quindi ha colori suoi che non cambiano con la palette. */
 .demo-bar {
   position: fixed; z-index: 1000; left: 50%; bottom: 16px; transform: translateX(-50%);
   display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 16px); padding: 4px 6px 4px 4px;
